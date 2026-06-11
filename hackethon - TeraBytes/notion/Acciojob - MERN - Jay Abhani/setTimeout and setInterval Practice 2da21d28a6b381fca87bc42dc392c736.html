@@ -1,0 +1,820 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>setTimeout and setInterval Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81fc-a87b-c42dc392c736" class="page sans"><header><h1 class="page-title" dir="auto">setTimeout and setInterval Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8171-a8e3-da2877bcd3f6" class="">🧩 Practice Assignments – Sync, Async, setTimeout &amp; setInterval</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8158-96b0-d7566603090c" class="">🧠 Part 1: Synchronous vs Asynchronous</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f8-b05c-e85a493cab6b" class="">📝 <strong>Assignment 1 – Queue Simulation</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-be23-e3a694738c94" class="">Write a program that simulates a queue of people buying tickets.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-a05d-cb2ec9147c2d" class="">Each customer takes their ticket.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-a8a0-cc29f53f8ad3" class=""><strong>Requirements:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-9f68-d2868d9d47f6" class="bulleted-list"><li style="list-style-type:disc">Log <code>&quot;Serving Customer 1&quot;</code>, <code>&quot;Serving Customer 2&quot;</code>, etc.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8156-b57c-cfc43bf6cdbc" class="bulleted-list"><li style="list-style-type:disc">All customers should be served <strong>one after another (synchronously)</strong>.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-b3c7-c14295ee0c98" class=""><strong>Expected Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8195-90ff-ce15767e3665" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Serving Customer 1
+Serving Customer 2
+Serving Customer 3
+All tickets sold!</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-aa9a-d205b153c8a9" class="">Solution</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812f-8f24-de2e4d48704f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">function sellTicketsSync(n) {
+  for (let i = 1; i &lt;= n; i++) {
+    console.log(&quot;Serving Customer &quot; + i);
+  }
+  console.log(&quot;All tickets sold!&quot;);
+}
+
+sellTicketsSync(3);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-afeb-dbf95a08a4d1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8188-ba6b-e3fcb07fd429" class="">📝 <strong>Assignment 2 – Blocking Example</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-9f71-fe6d06e37068" class="">Create a function <code>longTask()</code> that runs a large <code>for</code> loop (like in your example). (2e9)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-a340-fac157ab88af" class="">Then show how it <strong>blocks</strong> another <code>console.log(&quot;Done&quot;)</code> line.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-bc67-d9843975039d" class=""><strong>Hint:</strong> Compare the order of execution.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d8-8e87-da4de9b1edc4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function longTask() {
+  // heavy sync loop to block
+  for (let i = 0; i &lt; 2e9; i++) {}
+  console.log(&quot;Long task done!&quot;);
+}
+
+console.log(&quot;Start&quot;);
+longTask();
+console.log(&quot;End&quot;);
+// Output order: Start -&gt; Long task done! -&gt; End
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c1-9894-c892dad6bb9e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8100-84d2-e0b36df0f748" class="">📝 <strong>Assignment 3 – Async Fix</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-b3b1-ce20baa99134" class="">Convert the previous <code>longTask()</code> example into a <strong>non-blocking</strong> version using <code>setTimeout</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-94d5-eefd195fd4d2" class="">Make the “Done” message appear immediately, and “Long task finished” appear later.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a3-a776-cb46e97fab63" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function longTaskAsync() {
+  setTimeout(function () {
+    // simulate long work (without blocking UI)
+    console.log(&quot;Long task finished (async)!&quot;);
+  }, 0);
+}
+
+console.log(&quot;Start&quot;);
+longTaskAsync();
+console.log(&quot;Done&quot;);
+// Output order: Start -&gt; Done -&gt; Long task finished (async)!
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812d-81a9-db7be048d5a9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8106-8b0c-fd96350aa2ac" class="">⚡ Part 2: setTimeout Deep Dive</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-abbd-d25af8226869" class="">🧩 <strong>Assignment 4 – Countdown Timer</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-b46b-e7a6d13dbdaf" class="">Write a program that counts down from <code>5</code> to <code>1</code>, printing one number per second.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-942e-e42fb6d26f35" class=""><strong>Output Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8158-bbfc-f6fda962c487" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">5
+4
+3
+2
+1
+Go!</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-989a-e9e79a70bc41" class="">🧠 Use <strong>recursive </strong><code><strong>setTimeout()</strong></code>, not <code>setInterval()</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a5-b745-e90de0a162de" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function countdown(n) {
+  if (n === 0) {
+    console.log(&quot;Go!&quot;);
+    return;
+  }
+  console.log(n);
+  setTimeout(function () { countdown(n - 1); }, 1000);
+}
+
+countdown(5);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bb-9d42-d410cf252378"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-bd39-eb62fd95f56a" class="">🧩 <strong>Assignment 5 – Event Loop Order</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-bb65-c23ebd6a5b58" class="">Predict and verify the output:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ad-abdc-e2d26bbd5aa6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;Start&quot;);
+
+setTimeout(() =&gt; console.log(&quot;A&quot;), 1000);
+setTimeout(() =&gt; console.log(&quot;B&quot;), 0);
+
+console.log(&quot;End&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-8d2e-c1a0a24ad44d" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81cc-91d8-f4a301d8749e" class="numbered-list" start="1"><li>Write what you <em>think</em> will print.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ab-8ed2-d404a78588d2" class="numbered-list" start="2"><li>Then run it and explain <strong>why</strong> that order happens (in 2–3 lines).</li></ol></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a7-b809-e842866b8dec" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Start
+End
+B
+A
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a3-bb87-da6f3656e8f7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-801b-d7d7ce76f207" class="">🧩 <strong>Assignment 6 – Cancel the Plan</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-b10a-ea2a54379d43" class="">Create a timeout that shows <code>&quot;Meeting starts now!&quot;</code> after 3 seconds.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-8fd7-da334e8167ec" class="">But if the user clicks a button <code>&quot;Cancel Meeting&quot;</code>, use <code>clearTimeout()</code> to stop it.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-b641-c7ba93392ec8" class=""><strong>HTML</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81df-9a30-ef17dff79612" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;button id=&quot;cancel&quot;&gt;Cancel Meeting&lt;/button&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-9b71-ffb04cb86bcf" class=""><strong>JS</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a5-a355-dda9011b71b1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">var timerId = setTimeout(function () {
+  console.log(&quot;Meeting starts now!&quot;);
+}, 3000);
+
+document.getElementById(&quot;cancel&quot;).addEventListener(&quot;click&quot;, function () {
+  clearTimeout(timerId);
+  console.log(&quot;Meeting canceled.&quot;);
+});
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e1-bf81-c5830ae69477"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b1-a7e8-cbbd73121887" class="">🧩 <strong>Assignment 7 – Debounce Practice</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-8b25-c4ea00238681" class="">Simulate a <strong>search input</strong> behavior:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-b3b4-eb60ad6e7141" class="bulleted-list"><li style="list-style-type:disc">Every time the user types, start a timeout of 1 second.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8159-bebf-f89e793315ec" class="bulleted-list"><li style="list-style-type:disc">If they type again before the second passes, <strong>reset</strong> the timeout.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8153-87d9-e71751ffe7b0" class="bulleted-list"><li style="list-style-type:disc">After 1 second of no typing, log <code>&quot;Search triggered!&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-84f5-fc2839994228" class=""><em>(You can test it in console using </em><em><code>oninput</code></em><em> events.)</em></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8173-bb97-cdffb92720eb"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810b-b35e-c3fccee61e21" class="">🕒 Part 3: setInterval Mastery</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-a101-f30d8a2920e6" class="">🧩 <strong>Assignment 8 – Digital Clock</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-8e36-c9dabb3b5ee8" class="">Display a live updating clock in the browser that shows current time in <code>hh:mm:ss</code> format.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-9e9c-cfe16b066f71" class="">Use:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810c-b6ce-edb56aa05714" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">new Date().toLocaleTimeString();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-911e-f2ccddfcecf5" class="">Update every 1 second using <code>setInterval()</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-b66d-da6749e2c337" class=""><strong>HTML</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815a-9f04-d2f4d594c3d9" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;p id=&quot;clock&quot;&gt;&lt;/p&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-af99-d27233889e51" class=""><strong>JS</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8165-b0b4-f8bb2bab73de" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function showTime() {
+  var now = new Date();
+  document.getElementById(&quot;clock&quot;).textContent = now.toLocaleTimeString();
+}
+
+showTime(); // show immediately
+var clockId = setInterval(showTime, 1000);
+// clearInterval(clockId) when you want to stop
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817d-9864-cb8935c75cb0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ae-ac33-c10410f4dbff" class="">🧩 <strong>Assignment 9 – Stop After 10 Seconds</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-8f7f-d22cdc12272a" class="">Create a timer that logs <code>&quot;Tick...&quot;</code> every second but automatically stops after 10 seconds.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-8584-d49f29a160ca" class="">Use <code>clearInterval()</code> when count reaches 10.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8196-a6cf-d44cf5b33ccf" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">var count = 0;
+var id = setInterval(function () {
+  count++;
+  console.log(&quot;Tick...&quot;, count);
+  if (count === 10) {
+    clearInterval(id);
+    console.log(&quot;Stopped after 10 ticks.&quot;);
+  }
+}, 1000);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81da-891a-cc5100d2083e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8107-8bd8-dcedeca65cd9" class="">🧩 <strong>Assignment 10 – Auto Slideshow Simulation</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-811f-fb61feaf8924" class="">You have an array of images:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8140-b46c-fe555db743b5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const images = [&quot;img1&quot;, &quot;img2&quot;, &quot;img3&quot;];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-b22f-cd86837d28bd" class="">Use <code>setInterval()</code> to log:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816b-8cb7-c46e3f77f346" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Showing img1
+Showing img2
+Showing img3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-90a6-d8ac7076b192" class="">Loop back to the start after the last image.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-835e-cbe26a8b6e4f" class="">Stop the slideshow automatically after 2 full cycles.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810e-b330-ec4a566b20c6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">var images = [&quot;img1&quot;, &quot;img2&quot;, &quot;img3&quot;];
+var idx = 0;
+var cycles = 0;
+var totalCyclesToRun = 2;
+
+var slideId = setInterval(function () {
+  console.log(&quot;Showing &quot; + images[idx]);
+  idx++;
+
+  if (idx === images.length) {
+    idx = 0;
+    cycles++;
+    if (cycles === totalCyclesToRun) {
+      clearInterval(slideId);
+      console.log(&quot;Stopped after &quot; + totalCyclesToRun + &quot; cycles.&quot;);
+    }
+  }
+}, 1000);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812a-a98d-f416d8810342"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e3-867d-f12128be1f7e" class="">🧠 Part 4: Conceptual / Written Tasks</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817a-bf11-feb2882f1bf3" class="">🧾 <strong>Short Answer Questions</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8170-aa1c-f6fd9cd6cae8" class="numbered-list" start="1"><li>What is <strong>blocking behavior</strong> in JavaScript? Give one code example.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8127-8a19-e3ce0d5adc8c" class="numbered-list" start="2"><li>What does the <strong>event loop</strong> do in asynchronous execution?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8176-bb54-d77567fb6349" class="numbered-list" start="3"><li>Explain the difference between <code>setTimeout()</code> and <code>setInterval()</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8113-88a7-ffbffa364949" class="numbered-list" start="4"><li>What happens if you forget to use <code>clearInterval()</code>?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ce-9128-fb01f33c77b6" class="numbered-list" start="5"><li>Why is recursive <code>setTimeout()</code> sometimes better than <code>setInterval()</code>?</li></ol></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

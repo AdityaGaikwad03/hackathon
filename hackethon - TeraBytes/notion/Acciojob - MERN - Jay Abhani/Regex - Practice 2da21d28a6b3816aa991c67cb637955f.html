@@ -1,0 +1,846 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Regex - Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-816a-a991-c67cb637955f" class="page sans"><header><h1 class="page-title" dir="auto">Regex - Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e8-8947-ea090c6a9666" class=""><strong>1. What will be the output of the following code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d1-8533-f416b8772c18" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hello world&quot;;
+let pattern = /hello/;
+console.log(pattern.test(text));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9197-f04f8ed026cc" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-892e-d8e21db2369a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-85d8-df19df6789d1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-b6f5-d16ae0cab876" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-a9c6-e824ae09e46c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-b379-f9e4141e7055" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-9321-e9c42d264244" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-bda3-fe60c8694db7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-9999-f56a7637b646" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-8c0f-da3d1d3a5171" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-8b5f-d76f04106667" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8ff9-fc36967b9ded" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-9d5f-e097e3dd8705" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-ba78-c8778ce0b4ca" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-870e-d45c34a1c19d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-a7e9-d55b862e55d7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-a42b-da50a1b3fe81" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-a1b6-e60ff88cf434" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-8d11-c02a7dc467ad" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-8bac-d14472286a62" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-a244-dd32d7925da0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-9a7b-fe9e07da74a8" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813d-abca-eecf7309417c" class="">✅ Output:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e7-b0c7-d00c00297999" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">true
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f3-b70c-ec5844abc7b8" class="">💡 Explanation:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-b032-d7aa8577b654" class="">The <code>test()</code> method checks whether the pattern <code>/hello/</code> exists in the string <code>&quot;hello world&quot;</code>. Since it does, it returns <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ae-b3d9-c947fb29fc2e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-a130-d3a6fdd29c21" class=""><strong>2. What is the purpose of the </strong><code><strong>g</strong></code><strong> flag in regular expressions?</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813b-b799-ce2a57aa2d87" class="">✅ Answer:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-84a2-cb17e4024666" class="">The <code>g</code> flag stands for <strong>global</strong>, and it is used to match <strong>all</strong> occurrences of the pattern in the string instead of stopping after the first match.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a5-83b1-feb4d8fa3e87" class="">💡 Example:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8109-a698-e7f690684336" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hello hello&quot;;
+let pattern = /hello/g;
+console.log(text.match(pattern));  // [&quot;hello&quot;, &quot;hello&quot;]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ca-9de4-e40cc4ab935f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fc-9c4d-d406f64277f4" class=""><strong>3. Which method is used to replace text using regex?</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c0-81f9-d70453d4380f" class="">✅ Answer:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-bdd1-e090d4855438" class=""><code>replace()</code> method.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8182-b006-de33eb500c21" class="">💡 Example:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8143-920e-c7632cee18dd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hello world&quot;;
+console.log(text.replace(/hello/, &quot;hi&quot;));  // &quot;hi world&quot;
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ce-934e-db8ca75c964c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b4-b284-ce3ccb864911" class=""><strong>4. What does the regex </strong><code><strong>/\d/</strong></code><strong> match?</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-a12c-d2a8a08e1d12" class="">✅ Answer:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-9774-ca4deddc9fd9" class="">It matches <strong>any single digit</strong> from 0 to 9.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8157-9063-e7cb0b74717c" class="">💡 Example:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8165-b0b9-d9a1eb02b92c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;abc123&quot;;
+console.log(/\d/.test(text));  // true
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810b-a16b-fa54de581ab2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8153-a0ec-d5e9e10e28a2" class=""><strong>5. What is the output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e8-b08c-f9b3f9c6184b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;apple,orange,grapes&quot;;
+console.log(text.split(/,/));
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-8c78-eea4a0001c32" class="">✅ Output:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c8-936c-d483e8de0e31" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">[&quot;apple&quot;, &quot;orange&quot;, &quot;grapes&quot;]
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-b97b-fc698c6082f5" class="">💡 Explanation:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-aeea-d68f6cab899f" class="">The <code>split()</code> method splits the string using the regex pattern <code>/,/</code> which matches commas. So, the string is split at each comma into an array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-82c6-f6735579872d" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8161-9b80-f285ceb00809" class="">✅ <strong>Problem 1: Check if string contains &quot;hello&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-a210-e5ac7dcb57d9" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-b217-dcb875cf3942" class="">Write a regex to check if the word <code>&quot;hello&quot;</code> is present in the given string.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8158-8dc0-ced565cd869f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;Say hello to everyone&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-8831-e9da250463ab" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812c-bb02-f8786001d49f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /hello/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-8d7e-c58107c5cd72" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-bc7d-f1b8f8af58cd" class="">The <code>.test()</code> method returns <code>true</code> because <code>&quot;hello&quot;</code> exists in the string.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d2-8f84-e0125d2c0506"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81db-8722-d69a8807ce06" class="">✅ <strong>Problem 2: Replace all occurrences of &quot;cat&quot; with &quot;dog&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-990f-c24d6adddf1f" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8ac0-f5c10b5932eb" class="">Use regex to replace every <code>&quot;cat&quot;</code> in the string with <code>&quot;dog&quot;</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812b-8200-fd1c9ba781ef" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;cat is a cat&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-8391-cedef1bd2ad2" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f7-ba01-db20017e797e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let updated = text.replace(/cat/g, &quot;dog&quot;);
+console.log(updated); // &quot;dog is a dog&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-add5-db09e04064b0" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-8ec1-eaaa29288479" class="">The <code>/cat/g</code> pattern replaces <strong>all</strong> <code>&quot;cat&quot;</code> words with <code>&quot;dog&quot;</code> because of the <code>g</code> (global) flag.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fa-91b9-f6f06462a9f2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cf-97cd-fbc20eeb7380" class="">✅ <strong>Problem 3: Match any digit in a string</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-9989-fa7634eed0c1" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-a29a-c69acb775adc" class="">Check if the string contains at least one digit using regex.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817e-aec2-ebc76c2d04a4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;user123&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-8bd4-ecf4612de81b" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a6-a039-f33e32504521" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /\d/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-a91d-c71d459acbb3" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-b872-c09ef468d83c" class=""><code>\d</code> matches any digit from 0–9. The string <code>&quot;user123&quot;</code> contains digits, so the result is <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813f-8110-f30fbf7b52a2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-9b2b-c40295f86cd6" class="">✅ <strong>Problem 4: Match a word that starts with &quot;h&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-9fb5-ce738ed55ff9" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-89c1-fb62ca20bfd6" class="">Check if the string starts with the word <code>&quot;hello&quot;</code> using <code>^</code> anchor.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-ad1f-cef88795fd33" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hello world&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-8fb9-da64e76eeee7" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8126-97ff-fd49d768b0c4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /^hello/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-a7d3-c873abe3270a" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-957d-d7b557be3380" class=""><code>^hello</code> means the string <strong>must start</strong> with <code>&quot;hello&quot;</code> — which is true here.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-ac36-fa7ac53e3071"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-957e-eec02c1c55ab" class="">✅ <strong>Problem 5: Split a string into an array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-bc49-f83e609f2388" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-ab78-c852f38206a4" class="">Use regex to split the string into words using comma as separator.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814c-8dd6-f4067d6c1c68" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;red,green,blue&quot;;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-8e36-d815885a5a09" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8169-a92e-c949a839fa3b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let result = text.split(/,/);
+console.log(result); // [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-8199-e8c644b48e3a" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-a8ae-e520e44a06a2" class="">The <code>.split(/,/)</code> splits the string wherever it finds a comma, turning it into an array of words.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-844c-d19f2706ad16" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-85a0-e430390d9490" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8148-bf28-fee0ca2a9ad4" class="">✅ <strong>Problem 6: Case-insensitive match for &quot;hello&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-af8c-cebdc1acbf75" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-acc1-f55a5706a22b" class="">Check if <code>&quot;HELLO&quot;</code> matches <code>&quot;hello&quot;</code> using a case-insensitive regex.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8123-bae4-e72086764d39" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;HELLO&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-91cc-f754d5237498" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8163-8b59-d034cb8cba69" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /hello/i;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-a823-d4b30b5b9c11" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-aa4a-e061dd6bb9e9" class="">The <code>i</code> flag makes the regex case-insensitive, so <code>&quot;HELLO&quot;</code> matches <code>&quot;hello&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ea-9f59-c42db4df0206"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816e-926c-f4cda3391144" class="">✅ <strong>Problem 7: Match if a string ends with &quot;world&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-911f-c08ded38dcf8" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-adfa-fe59333ecf05" class="">Use regex to check if the string ends with <code>&quot;world&quot;</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ce-ae9b-fc9c95ad556c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hello world&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-888d-c7a9b16c3f56" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818c-9d22-e0b41e5a23f8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /world$/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-ad4c-fbc425bb73df" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-b799-dd66239cf5e7" class="">The <code>$</code> anchor checks the <strong>end of the string</strong>. Here, the string ends with <code>&quot;world&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-bf70-f9dd218a3d78"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8101-98f0-f166c777d822" class="">✅ <strong>Problem 8: Find all occurrences of the letter &quot;a&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-8fa1-eb54dc9ed590" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-915e-c8fa2f7a8533" class="">Extract all <code>&quot;a&quot;</code> characters from a string using regex.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ac-8e4d-fc7936544a5b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;banana&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-aa7f-d9a2396928a8" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8174-b596-f39056b984db" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let result = text.match(/a/g);
+console.log(result); // [&quot;a&quot;, &quot;a&quot;, &quot;a&quot;]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-bdfc-f7f307ccbe5f" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-83a7-d830b0a1536f" class="">The <code>/a/g</code> pattern finds <strong>all matches</strong> of the letter <code>&quot;a&quot;</code> globally.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8133-856f-cb03f1f68e07"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cd-974a-de9b4346c6fe" class="">✅ <strong>Problem 9: Match any character between &quot;c&quot; and &quot;t&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-9139-e919427da357" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-8582-e31366d9fab9" class="">Use a character set to check if the middle letter is a vowel in <code>&quot;cut&quot;</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8106-a612-f30eed0350ca" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;cut&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-9a77-fa40e8c65c79" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d7-b7fd-c57d5072c0b0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /c[aeiou]t/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-b202-c8504cf8d301" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-971c-efb3ff0d9c01" class=""><code>[aeiou]</code> matches any <strong>vowel</strong>. So, the pattern looks for words like <code>cat</code>, <code>cot</code>, <code>cut</code>, etc.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8171-850a-e766ca653d15"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8100-bbef-c5bf2529c446" class="">✅ <strong>Problem 10: Match any single character using dot</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-9d1b-c355ddd1e9f7" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-8846-dae0e8864d95" class="">Use the dot <code>.</code> character to match <code>&quot;c_t&quot;</code> where <code>_</code> can be any character.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a4-ad3e-c4bcd9373402" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;cat&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-8f08-edc136d49b6c" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cc-b704-faf71ba2941a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /c.t/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-9b50-f7dbdbd32953" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-8ce4-e935573a0266" class="">The dot <code>.</code> matches <strong>any character except newline</strong>, so <code>&quot;cat&quot;</code> fits the pattern <code>c.t</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-80d2-d51591e4389f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-a893-f803827f778f" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8178-9b44-e2c358ca30dd" class="">✅ <strong>Problem 11: Check if string contains only digits</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-a166-e91b45d10bb4" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-adb7-e824e347bb6c" class="">Write a regex to check if the entire string contains only digits (0–9).</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b5-9913-c76f72f736ac" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;12345&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-a245-e8d5debfcc43" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-94ed-ff5473ed0477" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /^\d+$/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-9ffa-d08ef136f839" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815e-8c21-e581b0370192" class="bulleted-list"><li style="list-style-type:disc"><code>^</code> ensures the pattern starts at the beginning</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-930c-faef2381a060" class="bulleted-list"><li style="list-style-type:disc"><code>\d+</code> matches one or more digits</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d5-9734-ca69ad8cf5c1" class="bulleted-list"><li style="list-style-type:disc"><code>$</code> ensures the pattern ends after the digits<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-9bfe-ca4d41dfeaf4" class="">Hence, the entire string must be digits.</p></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8192-b8da-fec6ede97ea5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-8777-ed8d6fc79fbd" class="">✅ <strong>Problem 12: Check if a word has exactly 3 a’s</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-a1b0-e823f8d5d5d9" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-940a-ec12566e759e" class="">Match the word <code>&quot;aaa&quot;</code> using a quantifier for exactly 3 a&#x27;s.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81bc-9238-d7289a84ed17" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;aaa&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-8e5e-deb62e2eb93f" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815f-a183-f8ef7d85ddbb" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /a{3}/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-b5d3-f448a0ae1c37" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-818b-ede07f49d7d9" class=""><code>a{3}</code> matches exactly 3 occurrences of <code>&quot;a&quot;</code> in a row.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81db-914c-cff3926a510f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810d-8289-c6a6f564943f" class="">✅ <strong>Problem 13: Use </strong><code><strong>exec()</strong></code><strong> to find multiple &quot;h&quot; characters</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-86e2-e5ff77e4237e" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-a9ec-db11d1f8462d" class="">Use <code>.exec()</code> repeatedly to find all <code>&quot;h&quot;</code> characters in a string.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8192-b504-f1fc447fc75a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;hhaha&quot;;
+let pattern = /h/g;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-a1bc-f753b7b1578d" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c1-b68b-c2f1998dc1fc" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(pattern.exec(text)); // [ &#x27;h&#x27;, index: 0, ... ]
+console.log(pattern.exec(text)); // [ &#x27;h&#x27;, index: 1, ... ]
+console.log(pattern.exec(text)); // [ &#x27;h&#x27;, index: 3, ... ]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-9d5d-d869e9982052" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-bfab-f07d1d152096" class=""><code>.exec()</code> remembers where it left off with the <code>g</code> flag, and returns one match at a time.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8190-8cc0-ec127770284e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811a-9654-c881cca10f72" class="">✅ <strong>Problem 14: Match word boundary for &quot;the&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-ad97-c99ed97d1dfb" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-aee0-d3d09fd632eb" class="">Match <code>&quot;the&quot;</code> as a whole word using <code>\b</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812f-ae29-c40e2685e340" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;the end&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-b399-cc96606c2a9d" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ae-a9ed-c6122d76ae6d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /\bthe\b/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-887d-c42cbc4dc613" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8d6c-db0244fc7f91" class=""><code>\b</code> ensures the pattern matches <code>&quot;the&quot;</code> as a <strong>complete word</strong>, not as part of another word.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819f-b1ff-e1d384aeb589"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819d-b3e7-e5b83cbdc91f" class="">✅ <strong>Problem 15: Match lowercase letters a–z</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-8a93-d36a4a5bd68e" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-bf07-c353801f8785" class="">Check if the string contains any lowercase letter.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8159-aa91-eba296a4b8c5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;A1b2&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-90b9-ebffeb61cb65" class=""><strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-97cc-ee2051948573" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pattern = /[a-z]/;
+console.log(pattern.test(text)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-bee5-ce403699bdcf" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-a2ab-f40ebb2489cc" class=""><code>[a-z]</code> matches any single lowercase letter. Since <code>&quot;b&quot;</code> is in the string, it returns <code>true</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-a860-d763192677cc" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-a2ed-fdf744d459c3" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8181-8d07-cc0c0e4f5b0d" class="">✅ <strong>Problem 1: Basic Email Validation</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-8283-d0ee47b8ee9d" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-93a1-cd7ba3bfbcf6" class="">Write a regex to validate a simple email that follows the format:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81aa-95aa-ee9cdeb4a476" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">username@domain.com</code></pre></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8175-aea8-d2938f7d7755" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function isValidEmail(email) {
+  let pattern = /^\w+@\w+\.\w+$/;
+  return pattern.test(email);
+}
+
+console.log(isValidEmail(&quot;john@example.com&quot;)); // true
+console.log(isValidEmail(&quot;john@.com&quot;));        // false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-a13b-ff6a9697ee61" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813f-be8e-ce8e4b790d2c" class="bulleted-list"><li style="list-style-type:disc"><code>^</code> → start of string</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8193-aee7-fc6f011456f9" class="bulleted-list"><li style="list-style-type:disc"><code>\w+</code> → one or more word characters (username)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-9c5d-d04eb2951c46" class="bulleted-list"><li style="list-style-type:disc"><code>@</code> → literal at symbol</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-a55e-da36b3e66e18" class="bulleted-list"><li style="list-style-type:disc"><code>\w+</code> → one or more word characters (domain)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ed-af68-f018efb96e0f" class="bulleted-list"><li style="list-style-type:disc"><code>\.</code> → dot</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818f-a393-c622f2a2d246" class="bulleted-list"><li style="list-style-type:disc"><code>\w+</code> → one or more word characters (TLD like com/net/org)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ab-8b83-e9f7e3468857" class="bulleted-list"><li style="list-style-type:disc"><code>$</code> → end of string</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b7-9539-e47f2f88d2b1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ef-9e8a-e4634514590b" class="">✅ <strong>Problem 2: Basic Phone Number Validation</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-9a49-cf9ace4d5a8f" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-8da6-eb05e44d84d3" class="">Check if a string is a <strong>10-digit mobile number</strong> (India-style) containing only digits.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-8c3e-dbd20ab7bb18" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function isValidPhone(phone) {
+  let pattern = /^\d{10}$/;
+  return pattern.test(phone);
+}
+
+console.log(isValidPhone(&quot;9876543210&quot;)); // true
+console.log(isValidPhone(&quot;12345&quot;));      // false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-8f38-f8bcc1b3800a" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-b0f6-fcb7c71bda6e" class="bulleted-list"><li style="list-style-type:disc"><code>^\d{10}$</code> → string should be <strong>exactly 10 digits</strong> (0–9)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81db-87af-ce2d03f4de2f" class="bulleted-list"><li style="list-style-type:disc"><code>^</code> and <code>$</code> make sure no extra characters are allowed</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ae-a5b9-fd04cfa5f12f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8110-adcd-f1186c2663a1" class="">✅ <strong>Problem 3: Basic Password Validation</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-85ca-ffef8afdfd7f" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-9d56-dca449d37ca1" class="">Check if a password is <strong>at least 6 characters long</strong> and contains <strong>at least one digit</strong>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c5-9e14-cf2acf085101" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function isValidPassword(pwd) {
+  let pattern = /^(?=.*\d).{6,}$/;
+  return pattern.test(pwd);
+}
+
+console.log(isValidPassword(&quot;abc123&quot;));   // true
+console.log(isValidPassword(&quot;abcdef&quot;));   // false (no digit)</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-b0b9-c189537db58c" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81aa-b5aa-cf97cd73ad10" class="bulleted-list"><li style="list-style-type:disc"><code>(?=.*\d)</code> → positive lookahead to ensure <strong>at least one digit</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-bdf7-d9a20372ff9f" class="bulleted-list"><li style="list-style-type:disc"><code>.{6,}</code> → string should be at least <strong>6 characters long</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8242-c20187f0abc0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-a131-e1050a0bf654" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8130-bbf1-f46a0897cbce" class=""><strong>Problem 21 – Count the Vowels in a String</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-8d08-f5f0afbce04e" class=""><strong>Task</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-9f3c-f0363e59a2d7" class="">Write one line of code that counts how many vowels (<code>a e i o u</code>, upper- or lowercase) appear in <code>text</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e7-a23f-cc2f64605878" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let text = &quot;Regular Expressions Are Fun!&quot;;
+let vowels = (text.match(/[aeiou]/gi) || []).length;
+console.log(vowels);           // 10
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-96f8-c03c58f34556" class=""><strong>Explanation</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811a-8e7a-d076e252721d" class="bulleted-list"><li style="list-style-type:disc"><code>/[aeiou]/i</code> → vowel, case-insensitive</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-9565-df61077708e6" class="bulleted-list"><li style="list-style-type:disc"><code>/.../g</code> → global flag finds <strong>all</strong> matches</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a0-a39c-e00fb5d3b420" class="bulleted-list"><li style="list-style-type:disc"><code>match()</code> returns an array of matches (or <code>null</code>), so <code>|| []</code> guarantees we can call <code>.length</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810b-9f7f-e15132de53ac"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-8dd7-cf572661b80d" class=""><strong>Problem 22 – Detect a 24-Hour Time Stamp</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-9bd2-faf8c7810830" class=""><strong>Task</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-a629-fc54179eaa1b" class="">Create <code>isTime</code> that returns <code>true</code> only for times like <code>09:30</code>, <code>23:59</code>, <code>00:00</code>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811b-b447-f37e757a0896" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function isTime(str) {
+  return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(str);
+}
+
+console.log(isTime(&quot;18:45&quot;));  // true
+console.log(isTime(&quot;25:00&quot;));  // false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-9691-f27ae42ec55d" class=""><strong>Explanation</strong></p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-815b-901d-c98ad2aa4ab1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b1-8eb6-d084c26bbc3c"><th id="@L&lt;_" class="simple-table-header-color simple-table-header">Fragment</th><th id="nn&lt;M" class="simple-table-header-color simple-table-header">Matches</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8183-a318-d9e0aa45b306"><td id="@L&lt;_" class=""><code>^</code> <code>...</code> <code>$</code></td><td id="nn&lt;M" class="">anchors → whole string must match</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-816c-aee1-fa1a084c86d9"><td id="@L&lt;_" class=""><code>[01]\d</code></td><td id="nn&lt;M" class="">00-19 (first digit 0 or 1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81fa-ad8f-fca764d91356"><td id="@L&lt;_" class=""><code>2[0-3]</code></td><td id="nn&lt;M" class="">20-23</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-810d-a5ab-fee7d1f0e347"><td id="@L&lt;_" class="">`(?: …</td><td id="nn&lt;M" class="">… )`</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8148-af63-cbec1b47cd54"><td id="@L&lt;_" class=""><code>:</code></td><td id="nn&lt;M" class="">literal colon</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8168-ad0c-d2db3ca0517d"><td id="@L&lt;_" class=""><code>[0-5]\d</code></td><td id="nn&lt;M" class="">00-59 minutes</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a2-846a-ca0d778521c2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-87d3-c7be77528fa2" class=""><strong>Problem 23 – Replace Multiple Spaces with a Single Space</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-9640-f781cc76af56" class=""><strong>Task</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-8f05-ff5cf1d2dfa2" class="">Given a messy sentence, collapse runs of two or more spaces into <strong>one</strong> space.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8112-99c4-f898e459cb2b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let messy = &quot;This   sentence    has   extra  spaces.&quot;;
+let neat  = messy.replace(/ {2,}/g, &quot; &quot;);
+console.log(neat);             // &quot;This sentence has extra spaces.&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-889e-e734237a53d8" class=""><strong>Explanation</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f9-bd87-f210d0cbb5b0" class="bulleted-list"><li style="list-style-type:disc"><code>{2,}</code> → a space <code>&#x27; &#x27;</code> repeated <strong>2 or more</strong> times</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f4-938d-c140a02c0dfc" class="bulleted-list"><li style="list-style-type:disc"><code>g</code> flag replaces <strong>all</strong> occurrences, not just the first.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bc-af3f-da9e47442a45"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-adab-c490dc640872" class=""><strong>Problem 24 – Check if a String Starts with a Capital Letter</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-b47d-f76d77695422" class=""><strong>Task</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-8fdd-daa9cd306c35" class="">Return <code>true</code> when the first character of <code>str</code> is an uppercase English letter.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8159-bd4c-f606f4b403ae" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function startsWithCapital(str) {
+  return /^[A-Z]/.test(str);
+}
+
+console.log(startsWithCapital(&quot;JavaScript&quot;)); // true
+console.log(startsWithCapital(&quot;python&quot;));     // false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-aca7-c9d430e2e3bf" class=""><strong>Explanation</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ac-9db6-c2f1a112fd0e" class="bulleted-list"><li style="list-style-type:disc"><code>^</code> anchor ensures we look at position 0.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d5-92de-c3faf35b488d" class="bulleted-list"><li style="list-style-type:disc"><code>[A-Z]</code> matches any capital A–Z.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cc-93d5-c814784db39f" class="bulleted-list"><li style="list-style-type:disc">If <code>test()</code> finds a match, it returns <code>true</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816f-a2aa-e375644db122"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-9755-d490e7e3c836" class=""><strong>Problem 25 – Extract File Extension</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-b36e-faeff5c2bc5c" class=""><strong>Task</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-b899-e58597830f5d" class="">Write one line that returns only the extension (text after the final dot) from a filename.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815b-a4ee-c886c7d56a4d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let filename = &quot;archive.backup.tar.gz&quot;;
+let ext = filename.match(/\.([^.]+)$/)[1];
+console.log(ext);              // &quot;gz&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-bcba-d9e8f48a1bd9" class=""><strong>Explanation</strong></p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81b2-a7ba-da1b4cbcf08c" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8105-8e64-ed67f266cf44"><th id="&gt;rLm" class="simple-table-header-color simple-table-header">Fragment</th><th id="R_EP" class="simple-table-header-color simple-table-header">Meaning</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-810d-b522-c26d69094c97"><td id="&gt;rLm" class=""><code>\.</code></td><td id="R_EP" class="">literal dot (escaped)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-810b-8e78-ec2a1c95be02"><td id="&gt;rLm" class=""><code>([^.]+)</code></td><td id="R_EP" class="">capture <strong>1+ characters that are not dots</strong> → extension</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-816e-af9a-ff909a58e0a9"><td id="&gt;rLm" class=""><code>$</code></td><td id="R_EP" class="">anchor → must be at end of string</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81d1-b141-e5fbd6f0ce91"><td id="&gt;rLm" class=""><code>[1]</code></td><td id="R_EP" class="">we take the first (and only) captured group</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-b845-da3148d1550e" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

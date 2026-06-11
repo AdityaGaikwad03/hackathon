@@ -1,0 +1,860 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Week 1 Contest</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8125-a9e7-dee966b7aef0" class="page sans"><header><h1 class="page-title" dir="auto">Week 1 Contest</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-b869-f994da6ab1a2" class=""><strong>Problem: Convert Days to Years, Months, and Days</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8170-a29c-efec7eb2595d" class=""><strong>Problem Statement</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-af96-c33e34833361" class=""><strong>Write a program that takes a number of days as input and converts it into years, months, and remaining days. Assume:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-92d1-cac7276e510a" class=""><strong>1 year = 365 days1 month = 30 days</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8188-9fbe-e81407a56165" class="bulleted-list"><li style="list-style-type:disc">1 year = 365 days</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8113-89e7-c8f27c727e7c" class="bulleted-list"><li style="list-style-type:disc">1 month = 30 days</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818f-bd43-f2c2f895a0b3" class=""><strong>Input</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-b912-c631d7cfd9c5" class=""><strong>A single integer </strong><code><strong>d</strong></code><strong> (1 ≤ d ≤ 10000) representing the number of days.</strong></p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8107-8d9e-ecaafbea4ce2" class=""><strong>Output</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-b9a5-e464d4f1c6af" class=""><strong>Print the result in the format:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81af-8045-c3f68c7747db" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">X years, Y months, Z days
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8182-83c8-c5972b67d942" class=""><strong>Examples</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-a4ed-ff94ee2a9d2a" class=""><strong>Example 1: Input:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81da-ab7e-d40b0724374f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">400
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-bbbc-f785f297a26f" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819c-8851-d92037c20004" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">1 years, 1 months, 5 days
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b8fe-f2d44d2c49ca" class=""><strong>Example 2: Input:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8164-b4d3-c6cb2e1c7d2d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">800
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-b195-ddc4a30d7e01" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8147-ab4e-de48b8f0f68f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">2 years, 2 months, 10 days</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-8dd1-f0bcba7d198c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-96c4-dca73a3aed27" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-ae00-c6dc7d1d83da" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const readline = require(&#x27;readline&#x27;).createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+readline.question(&#x27;&#x27;, input =&gt; {
+  const d = Number(input);
+
+  const years = Math.floor(d / 365);
+  const remainingDaysAfterYears = d % 365;
+
+  const months = Math.floor(remainingDaysAfterYears / 30);
+  const days = remainingDaysAfterYears % 30;
+
+  console.log(`${years} years, ${months} months, ${days} days`);
+
+  readline.close();
+});
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8168-9e3d-e858608471a5"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-a6a5-d8057a5493ec" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-a079-e43061e12f8d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-9e7b-d345352e801a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-85c7-c5c6562f1b81" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-8295-dec8acdf4065" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8178-bd65-d24151e4a686" class=""><strong>Valid Date</strong></h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-835b-eb8050c096fa" class=""><strong>Determine whether a given calendar date is valid or invalid.</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ef-9c43-e493ae4c6feb"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8173-a828-d70c52b35bff" class=""><strong>Rules</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-91ca-cbb2bd35bb85" class=""><strong>Month must be between </strong><code><strong>1</strong></code><strong> and </strong><code><strong>12</strong></code><strong>.Day must fit the month and year:<br/>    ◦ 31-day months: January, March, May, July, August, October, December </strong><code><strong>(1, 3, 5, 7, 8, 10, 12)</strong></code><strong><br/>    ◦ 30-day months: April, June, September, November </strong><code><strong>(4, 6, 9, 11)</strong></code><strong><br/>    ◦ February </strong><code><strong>(2)</strong></code><strong><br/>        ▪ 29 days in a leap year<br/>        ▪ 28 days otherwiseLeap year criteria<br/>    ◦ Divisible by 4 and not divisible by 100, unless also divisible by 400</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8181-a98e-ff0e28e50fce" class="bulleted-list"><li style="list-style-type:disc"><strong>Month</strong> must be between <code>1</code> and <code>12</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-9c40-d63b261a410a" class="bulleted-list"><li style="list-style-type:disc"><strong>Day</strong> must fit the month and year:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814b-af00-e9b9f709ad38" class="bulleted-list"><li style="list-style-type:circle">◦<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-9bac-d9507cea3597" class=""><strong>31-day months: January, March, May, July, August, October, December </strong><code><strong>(1, 3, 5, 7, 8, 10, 12)</strong></code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a5-a626-ca729814fb79" class="bulleted-list"><li style="list-style-type:circle">◦<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-9700-d1d5fc1a8ffb" class=""><strong>30-day months: April, June, September, November </strong><code><strong>(4, 6, 9, 11)</strong></code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8166-885f-f6eb688cfe5d" class="bulleted-list"><li style="list-style-type:circle">◦<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-beb5-fbafaef3f6ca" class=""><strong>February </strong><code><strong>(2)</strong></code></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-8e5f-fd4acb1d7244" class="bulleted-list"><li style="list-style-type:square">▪ 29 days in a <strong>leap year</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-9182-cb15cef7add8" class="bulleted-list"><li style="list-style-type:square">▪ 28 days otherwise</li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8187-82af-c9df4111ded2" class="bulleted-list"><li style="list-style-type:disc"><strong>31-day months</strong>: January, March, May, July, August, October, December <code>(1, 3, 5, 7, 8, 10, 12)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-b3d7-eb941d9a57f2" class="bulleted-list"><li style="list-style-type:disc"><strong>30-day months</strong>: April, June, September, November <code>(4, 6, 9, 11)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fd-9d82-cf95dd1614c2" class="bulleted-list"><li style="list-style-type:disc"><strong>February</strong> <code>(2)</code><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-b9a4-e17f45f45770" class="bulleted-list"><li style="list-style-type:circle"></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-9476-eb537f6dd562" class="bulleted-list"><li style="list-style-type:circle"></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813a-b18f-dd67f48efe25" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815d-be42-e0bc0c83f095" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ac-9415-d6f688de0dd9" class="bulleted-list"><li style="list-style-type:disc"><strong>Leap year</strong> criteria<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813f-9db6-c4cbc4529a05" class="bulleted-list"><li style="list-style-type:circle">◦ Divisible by <strong>4</strong> <strong>and</strong> not divisible by <strong>100</strong>, unless also divisible by <strong>400</strong></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-9465-df3624e12da5" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8195-a0d0-cc7bbec6cc3a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-813d-b2cf-e8295f7d57f8" class=""><strong>Input</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-98d1-cc3c0d0ebdfe" class=""><strong>Three integers (each on its own line):</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ef-b1f5-c4236a6bc868" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">day
+month
+year
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8170-a341-d30231fd8c50"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811f-ab2c-d55d2248e437" class=""><strong>Output</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-b676-ecf3c8d0a939" class=""><strong>Print exactly one of:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8150-ad86-d41b348c8727" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Valid
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-81eb-c9542168af68" class=""><strong>or</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810b-ac95-cc54ba003c5d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Invalid
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ea-b67f-deaad23c45a8"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8119-bf05-c3dbf1e89073" class=""><strong>Constraints</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-b2db-f35e202de6e1" class=""><code><strong>1 ≤ day ≤ 311 ≤ month ≤ 121 ≤ year ≤ 10^5</strong></code></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812f-aa97-e8d51d6f69df" class="bulleted-list"><li style="list-style-type:disc"><code>1 ≤ day ≤ 31</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ee-80f8-e3737bf240bf" class="bulleted-list"><li style="list-style-type:disc"><code>1 ≤ month ≤ 12</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-a4c8-ead41b0fbb74" class="bulleted-list"><li style="list-style-type:disc"><code>1 ≤ year ≤ 10^5</code></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-a367-daa9c5528e32"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8109-9e5c-ed9c5bd8080f" class=""><strong>Examples</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815e-b14d-c7acb5f01ac2" class=""><strong>Example 1</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-aca1-e3167cfd0528" class=""><strong>Input</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817b-8742-ce50ed4daa89" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">29
+2
+2024
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-a156-fc7f20df0d2f" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8138-ae2d-c9b012629ef0" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Valid
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-888d-fb7ca250cf73" class=""><strong>Example 2</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-b8ba-f71b4bc197f7" class=""><strong>Input</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8131-9132-d36167f85ff0" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">31
+4
+2023
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-8a3d-e91468f787da" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e7-aefd-f68eaecf81f5" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Invalid</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-b9dc-ff68b993d28d" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8174-9a0a-e94085ba8866" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8177-85a1-d1c4e7f7b205" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const readline = require(&#x27;readline&#x27;).createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+let inputs = [];
+
+readline.question(&#x27;&#x27;, d =&gt; {
+  inputs.push(Number(d.trim()));
+  readline.question(&#x27;&#x27;, m =&gt; {
+    inputs.push(Number(m.trim()));
+    readline.question(&#x27;&#x27;, y =&gt; {
+      inputs.push(Number(y.trim()));
+      readline.close();
+
+      const day = inputs[0];
+      const month = inputs[1];
+      const year = inputs[2];
+
+      // ✅ Basic checks
+      if (month &lt; 1 || month &gt; 12 || day &lt; 1 || day &gt; 31 || year &lt; 1 || year &gt; 100000) {
+        console.log(&quot;Invalid&quot;);
+        return;
+      }
+
+      // ✅ Leap year check
+      let isLeap = false;
+      if ((year % 4 === 0 &amp;&amp; year % 100 !== 0) || year % 400 === 0) {
+        isLeap = true;
+      }
+
+      // ✅ Max days per month
+      let maxDays;
+      if (month === 2) {
+        maxDays = isLeap ? 29 : 28;
+      } else if (
+        month === 4 || month === 6 ||
+        month === 9 || month === 11
+      ) {
+        maxDays = 30;
+      } else {
+        maxDays = 31;
+      }
+
+      // ✅ Final check
+      if (day &lt;= maxDays) {
+        console.log(&quot;Valid&quot;);
+      } else {
+        console.log(&quot;Invalid&quot;);
+      }
+    });
+  });
+});
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-b39d-f7f27c723067" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-a60e-eafb088426d0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-a381-d72c370ece29" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-aca5-c8d4f66f735d" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8157-a23f-dde7a600a573" class="">Problem - 3</h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-9243-c32d77ceca0e" class=""><strong>E-commerce company &quot;ShopEasy&quot; has an online shopping platform that allows users to purchase products from various categories. The company uses JavaScript to implement business logic on the client-side. One of the features of the platform is to offer discounts to customers based on their purchase history. The discounts are calculated using a complex expression involving multiple conditions and operators.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-a65d-fa558a46c9fc" class=""><strong>You are tasked with debugging an issue in the discount calculation logic, where the expression </strong><code><strong>const result = 5 + 10 * 2 &gt; 28 &amp;&amp; (true || false)</strong></code><strong> is not producing the expected output. Your goal is to evaluate this expression and explain step-by-step how you would arrive at the final result.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-965f-c8f340c761d0" class=""><strong>Assume that you have access to a JavaScript console where you can write code and execute it. You need to provide a clear explanation of how you would approach this problem, including any intermediate calculations or evaluations.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-9fe5-d5c750dc2e65" class=""><strong>Please provide your approach to solve this problem.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-a524-c9d891a7d0b4" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d3-9142-da6dc2f420f4" class="">Solution</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81a2-9c04-d233afd6c053" class="">the expression const result = 5 + 10 * 2 &gt; 28 &amp;&amp; (true || false) is not producing the correct result</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-8676-f31a68fb3ff8" class="">Let’s understand what the <strong>business logic</strong> likely <strong>intended</strong>, then <strong>rewrite the expression</strong> so it behaves correctly.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-b66f-edc28b1257c2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818c-8df9-f8071cd3ac7c" class="">🧠 Current Behavior:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812a-b782-dd98bb71f597" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const result = 5 + 10 * 2 &gt; 28 &amp;&amp; (true || false);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-8fa5-e8c11530243b" class="">Evaluates to:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e3-89ff-f71d78fbe895" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">5 + 10 * 2 = 25
+25 &gt; 28 = false
+false &amp;&amp; (true || false) = false
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8108-87c6-ea78c8766cf1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-b565-f17ce622ceab" class="">💡 Likely Intention of Business Logic</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-9e6d-d024cad0446b" class="">If it’s a <strong>discount logic</strong>, the developer probably meant:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-812b-a6ca-f0695a564c70" class="">&quot;If (5 + 10) * 2 &gt; 28, and (true OR false), then grant discount&quot;</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-921a-c4c72d908d12" class="">But due to <strong>operator precedence</strong>, it’s not grouped correctly.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8189-8be8-d13960c0e975"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815a-a7ce-ddfe0f17f60f" class="">✅ Correct Expression with Parentheses:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d9-9225-f09a2bff0f37" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const result = (5 + 10) * 2 &gt; 28 &amp;&amp; (true || false);
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ff-a964-c2dfc7239fce" class="">🔍 Evaluation:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8149-a91b-e20e6f71f9da" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">(5 + 10) * 2 = 15 * 2 = 30
+30 &gt; 28 = true
+(true || false) = true
+true &amp;&amp; true = ✅ true
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815e-b160-ec8d82e06178"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8140-b2b6-fec27fe51cd5" class="">✅ Final Answer:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812e-8b6c-c6542a56d218" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const result = (5 + 10) * 2 &gt; 28 &amp;&amp; (true || false);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-9c5c-cae0199ccbf4" class="">✔️ This will now produce <code>true</code>, which is likely the intended outcome.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817a-836b-c692602860ee"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81df-9d31-f23024c865a2" class="">🧪 Summary:</h3></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-811a-b9b5-edc2c0abc8b5" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-813b-aeae-fb7edad782b9"><td id=":Xms" class="">Original Expression</td><td id="mY@;" class="">Result</td><td id="_?n~" class="">Problem</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8189-a659-f314e5f7fe44"><td id=":Xms" class="">`5 + 10 * 2 &gt; 28 &amp;&amp; (true</td><td id="mY@;" class=""></td><td id="_?n~" class="">false)`</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-814d-a244-d9ad6906c1e2"><td id=":Xms" class="">`(5 + 10) * 2 &gt; 28 &amp;&amp; (true</td><td id="mY@;" class=""></td><td id="_?n~" class="">false)`</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-adf2-de8396a0970c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-8237-fd0065c6bd25" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-81ee-e600d156e6d7" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8164-93ae-fc0fb6f74c40" class="">Problem - 4</h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-a569-f2e6108aabf8" class=""><strong>A social media company, &quot;ConnectMe&quot;, wants to develop a feature to recommend the most popular post of the day based on the number of likes, comments, and shares. The feature should be able to take three distinct numbers as input, representing the number of likes, comments, and shares respectively, and return the greatest of the three numbers. The company wants to implement this feature using both ternary operators and switch-case statements in JavaScript.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811e-beb0-d4d27d79db50" class=""><strong>Write a JavaScript code snippet that takes three distinct numbers as input and returns the greatest of the three numbers using both ternary operators and switch-case statements.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-b07b-db56f5eb7291" class=""><strong>Assume that the input numbers are stored in variables </strong><code><strong>likes</strong></code><strong>, </strong><code><strong>comments</strong></code><strong>, and </strong><code><strong>shares</strong></code><strong>.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-a3b7-ceb3f82af791" class=""><strong>You can use the following markdown for writing your code:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ac-b03d-d49a040c7fa4" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">// your code here</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-93c4-e78d510ce330" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-8c5f-f04ad8b73b28" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-8e9a-d229e3682e1b" class="">✅ <strong>Using Ternary Operator:</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f3-8a6d-f96e816d0fb6" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">// Input values
+const likes = 120;
+const comments = 350;
+const shares = 200;
+
+// Using nested ternary to find the greatest
+const greatest = (likes &gt; comments)
+  ? (likes &gt; shares ? likes : shares)
+  : (comments &gt; shares ? comments : shares);
+
+console.log(&quot;Greatest using ternary:&quot;, greatest);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818e-86a6-d789fd2186ed"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8153-8466-e91f018a5c4f" class="">✅ <strong>Using Switch-Case Statement:</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e9-ae17-cf1c38821a36" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">// Input values
+const likes = 120;
+const comments = 350;
+const shares = 200;
+
+// First, find max value using Math.max (to simplify switch)
+const max = Math.max(likes, comments, shares);
+
+switch (max) {
+  case likes:
+    console.log(&quot;Greatest using switch: Likes =&quot;, likes);
+    break;
+  case comments:
+    console.log(&quot;Greatest using switch: Comments =&quot;, comments);
+    break;
+  case shares:
+    console.log(&quot;Greatest using switch: Shares =&quot;, shares);
+    break;
+  default:
+    console.log(&quot;Something went wrong.&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e8-85e4-c93df83a8101"/></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

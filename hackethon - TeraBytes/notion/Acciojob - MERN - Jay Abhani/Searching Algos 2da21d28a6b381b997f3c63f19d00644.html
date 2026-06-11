@@ -1,0 +1,941 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Searching Algos</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81b9-97f3-c63f19d00644" class="page sans"><header><h1 class="page-title" dir="auto">Searching Algos</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8183-9eaa-f7d02b67ff06" class="">🔍 Linear Search in JavaScript – Explained in Detail</h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8104-84af-ecc340874147"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81da-9426-cc3e16810b16" class="">✅ What is Linear Search?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-926e-d222827b98f6" class=""><strong>Linear Search</strong> (also known as <strong>sequential search</strong>) is the simplest searching algorithm where you <strong>iterate through each element</strong> of an array to find a target value.</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c6-a347-d63ba3b532ab" class="bulleted-list"><li style="list-style-type:disc"><strong>Time Complexity:</strong> <code>O(n)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8161-bca9-ea27c6607760" class="bulleted-list"><li style="list-style-type:disc"><strong>Space Complexity:</strong> <code>O(1)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8146-a9e4-e43187760e07" class="bulleted-list"><li style="list-style-type:disc">Best case: <code>O(1)</code> (element is at the first index)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816c-8f88-cb212af2b842" class="bulleted-list"><li style="list-style-type:disc">Worst case: <code>O(n)</code> (element not found or at the end)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8141-aff3-cf2ad9ea69bc"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ed-aaba-cdfb5fabe85e" class="">🧠 How It Works</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81de-85f6-c2ae362610bb" class="bulleted-list"><li style="list-style-type:disc">Start from the <strong>first element</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-9aaf-f6ccfbe98f72" class="bulleted-list"><li style="list-style-type:disc">Compare it with the <strong>target value</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-9a80-cf8fc188784e" class="bulleted-list"><li style="list-style-type:disc">If matched, return the index (or value).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8132-a241-eaa0bc480ce2" class="bulleted-list"><li style="list-style-type:disc">If not, move to the <strong>next element</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-a06b-fd0d5921619e" class="bulleted-list"><li style="list-style-type:disc">If the end is reached and no match is found, return <code>1</code> or a &quot;not found&quot; message.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8138-9ffc-d3c5130f7683"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8122-97a0-eb57df383a76" class="">🧪 Basic Example – Return Index</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8108-8675-c27d7ce80aea" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function linearSearch(arr, target) {
+  for (let i = 0; i &lt; arr.length; i++) {
+    // Compare current element with target
+    if (arr[i] === target) {
+      return i; // Return the index if found
+    }
+  }
+  return -1; // Return -1 if not found
+}
+
+let numbers = [5, 3, 8, 4, 9];
+console.log(linearSearch(numbers, 4)); // Output: 3
+console.log(linearSearch(numbers, 7)); // Output: -1
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a0-9095-d418c16a63a0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fa-8d2f-ec887f330fd4" class="">🧪 Modified Version – Return Boolean</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ce-b3f4-fc02448dc392" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function isFound(arr, target) {
+  for (let element of arr) {
+    if (element === target) {
+      return true;
+    }
+  }
+  return false;
+}
+
+console.log(isFound([1, 2, 3, 4], 3)); // true
+console.log(isFound([1, 2, 3, 4], 9)); // false
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d3-9a9a-cda078930431"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814e-b8de-f40ade0642b8" class="">🧪 Linear Search on Strings</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ff-94fc-f196e9117025" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function linearSearchString(str, char) {
+  for (let i = 0; i &lt; str.length; i++) {
+    if (str[i] === char) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+console.log(linearSearchString(&quot;hello&quot;, &quot;e&quot;)); // 1
+console.log(linearSearchString(&quot;hello&quot;, &quot;z&quot;)); // -1
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-bec8-fde90219d702"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ae-9ccc-d3cf1fbfd56e" class="">🔁 Linear Search with Objects/Array of Objects</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c6-b604-e03b8084bd00" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let users = [
+  { id: 1, name: &quot;Ujjwal&quot; },
+  { id: 2, name: &quot;Ravi&quot; },
+  { id: 3, name: &quot;Amit&quot; }
+];
+
+function findUserByName(arr, name) {
+  for (let i = 0; i &lt; arr.length; i++) {
+    if (arr[i].name === name) {
+      return arr[i];
+    }
+  }
+  return null;
+}
+
+console.log(findUserByName(users, &quot;Ravi&quot;)); // { id: 2, name: &quot;Ravi&quot; }
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ec-85b6-d06277e2ea19"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8164-a020-dba1c4d45aa1" class="">🧮 Time and Space Complexity Analysis</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8157-91a6-ddcc6ca05c71" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8113-8e5d-c8d43ca1225d"><td id="nwWt" class="">Scenario</td><td id="&gt;lUE" class="">Time Complexity</td><td id="&lt;Pii" class="">Explanation</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e0-bd59-ef79b1b1c18f"><td id="nwWt" class="">Best Case</td><td id="&gt;lUE" class="">O(1)</td><td id="&lt;Pii" class="">First element matches</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-814f-9b54-c230f87953c6"><td id="nwWt" class="">Average Case</td><td id="&gt;lUE" class="">O(n)</td><td id="&lt;Pii" class="">Match in middle</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-815f-bc9e-e85857c2e588"><td id="nwWt" class="">Worst Case</td><td id="&gt;lUE" class="">O(n)</td><td id="&lt;Pii" class="">Match at end or not present</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8153-be3c-d8cd762f69d3"><td id="nwWt" class="">Space Complexity</td><td id="&gt;lUE" class="">O(1)</td><td id="&lt;Pii" class="">Only one index variable is used</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c5-b3d7-f3207c418234"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cb-8329-d5bebe4db3bb" class="">📌 When to Use Linear Search?</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ee-8e6f-d422c98a638f" class="bulleted-list"><li style="list-style-type:disc">When the array is <strong>small or unsorted</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-9b9c-cc28fe3dae9d" class="bulleted-list"><li style="list-style-type:disc">When <strong>no additional memory</strong> (like hash maps) should be used</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8119-bf79-ebbd245ffa53" class="bulleted-list"><li style="list-style-type:disc">When a <strong>simple solution</strong> is acceptable</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d6-9327-e8faa93b9fee"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c0-a618-e3c3c1a44502" class="">❌ Limitations</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-bba0-c718a4164b2f" class="bulleted-list"><li style="list-style-type:disc">Slow for <strong>large datasets</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c6-84e1-ef1af17eecfa" class="bulleted-list"><li style="list-style-type:disc">Inefficient compared to <strong>binary search</strong> (on sorted arrays)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811f-be71-ffe581fb76e8"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812a-9c87-d31562379326" class="">✅ Summary</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812d-85f6-f1e574c89f6d" class="bulleted-list"><li style="list-style-type:disc">Linear Search is a <strong>simple</strong> and <strong>brute-force</strong> method.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8144-a627-c6cf524dbd99" class="bulleted-list"><li style="list-style-type:disc">It checks every element <strong>one by one</strong> until the target is found.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a4-a51d-f0b093572e50" class="bulleted-list"><li style="list-style-type:disc">Use it for <strong>unsorted arrays</strong> or <strong>quick, small-scale lookups</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8160-a563-dfa7f9267460" class="bulleted-list"><li style="list-style-type:disc">For sorted arrays, consider using <strong>binary search</strong> for better performance (<code>O(log n)</code>).</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-8aa5-c713e61b2c4d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-8bb7-d4a3c2b2873e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-b544-fd6ddeb2849a" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8146-96b1-f05577a8faa1" class="">🔍 Binary Search in JavaScript – Explained in Detail</h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-bdd6-d6dbc72e4a02"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-b21a-ed3160b4e13a" class="">✅ What is Binary Search?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-acce-e79a494f45a0" class=""><strong>Binary Search</strong> is a highly efficient searching algorithm used to find an element in a <strong>sorted array</strong>. It works by <strong>repeatedly dividing the search range in half</strong>, eliminating half of the elements each time.</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8143-9dee-c3f7db26b971" class="">⚠️ Important: The array must be sorted in ascending or descending order.</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ae-8121-f5123c80a26c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8117-9483-e9a7e8fc0275" class="">🧠 How Binary Search Works</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-819f-981b-e3c16e73aeae" class="numbered-list" start="1"><li>Start with the <strong>low</strong> (start of the array) and <strong>high</strong> (end of the array) pointers.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8175-a4cc-de57a0126636" class="numbered-list" start="2"><li>Find the <strong>middle element</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f7-a42e-dd8cf9c29c3e" class="numbered-list" start="3"><li>If the <strong>middle value equals the target</strong>, return the index.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81df-94b3-d78356c75066" class="numbered-list" start="4"><li>If the target is <strong>less than the middle</strong>, search the <strong>left half</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8178-a221-c6cb14e2105f" class="numbered-list" start="5"><li>If the target is <strong>greater than the middle</strong>, search the <strong>right half</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8145-9088-c6571f367b17" class="numbered-list" start="6"><li>Repeat until <code>low &gt; high</code>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-b9cf-dec7054dedb0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b7-896e-e12a7d07470b" class="">⏱️ Time &amp; Space Complexity</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-810f-b1ce-c3d97284f58c" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8177-84cc-f409f9cc5ebc"><td id="{{XF" class="">Scenario</td><td id="jmue" class="">Time Complexity</td><td id="Uy_Y" class="">Space Complexity</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81bd-846c-e828a9d0df53"><td id="{{XF" class="">Best Case</td><td id="jmue" class="">O(1)</td><td id="Uy_Y" class="">O(1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8165-a33b-f7c30b01d94b"><td id="{{XF" class="">Average Case</td><td id="jmue" class="">O(log n)</td><td id="Uy_Y" class="">O(1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e8-9ef2-e45e71db6635"><td id="{{XF" class="">Worst Case</td><td id="jmue" class="">O(log n)</td><td id="Uy_Y" class="">O(1)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8132-9cf8-e8c8e773fd6b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81db-9521-d4a693d0c6e6" class="">🛠️ Binary Search – Iterative Version</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81be-880b-df8a5894b956" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function binarySearch(arr, target) {
+  let low = 0;
+  let high = arr.length - 1;
+
+  while (low &lt;= high) {
+    let mid = Math.floor((low + high) / 2);
+
+    if (arr[mid] === target) {
+      return mid; // Target found
+    } else if (arr[mid] &lt; target) {
+      low = mid + 1; // Search right half
+    } else {
+      high = mid - 1; // Search left half
+    }
+  }
+
+  return -1; // Target not found
+}
+
+let numbers = [2, 4, 6, 8, 10, 12, 14];
+console.log(binarySearch(numbers, 10)); // Output: 4
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8134-9ca8-f8b53207b76b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812b-ac54-c23c6cff3edb" class="">🧠 Dry Run Example</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-9fa9-d13d7cf0b617" class="">Array: <code>[2, 4, 6, 8, 10, 12, 14]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-bffe-f8e252cd4886" class="">Target: <code>10</code></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-bed3-d0c84ad6699e" class="bulleted-list"><li style="list-style-type:disc">Iteration 1: low = 0, high = 6 → mid = 3 → arr[3] = 8<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-8b78-e253beb3b2cd" class="">→ 10 &gt; 8 → search in right half (low = 4)</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-9d7c-f3a4b128c707" class="bulleted-list"><li style="list-style-type:disc">Iteration 2: low = 4, high = 6 → mid = 5 → arr[5] = 12<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-99f5-e82e3a84722e" class="">→ 10 &lt; 12 → search in left half (high = 4)</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810d-919b-c2426906fb15" class="bulleted-list"><li style="list-style-type:disc">Iteration 3: low = 4, high = 4 → mid = 4 → arr[4] = 10 → <strong>found</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8169-b3da-ebbf684fb875"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b9-aff7-c043d8dd3995" class="">🧑‍💻 Binary Search – Recursive Version</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8166-be28-eb564e758222" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function binarySearchRecursive(arr, target, low = 0, high = arr.length - 1) {
+  if (low &gt; high) return -1;
+
+  let mid = Math.floor((low + high) / 2);
+
+  if (arr[mid] === target) return mid;
+  else if (arr[mid] &gt; target) {
+    return binarySearchRecursive(arr, target, low, mid - 1);
+  } else {
+    return binarySearchRecursive(arr, target, mid + 1, high);
+  }
+}
+
+console.log(binarySearchRecursive([1, 3, 5, 7, 9], 5)); // Output: 2
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8107-abe1-ea46cce73284"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a0-8287-c5115cc1746b" class="">🧪 Handling Edge Cases</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-9b5e-d5edab635a50" class="bulleted-list"><li style="list-style-type:disc">Array is empty → return -1</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-86e0-c66530c78032" class="bulleted-list"><li style="list-style-type:disc">Target not found → return -1</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-84aa-f6f744d06980" class="bulleted-list"><li style="list-style-type:disc">Array not sorted → <strong>binary search won&#x27;t work</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8189-ae75-e1f01e89f9f5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cf-81dd-f435286de062" class="">⚠️ Sorted Input Required</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-b909-cbf03aa6a345" class="">Always ensure the array is <strong>sorted</strong> before applying binary search.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816a-a003-e25055beb4e0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [10, 3, 7, 1];
+arr.sort((a, b) =&gt; a - b); // Sort before binary search
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8167-a5d7-c7c84fdd1e75"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8141-9661-dd2a8bfad410" class="">✅ Use Cases</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-afe7-cb3f449ee49b" class="bulleted-list"><li style="list-style-type:disc">Searching in large sorted datasets</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-a878-e5542ad6b7a3" class="bulleted-list"><li style="list-style-type:disc">Searching in dictionaries or sorted user lists</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8151-aff8-eca47e47ce02" class="bulleted-list"><li style="list-style-type:disc">Implementing efficient lookup features (e.g., auto-suggestions)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8116-96aa-e3c4e8689378"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814e-9a0b-d853fd29479a" class="">❌ Limitations</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e8-a8e9-d8a79915ef93" class="bulleted-list"><li style="list-style-type:disc">Only works on sorted arrays</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8117-8221-f9e91fc59632" class="bulleted-list"><li style="list-style-type:disc">Less efficient for small arrays (linear search may be faster)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819e-bdde-e374f040692f" class="bulleted-list"><li style="list-style-type:disc">Not useful if data changes frequently (requires re-sorting)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bd-bfe6-de8f060b4a57"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f9-b729-c68919df5732" class="">📌 Summary</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8147-9180-c325d0d7d034" class="bulleted-list"><li style="list-style-type:disc">Binary Search is <strong>fast</strong> (<code>O(log n)</code>) for sorted data.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-a5ad-e9330fde8f71" class="bulleted-list"><li style="list-style-type:disc">It repeatedly <strong>halves the search space</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8196-bd26-c0f0ea621331" class="bulleted-list"><li style="list-style-type:disc">Prefer <strong>iterative</strong> for simplicity, <strong>recursive</strong> for conceptual clarity.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813a-bae0-f8158d787746" class="bulleted-list"><li style="list-style-type:disc">Always ensure the array is <strong>sorted</strong> before applying it.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-97e1-c37ca85f1e90" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-8008-cb41f20aee11" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b15d-fd45c369beff" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-aa41-d1dab485361b" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812a-8bbb-cf913352e529" class="">🔍 What is a <code>Map</code>?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-8072-e75c78b6b11f" class="">A <code>Map</code> is a collection of elements where each element is stored as a <strong>key-value pair</strong>. It remembers the <strong>original insertion order</strong> of the keys, meaning you can iterate over the map in the order in which elements were added.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814d-8e0b-e1e5f61231c9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let map = new Map();
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81df-9f17-eb00f8a5e6f0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ab-b26d-cf95db960d03" class="">✅ Why Use <code>Map</code> Instead of Object?</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8143-aa57-f71b1f2b3062" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-812e-945f-d2c80c0ebf65"><td id="c;Ws" class="">Feature</td><td id="W[OA" class=""><code>Map</code></td><td id="gLny" class=""><code>Object</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8167-8600-e01ac30a998a"><td id="c;Ws" class="">Key Types</td><td id="W[OA" class="">Any (objects, functions, etc)</td><td id="gLny" class="">Only strings or symbols</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-813f-8e62-fc74f4127722"><td id="c;Ws" class="">Order of Keys</td><td id="W[OA" class="">Ordered</td><td id="gLny" class="">Unordered</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8119-a051-fab4b2bc0a3b"><td id="c;Ws" class="">Size property</td><td id="W[OA" class=""><code>map.size</code></td><td id="gLny" class="">Need manual tracking</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8150-b44e-cb6221720ec9"><td id="c;Ws" class="">Iteration</td><td id="W[OA" class=""><code>map.forEach</code>, <code>for...of</code></td><td id="gLny" class="">More cumbersome</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8137-b63c-e44f643e9e42"><td id="c;Ws" class="">Performance (frequent insert/delete)</td><td id="W[OA" class="">Better</td><td id="gLny" class="">Slower in some cases</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ac-91f0-f41cf9901cac"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816a-ae84-d7ce285cbf8e" class="">🛠️ Creating a Map</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e9-b6f4-ff3746cb6f8f" class="">1. <strong>Empty Map</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8168-b527-eaea26190ed4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let myMap = new Map();
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819d-9f2c-defb91003520" class="">2. <strong>Map with initial values</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c1-a2e9-def2804e62bb" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let myMap = new Map([
+  [&#x27;name&#x27;, &#x27;Ujjwal&#x27;],
+  [&#x27;age&#x27;, 25],
+  [&#x27;isStudent&#x27;, true]
+]);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b9-9918-cba793213c2e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e3-a84b-c7fe0138b570" class="">📌 Key Methods of Map</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815c-be31-da1de6fc72b9" class="">1. <code>set(key, value)</code> → Adds or updates an entry</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8155-9ccd-f2d936a775b8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">myMap.set(&#x27;language&#x27;, &#x27;JavaScript&#x27;);
+myMap.set(10, &#x27;ten&#x27;); // Key can be a number
+myMap.set(true, &#x27;yes&#x27;); // Boolean key
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-a62e-d1a7c2902232" class="">2. <code>get(key)</code> → Retrieves the value</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818f-8968-fd8bb305368c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(myMap.get(&#x27;language&#x27;)); // JavaScript
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8100-a8f8-e9c19ffc9b86" class="">3. <code>has(key)</code> → Checks if a key exists</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e0-bfd4-d12ec2c5bd8c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(myMap.has(10)); // true
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ae-ab96-fb53187045fb" class="">4. <code>delete(key)</code> → Removes a specific element</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fc-8782-ea3e236fcbb8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">myMap.delete(10);
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8127-9af1-e9251f628622" class="">5. <code>clear()</code> → Removes all elements</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8199-a929-dadd0f4bf60e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">myMap.clear();
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8125-883e-e6bd963f8ebb" class="">6. <code>size</code> → Returns the number of elements</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8191-86a2-cc349707b69e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(myMap.size); // 0
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f2-9a04-f657876c50a3"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8103-94b1-d3fd70f6279b" class="">🔁 Iterating a Map</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b3-8889-d67ae10f710b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let map = new Map([
+  [&#x27;a&#x27;, 1],
+  [&#x27;b&#x27;, 2],
+  [&#x27;c&#x27;, 3]
+]);
+
+// 1. for...of (entries)
+for (let [key, value] of map) {
+  console.log(`${key} =&gt; ${value}`);
+}
+
+// 2. keys only
+for (let key of map.keys()) {
+  console.log(key);
+}
+
+// 3. values only
+for (let value of map.values()) {
+  console.log(value);
+}
+
+// 4. forEach
+map.forEach((value, key) =&gt; {
+  console.log(`${key}: ${value}`);
+});
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811f-992e-f122d6e05617"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8182-9913-d53abad3b71d" class="">💡 Key Features</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ab-9fab-eb90a0a9a7e0" class="numbered-list" start="1"><li><strong>Preserves Insertion Order</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-a7b9-c2a558851337" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let m = new Map();
+m.set(&#x27;x&#x27;, 1);
+m.set(&#x27;y&#x27;, 2);
+// Iteration will return x before y
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e5-b575-c59db9297a36" class="numbered-list" start="2"><li><strong>Accepts Objects as Keys</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a2-938c-c8737da3ada7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let obj = { id: 1 };
+m.set(obj, &#x27;Object Value&#x27;);
+console.log(m.get(obj)); // Object Value
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8186-b1d1-f2f92f11893c" class="numbered-list" start="3"><li><strong>Distinct NaN keys allowed</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814d-9061-d660a9aabd15" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">m.set(NaN, &#x27;not a number&#x27;);
+console.log(m.get(NaN)); // not a number
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-844e-c3364a38816b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811f-b9e9-c3fddb112e5e" class="">🔄 Map vs Object - When to Use What?</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81d8-8b49-ed34fabcc02c" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811d-8833-f07487d73de7"><td id="}~R}" class="">Use Case</td><td id="ocPM" class="">Choose</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e7-8bc4-c96656ccc9b1"><td id="}~R}" class="">Frequent addition/removal of entries</td><td id="ocPM" class=""><code>Map</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-813e-845e-e312fcac1d8b"><td id="}~R}" class="">Keys need to be non-string values</td><td id="ocPM" class=""><code>Map</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8172-bc46-c7d02aa90399"><td id="}~R}" class="">JSON serialization needed</td><td id="ocPM" class=""><code>Object</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a0-b29e-d4580661f25b"><td id="}~R}" class="">Simple key-value pairs with string keys</td><td id="ocPM" class=""><code>Object</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8166-9809-fc54e8fd88ce"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818b-86a6-cc45a95576aa" class="">✅ Practical Example</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8112-91db-f65d6c42b814" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let userRoles = new Map();
+
+userRoles.set(&#x27;Ujjwal&#x27;, &#x27;Admin&#x27;);
+userRoles.set(&#x27;Ravi&#x27;, &#x27;Editor&#x27;);
+userRoles.set(&#x27;Amit&#x27;, &#x27;Viewer&#x27;);
+
+// Check Role
+if (userRoles.get(&#x27;Ravi&#x27;) === &#x27;Editor&#x27;) {
+  console.log(&#x27;Ravi can edit content.&#x27;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8126-8f3e-f9781c2c72e9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8126-b122-cf4c2cd637f7" class="">🧠 Summary</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8111-a747-cc708d3fa24b" class="bulleted-list"><li style="list-style-type:disc"><code>Map</code> is ideal for more complex key-value pairs.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-8762-ea8245d63908" class="bulleted-list"><li style="list-style-type:disc">It maintains insertion order, unlike plain objects.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81da-919c-c42c44a60cde" class="bulleted-list"><li style="list-style-type:disc">It provides better performance for large-scale operations or frequent additions/removals.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f9-9c77-cbe7a1fcb089" class="bulleted-list"><li style="list-style-type:disc">It supports any data type as a key, including functions and objects.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-9890-e125f88de145" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-aee2-ea850375942f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-9e65-dedbb92adbb7" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816e-adea-fd632b8a733e" class=""><strong>Problem 1: Count Frequency of Elements in an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-bca7-c9852262104a" class=""><strong>Description:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-babc-d986825dcefb" class="">Given an array of numbers, count how many times each number appears.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-bfa6-d9c118a6970f" class=""><strong>Input:</strong> <code>[1, 2, 2, 3, 1, 4, 2]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-bdd9-fa0af76210d5" class=""><strong>Output:</strong> <code>{1 =&gt; 2, 2 =&gt; 3, 3 =&gt; 1, 4 =&gt; 1}</code></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8148-9aa0-c5af171be953" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function countFrequency(arr) {
+  let map = new Map();
+
+  for (let num of arr) {
+    // If number exists, increment count, else set to 1
+    map.set(num, (map.get(num) || 0) + 1);
+  }
+
+  return map;
+}
+
+console.log(countFrequency([1, 2, 2, 3, 1, 4, 2]));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8156-9068-c09837368726"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-ba91-fd613d51b375" class=""><strong>Problem 2: Find First Non-Repeating Element</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-a369-e5c8d0f321b8" class=""><strong>Description:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-a9d3-e12ddf7a8b68" class="">Return the first element in the array that appears only once.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-aa52-fdc7da34c9b8" class=""><strong>Input:</strong> <code>[2, 3, 4, 2, 3, 5, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-b36b-dd300d47f270" class=""><strong>Output:</strong> <code>5</code></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819e-a6f6-e5da834603b1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function firstNonRepeating(arr) {
+  let freqMap = new Map();
+
+  for (let num of arr) {
+    freqMap.set(num, (freqMap.get(num) || 0) + 1);
+  }
+
+  for (let num of arr) {
+    if (freqMap.get(num) === 1) return num;
+  }
+
+  return null;
+}
+
+console.log(firstNonRepeating([2, 3, 4, 2, 3, 5, 4]));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813d-89c9-d8b1a407fa9d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810f-b439-cbc8bb6f75c1" class=""><strong>Problem 3: Check if Two Strings are Anagrams</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-90c9-e686dec53647" class=""><strong>Description:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-8baf-eec6634f1ef3" class="">Two strings are anagrams if they contain the same characters with the same frequency.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-8a7a-f9e299468b1a" class=""><strong>Input:</strong> <code>&quot;listen&quot;</code>, <code>&quot;silent&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-869e-c4257c3f68ab" class=""><strong>Output:</strong> <code>true</code></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817f-8c82-d80abfc11109" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function areAnagrams(str1, str2) {
+  if (str1.length !== str2.length) return false;
+
+  let map = new Map();
+
+  for (let char of str1) {
+    map.set(char, (map.get(char) || 0) + 1);
+  }
+
+  for (let char of str2) {
+    if (!map.has(char)) return false;
+    map.set(char, map.get(char) - 1);
+    if (map.get(char) &lt; 0) return false;
+  }
+
+  return true;
+}
+
+console.log(areAnagrams(&quot;listen&quot;, &quot;silent&quot;));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812d-be6b-efa80503079b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-95a8-e09b8ee29ae1" class=""><strong>Problem 4: Store and Retrieve Student Grades</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-98d6-de09a98243b1" class=""><strong>Description:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-aceb-e681e6210968" class="">Store student names and their grades. Then retrieve the grade of a specific student.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814a-80de-f67bcc04714c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function studentGrades() {
+  let grades = new Map();
+
+  // Set grades
+  grades.set(&quot;Amit&quot;, 85);
+  grades.set(&quot;Ravi&quot;, 92);
+  grades.set(&quot;Ujjwal&quot;, 78);
+
+  // Retrieve
+  console.log(&quot;Grade of Ravi:&quot;, grades.get(&quot;Ravi&quot;));
+}
+
+studentGrades();
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-8833-f2b70db05a03"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b2-8705-f4bab42c832a" class=""><strong>Problem 5: Remove Duplicates from an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-a60d-d6225da9a609" class=""><strong>Description:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-90e9-ea776135d810" class="">Use a Map to filter unique elements and preserve the order.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-8594-d92e74721ea1" class=""><strong>Input:</strong> <code>[1, 2, 2, 3, 1, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-bed5-de45823511d2" class=""><strong>Output:</strong> <code>[1, 2, 3, 4]</code></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-954c-d075feab3269" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function removeDuplicates(arr) {
+  let map = new Map();
+
+  for (let num of arr) {
+    map.set(num, true); // Only one key per number
+  }
+
+  return Array.from(map.keys());
+}
+
+console.log(removeDuplicates([1, 2, 2, 3, 1, 4]));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-ab2f-c7e577b913ed" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

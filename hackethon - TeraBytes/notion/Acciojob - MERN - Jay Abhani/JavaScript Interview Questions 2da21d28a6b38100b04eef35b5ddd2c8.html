@@ -1,0 +1,863 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>JavaScript Interview Questions</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8100-b04e-ef35b5ddd2c8" class="page sans"><header><h1 class="page-title" dir="auto">JavaScript Interview Questions</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ee-b0e7-ceaa68fbe4ac" class="">🧩 <strong>JavaScript Interview – Set 1 : Core JS Basics</strong></h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8146-adb5-d37d352b8e8e" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8178-bbed-db0324578e9c"><th id="V&gt;uR" class="simple-table-header-color simple-table-header">Type</th><th id="fXn&lt;" class="simple-table-header-color simple-table-header">Focus</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8166-9ecf-fb1df76ee8d5"><td id="V&gt;uR" class="">Theory</td><td id="fXn&lt;" class="">Fundamental concepts (Hoisting, Comparison Operators, Event Phases)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8193-b92f-e6d1b166d1b9"><td id="V&gt;uR" class="">Predict Output</td><td id="fXn&lt;" class="">Scope &amp; Hoisting Behavior</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8109-9c9e-d706fcc8acd5"><td id="V&gt;uR" class="">Coding</td><td id="fXn&lt;" class="">Strings, Arrays, DOM Manipulation</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8188-8b3f-ddb922b239e8"><td id="V&gt;uR" class="">Logic Puzzle</td><td id="fXn&lt;" class="">JavaScript Quirks</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8197-b941-f0ec07a12e8c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817c-b339-e581e2b77171" class=""><strong>1️⃣ (Theory)</strong> Explain <strong>Hoisting</strong> with an example.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-bc85-e466fdf53687" class="">👉 What will the following code print and why?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8152-96ea-d057e67bfd4f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(a);
+var a = 10;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9a92-c05f5c95f196" class="">✅ <strong>Output:</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-b256-e3c999c3f9db" class="">🧠 <strong>Explanation:</strong> Variable <code>a</code> is hoisted (i.e., declared at the top internally) but not initialized until the assignment line executes. Hence, its value is <code>undefined</code> at the time of the log.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bc-be23-df1ee546a123"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816b-b90c-dc25e207719c" class=""><strong>2️⃣ (Predict Output)</strong> Understand Block Scope with <code>let</code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-9b44-d5a6460df4c5" class="">👉 Predict the output of this program:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8194-a8fb-eff1989d1f6c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function test() {
+  let x = 10;
+  if (true) {
+    let x = 20;
+    console.log(x);
+  }
+  console.log(x);
+}
+test();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-99c4-f88725173f17" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d6-acfc-eaaaeae008c1" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">20
+10
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-886b-c5799a039e01" class="">🧠 <strong>Explanation:</strong> <code>let</code> creates a new variable each time for a different block. The inner <code>x</code> does not affect the outer <code>x</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8165-8c10-d8f2eac5112d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b8-8913-eb757efe3131" class=""><strong>3️⃣ (Theory)</strong> Differentiate between <code>==</code> and <code>===</code>.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-85b8-ea842dea7de8" class="">👉 Explain with one example each where they give different results.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-9d70-c5a5eb8dcb12" class="">✅ <strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c7-9228-e467c3fb3123" class="bulleted-list"><li style="list-style-type:disc"><code>==</code> checks for <strong>value equality after type conversion</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-b3de-c6eaadb2716b" class="bulleted-list"><li style="list-style-type:disc"><code>===</code> checks for <strong>value and type equality</strong> (without conversion).</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d3-86dd-cff473884f5d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">0 == &quot;0&quot;   // true
+0 === &quot;0&quot;  // false
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818b-88e9-ec6d5df81488"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-a3fe-c97deab6f796" class=""><strong>4️⃣ (Predict Output)</strong> Function Declaration vs Expression</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-90c5-eb0b8f111670" class="">👉 Predict the output of the following code:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e9-9d27-c46c63105f3d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">sayHi();
+function sayHi() {
+  console.log(&quot;Hi&quot;);
+}
+sayHello();
+var sayHello = function() {
+  console.log(&quot;Hello&quot;);
+};
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a687-f485b1b022f8" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ca-af16-debdcd428b88" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Hi
+TypeError: sayHello is not a function
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-8ed6-feac4a342566" class="">🧠 <strong>Explanation:</strong> Function declarations are fully hoisted (with their definitions). Function expressions are hoisted as variables initialized to <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bf-b4de-cb9999b89908"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8178-a9c7-d4a9974f0fee" class=""><strong>5️⃣ (Coding)</strong> Reverse each word in a sentence but keep the word order same.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-bc15-e52f01502842" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-b71a-ed55604963a6" class="">Input: <code>&quot;Hello World&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-84a8-c816ec54e2a1" class="">Output: <code>&quot;olleH dlroW&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-b5aa-d26e337f2407" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8164-bdb9-f2c2e4188659" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function reverseWords(str) {
+  return str
+    .split(&quot; &quot;)
+    .map(word =&gt; word.split(&quot;&quot;).reverse().join(&quot;&quot;))
+    .join(&quot; &quot;);
+}
+console.log(reverseWords(&quot;Hello World&quot;));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8127-9a02-c9a425d8ffb5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-9d2a-ccacd4acd2b1" class=""><strong>6️⃣ (Logic Puzzle)</strong> Async Behavior with <code>setTimeout</code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-ba86-e3b35feca9f2" class="">👉 What will be printed and why?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-adb9-ff53872b1c60" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (var i = 1; i &lt;= 3; i++) {
+  setTimeout(() =&gt; console.log(i), 1000);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-bfb7-ed27137060ed" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e8-b771-f3f56e212b43" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">4
+4
+4
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-bf6a-c2f9fed7f2e9" class="">🧠 <strong>Explanation:</strong> <code>var</code> is function-scoped. By the time callbacks execute, the loop has finished and <code>i = 4</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-a85a-da9595c434cf" class="">Use <code>let i</code> to capture values per iteration.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f1-9aa2-f92b166ea311"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8132-bca1-ee48a119dd7c" class=""><strong>7️⃣ (Theory)</strong> Explain <strong>Event Bubbling</strong> and <strong>Capturing</strong> in the DOM.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-9b03-c3d284d2a6fb" class="">✅ <strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8143-b9dd-d03b0772d8f0" class="bulleted-list"><li style="list-style-type:disc"><strong>Capturing phase:</strong> Event travels from root → target.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d3-ae5b-fbe01f4ad261" class="bulleted-list"><li style="list-style-type:disc"><strong>Bubbling phase:</strong> Event travels back target → root.<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-a84e-c4a3e0917ed8" class="">By default, <code>addEventListener(&quot;click&quot;, fn, false)</code> listens in the bubbling phase.</p></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8183-9716-f9922a4f53f7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816e-8195-e36ffb8fad42" class=""><strong>8️⃣ (DOM Coding)</strong> Display names from an array in a list.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-912e-f1720013b16d" class="">👉 Write code that creates <code>&lt;li&gt;</code> for each name in the array and appends it to a <code>&lt;ul&gt;</code> in the HTML.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-88ea-ee90bad63d36" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815b-a458-ef00a0750993" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+const names = [&quot;Aman&quot;, &quot;Priya&quot;, &quot;Kunal&quot;];
+const ul = document.getElementById(&quot;list&quot;);
+
+names.forEach(name =&gt; {
+  const li = document.createElement(&quot;li&quot;);
+  li.textContent = name;
+  ul.appendChild(li);
+});
+&lt;/script&gt;
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814a-bf77-e0b9929d690a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f1-9fc7-e088555973dc" class=""><strong>9️⃣ (Logic Puzzle)</strong> Type Detection</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-8ce0-d517724f3eb7" class="">👉 Predict the output and explain.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-b1bd-d5c29359bf28" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(typeof null);
+console.log(typeof NaN);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-b9da-fd788abedab0" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f7-8e4f-ee82ddf129b0" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">object
+number
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9564-e3f3fbb0e93f" class="">🧠 <strong>Explanation:</strong> <code>typeof null</code> is a legacy bug (<code>object</code>), and <code>NaN</code> is a numeric value representing “Not a Number”.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ed-a956-d760acbbb932"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a2-8ca2-cd591c533bf7" class=""><strong>🔟 (Coding)</strong> Sum all numbers in an array without a loop.</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-981b-d43d6cc1aaeb" class="">Input: <code>[1, 2, 3, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-8671-d6ed33f971f6" class="">Expected Output: <code>10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-805c-d1320a1e0da5" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d5-86c0-e7b0464cc6ff" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const arr = [1, 2, 3, 4];
+const sum = arr.reduce((acc, val) =&gt; acc + val, 0);
+console.log(sum);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-954b-cd91a2ad6abb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-80b8-d48c190cdd20" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-8eea-e0fb6c8529fb" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816f-807a-c2fac55c25a9" class="">🧩 <strong>JavaScript Interview – Set 2 : Functions, Closures &amp; Execution Context</strong></h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8198-8832-e4505a1648fb" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-812d-a880-f753f38db97f"><th id="hyxr" class="simple-table-header-color simple-table-header">Type</th><th id="Yryr" class="simple-table-header-color simple-table-header">Focus</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81dd-9a0c-ebde7c01fa55"><td id="hyxr" class="">Theory</td><td id="Yryr" class="">Function types &amp; execution context</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8158-a2c0-e8b742fad6ff"><td id="hyxr" class="">Predict Output</td><td id="Yryr" class="">Closures, hoisting, <code>this</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8148-b02e-f33e61399736"><td id="hyxr" class="">Coding</td><td id="Yryr" class="">Practical closure &amp; recursion tasks</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e1-81e9-f04e262707d6"><td id="hyxr" class="">Logic Puzzle</td><td id="Yryr" class="">Reference vs invocation</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b2-b402-ebdf6f4d51a2"><td id="hyxr" class="">DOM</td><td id="Yryr" class="">Closure inside event handler</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-9b9c-d38ef8eea82c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-8c35-d4869bce147c" class=""><strong>1️⃣ (Theory)</strong> Explain the difference between <strong>Function Declaration</strong> and <strong>Function Expression.</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-b29e-e608c0e02949" class="">👉 Which one can you call before its definition? Why?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-89de-eab1c205e9f4" class="">✅ <strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-a895-cacbd367af0a" class="bulleted-list"><li style="list-style-type:disc"><strong>Function Declaration</strong> is fully hoisted — you can call it before it appears in the code.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-99a4-f3385b8c6c4a" class="bulleted-list"><li style="list-style-type:disc"><strong>Function Expression</strong> is assigned to a variable; only the variable name is hoisted (as <code>undefined</code>).</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818b-bcae-c35f0f270220" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">sayHello(); // ✅ Works
+function sayHello() { console.log(&quot;Hi!&quot;); }
+
+sayHi(); // ❌ TypeError
+var sayHi = function() { console.log(&quot;Hello!&quot;); };
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8159-beb6-f7d9ceb225bf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-b678-fa4ebb26a911" class=""><strong>2️⃣ (Theory)</strong> What is an <strong>Execution Context</strong> in JavaScript? What does it contain?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-ab72-df7893cdef0e" class="">✅ <strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-ab19-e7ae826f7b19" class="">Every time a function is called, JavaScript creates a new <strong>execution context</strong> with three parts:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fc-9c51-dc005993d9ff" class="numbered-list" start="1"><li><strong>Variable Environment</strong> (variables &amp; functions declared inside)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a9-a98d-c8a829dd5b34" class="numbered-list" start="2"><li><strong>Scope Chain</strong> (link to outer contexts)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8153-8912-dee9cd077e71" class="numbered-list" start="3"><li><code><strong>this</strong></code><strong> Binding</strong> (the value of <code>this</code> for that call)</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-8ddf-dc12c53ed3ca" class="">The context is <strong>pushed onto the call stack</strong> when the function starts and <strong>popped off</strong> when it finishes.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8173-8e3b-c9226be177b8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-a4fd-f542fe236f12" class=""><strong>3️⃣ (Predict Output)</strong> Understand Closures</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-9eb4-db6693acf9b8" class="">👉 Predict the output and explain how closure works here:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-bd07-c2b1c089cd3c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outer() {
+  let count = 0;
+  return function inner() {
+    count++;
+    console.log(count);
+  };
+}
+
+const counter = outer();
+counter();
+counter();
+counter();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-a3d7-effd4fad18f0" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8180-95fe-e7d9e33342ff" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">1
+2
+3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-a82e-e8c87e2f0a2f" class="">🧠 <strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-a01f-cac7e534b374" class="">The inner function remembers (<code>closes over</code>) the <code>count</code> variable from its lexical scope.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-8234-c7cf92a4b243" class="">Each call increments the same <code>count</code>, not a new one.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8140-bad0-cdfe390bd9ed"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c9-b615-f09e14d91a4a" class=""><strong>4️⃣ (Predict Output)</strong> Function Hoisting inside another function</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-aefe-cac5ee2e3627" class="">👉 Predict the output:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8102-a148-da9efd21f262" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function test() {
+  console.log(a);
+  var a = 5;
+  function a() {}
+  console.log(a);
+}
+test();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-92f4-ecdbfc525ebf" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814d-b4c7-e74be954c337" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">[Function: a]
+5
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-93a9-fb6dc8f0eba3" class="">🧠 <strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-ab74-fb36d7230179" class="">Within <code>test</code>, the function <code>a</code> is hoisted before the variable.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-9241-e170f49fc500" class="">After the assignment <code>a = 5</code>, it overwrites the function reference.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814e-827c-cf053506a867"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8140-842b-f665dba04ca4" class=""><strong>5️⃣ (Predict Output)</strong> <code>this</code> Binding in Different Contexts</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-b640-d806350574c1" class="">👉 What will be logged?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8114-8614-d99e4e30a7c2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const obj = {
+  value: 42,
+  getValue: function() {
+    return this.value;
+  }
+};
+
+const fn = obj.getValue;
+console.log(fn());
+console.log(obj.getValue());
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-a1ab-cf59b7217fa1" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f5-b60f-ed408d1a0685" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">undefined
+42
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-bb42-c151d4ad3366" class="">🧠 <strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-84c1-e09247206f05" class="">When <code>fn()</code> is called alone, <code>this</code> is <code>undefined</code> (in strict mode).</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-a4cf-ccc73629d4a4" class="">When <code>obj.getValue()</code> is called, <code>this = obj</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-ab99-cfd59a481370"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c0-b5ce-f33901279602" class=""><strong>6️⃣ (Coding)</strong> Build a Counter using Closure</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-b2f5-df09a25ad109" class="">👉 Write a function that keeps its own private counter and has methods to increment and decrement.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-ad89-f876b8c94572" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e0-8e2b-ed78d62d0abe" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createCounter() {
+  let count = 0;
+  return {
+    increment: function() { 
+	    count += 1;
+	    return count;
+     },
+    decrement: function() { return --count; },
+  };
+}
+
+const c = createCounter();
+console.log(c.increment()); // 1
+console.log(c.increment()); // 2
+console.log(c.decrement()); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-93d7-e798425eaa42" class="">🧠 <strong>Concept:</strong> Encapsulation via closures — <code>count</code> is private.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fb-85f3-c7c9a871c4c6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8193-ba64-d63dcef67350" class=""><strong>7️⃣ (Coding)</strong> Recursive Function – Factorial</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-9097-e6fde19fbbcc" class="">👉 Write a recursive function that returns the factorial of a number.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-96c6-f30800dd246d" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8165-9b52-d5ce4fee31f3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function factorial(n) {
+  if (n === 0) return 1;
+  return n * factorial(n - 1);
+}
+console.log(factorial(5)); // 120
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-bb29-d902b88fb728" class="">🧠 <strong>Concept:</strong> Each call creates a new execution context until the base case is reached.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d0-a3d4-ef1e08d5a2f9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a2-b545-f94bacc9a212" class=""><strong>8️⃣ (Coding)</strong> Fix <code>this</code> with <code>.bind()</code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-b739-e789f8970941" class="">👉 The first <code>greetFn()</code> call prints <code>undefined</code>. Fix it so it prints the name.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a3-a5aa-fab2cb43c03c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const person = {
+  name: &quot;Jay&quot;,
+  greet: function(city) {
+    console.log(`Hi, I’m ${this.name} from ${city}`);
+  }
+};
+
+const greetFn = person.greet;
+greetFn(&quot;Delhi&quot;);                // ❌ undefined
+const boundGreet = greetFn.bind(person);
+boundGreet(&quot;Ahmedabad&quot;);         // ✅ Hi, I’m Jay from Ahmedabad
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-a76f-f038959088e5" class="">🧠 <strong>Concept:</strong> <code>.bind()</code> returns a new function with <code>this</code> permanently set to the given object.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e4-94a1-edbe9039c360"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-bca0-ecaf6cf9859c" class=""><strong>9️⃣ (Logic Puzzle)</strong> Function Reference vs Invocation</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-807d-e2d9cac592ec" class="">👉 What will the following log and why?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8136-838e-e8aab4f4b6cb" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function sayHi() { return &quot;Hi!&quot;; }
+const greet = sayHi;
+const message = sayHi();
+console.log(typeof greet, typeof message);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-a283-c5965548bbf1" class="">✅ <strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c8-a460-ffd6a2377945" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">function string
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-a565-f2e89bb46fde" class="">🧠 <strong>Explanation:</strong> <code>greet</code> is a function reference; <code>message</code> stores the function’s return value.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8119-bb12-fa9a41445d4c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e2-8654-f3f8ce6ce4e6" class=""><strong>🔟 (DOM Task)</strong> Closure inside Event Handler</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-a2d3-f6ec3b4c01e9" class="">👉 Use a closure so each list item alerts its own name when clicked.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-bda0-e39ed9572267" class="">✅ <strong>Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812c-b77f-fbb8faad39ac" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;ul id=&quot;menu&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+const items = [&quot;Home&quot;, &quot;About&quot;, &quot;Contact&quot;];
+const ul = document.getElementById(&quot;menu&quot;);
+
+items.forEach((item, index) =&gt; {
+  const li = document.createElement(&quot;li&quot;);
+  li.textContent = item;
+  li.addEventListener(&quot;click&quot;, () =&gt; {
+    alert(`You clicked ${item} (index: ${index})`);
+  });
+  ul.appendChild(li);
+});
+&lt;/script&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-9d8d-febd3ce72728" class="">🧠 <strong>Concept:</strong> Each callback captures its own <code>item</code> and <code>index</code> through closure, so values don’t get overwritten.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

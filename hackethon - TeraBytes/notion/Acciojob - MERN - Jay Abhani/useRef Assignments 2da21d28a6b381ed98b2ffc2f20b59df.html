@@ -1,0 +1,746 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>useRef Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81ed-98b2-ffc2f20b59df" class="page sans"><header><h1 class="page-title" dir="auto">useRef Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b3-9a09-cdbb09f52d91" class=""><strong>MCQs on </strong><code><strong>useRef</strong></code><strong> &amp; </strong><code><strong>useState</strong></code><strong> </strong></h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-a675-c5d0b32b008b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a9-81e4-e767ddca0fe2" class=""><strong>1. What does </strong><code><strong>useRef</strong></code><strong> return in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-ba7a-ed6a3c8dd7e1" class="">A. A function</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-8410-c73c3ec046dd" class="">B. A primitive value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-922f-e78d30656d9a" class="">C. An object with a <code>current</code> property</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-a693-d455445b67ee" class="">D. An array</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f8-b757-e8c2287d86f8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81be-a093-f3103bf2baaa" class=""><strong>2. Changing </strong><code><strong>ref.current</strong></code><strong> will cause component re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-97e1-d2a8688ee144" class="">A. Always</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-bb28-ed728043a790" class="">B. Only on first render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-84c9-cc48488053fd" class="">C. Only inside <code>useEffect</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-b9fa-c709cc56403d" class="">D. Never</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817a-9b8d-db3a86e0cd36"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a7-9287-ea2cc9ca89d7" class=""><strong>3. Which hook should be used to store a value that does NOT affect UI?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-886a-fd8f08d8990c" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-8b5f-ed5a1996d22d" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-93c5-c56dab5c82b9" class="">C. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-8d12-c5977116d78f" class="">D. useMemo</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814f-8949-d409c1b31988"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e7-b5eb-e4ffa730264b" class=""><strong>4. Where is the DOM element stored when using </strong><code><strong>useRef</strong></code><strong> with JSX?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-ba57-f34bbd7a2a1c" class="">A. ref.value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-80f4-cbff4549205b" class="">B. ref.element</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-83b3-fab0d8f059a4" class="">C. ref.dom</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-af27-f21ab776906d" class="">D. ref.current</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-b817-fe65308ccc17"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8129-a74a-ff4b20ed6893" class=""><strong>5. When is </strong><code><strong>ref.current</strong></code><strong> assigned the DOM element?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-a111-ca36f91adb3d" class="">A. Before render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-ad09-cc61a8299e97" class="">B. During render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-8a7b-ea1f4dbeadf2" class="">C. After DOM is mounted</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-8918-d24709973fc8" class="">D. Before JSX executes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8160-b666-da119851043b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ed-8a12-dc01d4f7fbee" class=""><strong>6. Which hook is best for focusing an input element?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-b0b0-de1de5baf9f4" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-9965-ff21a2443a80" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-9c8c-e1891dd27d67" class="">C. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-9a6b-f30d1575eb01" class="">D. useCallback</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-9dfa-c5820b21cf27"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cd-982b-e82b8d364ad6" class=""><strong>7. What happens when a component re-renders?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-a1e6-ed3a3be6d43f" class="">A. useRef value resets</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-bbaa-f394aed778b3" class="">B. useRef value persists</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-94f9-ef5a912d2844" class="">C. useEffect never runs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-bba3-e4d9a4298cae" class="">D. DOM is destroyed</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-8114-fbd06b7391c2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-aff7-e584b76febdc" class=""><strong>8. Which hook should be used to store timer or interval IDs?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-82e6-daf42c7250c6" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-8128-f1fc5b30a571" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-83ee-cddfc1480dbc" class="">C. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-bc3a-fa56d632bf37" class="">D. useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810a-9f3f-fa0227761802"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-95ea-c58aae530483" class=""><strong>9. </strong><code><strong>useEffect</strong></code><strong> runs at which phase?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-b917-d4850bab932b" class="">A. Before render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-b718-c0987720f7c6" class="">B. During render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-af47-e5c8e826a7c7" class="">C. After DOM is updated</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-b425-f05a936e0cb6" class="">D. Before JSX</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813b-aced-dd5daf434259"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8180-92ca-cc2db0108cb2" class=""><strong>10. Cleanup function in </strong><code><strong>useEffect</strong></code><strong> runs when?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-a49f-c92c7e8e2ddd" class="">A. Before render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-9160-f5e01ae0d987" class="">B. After render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-ac36-f0c3432dea87" class="">C. Before next effect or unmount</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-905b-c3cf8fd3c825" class="">D. Only once</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-8301-c3469be7fc97" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81af-b18c-f60d3d9aecef" class=""><strong>11. Which of the following causes re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-9ac6-c7e5417a6ebf" class="">A. Updating ref.current</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-974e-db8861b7b9c9" class="">B. Updating local variable</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-a765-c431c497f6f4" class="">C. Updating state using setState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b3a4-c76a60cf5650" class="">D. Reading ref.current</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8162-895a-fbdda9c48827"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ef-beda-d2d9d94b54c5" class=""><strong>12. Which hook is used to store previous state value?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-99d0-fdbfaa92f547" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-a9b5-f5b7d4a96f78" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-ba65-d296874d7357" class="">C. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-9691-e72a72a684ad" class="">D. useReducer</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819d-b316-dc008c80f183"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d4-b3c8-c087607b656d" class=""><strong>13. Which is a correct use case for </strong><code><strong>useState</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-bafc-f431f1162395" class="">A. Store DOM element</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-88b2-cb166e061049" class="">B. Store API instance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-8bef-e2c92796894c" class="">C. Store UI toggle state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-aa6e-cd3ac6398d98" class="">D. Store interval ID</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8145-b9ee-fc872d7b798b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8148-bcf4-d51e98d5db69" class=""><strong>14. What is the initial value of </strong><code><strong>useRef</strong></code><strong> before DOM mount (for DOM refs)?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-8f71-fc4453067fb1" class="">A. undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-a312-d6e83034d466" class="">B. 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-975f-ef32d07ba1bb" class="">C. null</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-a4c9-d20243d596c8" class="">D. false</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8108-bb9b-d4d764eea313"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-99f6-e6617b55e601" class=""><strong>15. Which statement is TRUE about </strong><code><strong>useRef</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-9bb9-d24ea1dccad2" class="">A. It triggers re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-b4b5-e809d6a3869c" class="">B. It resets on every render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-b3ef-e27e313aac0f" class="">C. It stores mutable values</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8110-9184-fd6a58c08c35"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8149-b98f-c33d914f5c08" class=""><strong>16. Why is </strong><code><strong>useRef</strong></code><strong> preferred over </strong><code><strong>getElementById</strong></code><strong> in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-8980-ed582baf6bd4" class="">A. Faster performance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-8da0-e3c51c37ad5f" class="">B. React lifecycle safe</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-94fe-ea04f6bd16fd" class="">C. Shorter syntax</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-b499-d3d14e5f178d" class="">D. Less memory</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818b-b429-c45b9e894ef1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-8ced-f9f996bcb877" class=""><strong>17. Which hook should be used for controlled form inputs?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-ba6d-de47cca5def9" class="">A. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-ab08-c851d9f18e75" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-bfbe-dfa2c369c2f3" class="">C. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-a673-d5aa3ba75ce3" class="">D. useMemo</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817f-8084-fbed63d89f44"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818c-acee-d3d089b1b12f" class=""><strong>18. Which hook should be used to avoid unnecessary re-renders for logic-only data?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-9388-cdc160cb21fc" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-bfe9-cfe1451471ea" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-a693-d56f28cb12b3" class="">C. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-99aa-ce8d6ff2f486" class="">D. useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-818e-c9352f22e7c5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8192-b375-f6c39ebf2e06" class=""><strong>19. Which phase does the component function itself run in?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-aab1-c8d8f46ee754" class="">A. Commit phase</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-9181-ef110c27428f" class="">B. Effect phase</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-8898-d55c18a19f2c" class="">C. Cleanup phase</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-9411-f46c423e870b" class="">D. Render phase</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8118-b125-e6b192f1cc45"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bc-9859-de3a8f790ad2" class=""><strong>20. Which line best describes </strong><code><strong>useRef</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-b162-e78fb025e243" class="">A. Stores UI state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-a7e8-ddd2fb5f5665" class="">B. Triggers rendering</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-b2f4-e05e03dd93e9" class="">C. Persists values without re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-bd4d-f8164db6820e" class="">D. Runs side effects</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-adcd-d851fbb91079" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-b47a-e466df7b9d58" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-aa54-cc7ead438ba0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-aeac-d8f93381ae8e" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81af-b3c3-c56c9c1f1153" class="">🧪 <strong>Practice Assignment 1: Render Tracker &amp; Click History</strong></h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812b-88ad-d1593dc7a969" class="">🎯 Objective</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-bed6-c4c7ae95f445" class="">Understand:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-94c5-d5ea2f1b3863" class="bulleted-list"><li style="list-style-type:disc"><code>useRef</code> vs <code>useState</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e8-a23b-d20516740047" class="bulleted-list"><li style="list-style-type:disc">Persistent values</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8146-bb63-e48e125879fb" class="bulleted-list"><li style="list-style-type:disc">Re-render behavior</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-bbb9-e9844e55969d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816c-b24a-f06c0e3ae47f" class="">📌 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-92c8-f9bf4c647656" class="">Create a React component that:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81df-b060-d8a909fea3ac" class="numbered-list" start="1"><li>Displays a <strong>button</strong>: <code>Click Me</code></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f1-8417-e5d4447884da" class="numbered-list" start="2"><li>Displays <strong>total button clicks</strong> on the screen</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c4-9bf3-e13743886992" class="numbered-list" start="3"><li>Tracks <strong>how many times the component re-rendered</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8183-8dd7-ee9435c1b25e" class="numbered-list" start="4"><li>Tracks <strong>last click timestamp</strong>, but <strong>do not show it in UI</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818e-894f-ce0f78342a1e" class="numbered-list" start="5"><li>Print render count and last click time in console</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8127-ad89-d4ed8f49cfe3"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d5-a770-d66711d1f224" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814e-9ced-e5ba31e3b02e" class="bulleted-list"><li style="list-style-type:disc">Use <code>useState</code> for click count</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8174-ac83-f48d21ded72d" class="bulleted-list"><li style="list-style-type:disc">Use <code>useRef</code> for:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8149-ba52-dc059cfda26e" class="bulleted-list"><li style="list-style-type:circle">render count</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d6-92d1-d7dbb9c28849" class="bulleted-list"><li style="list-style-type:circle">last click time</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-93a7-d73ac727ca43" class="bulleted-list"><li style="list-style-type:disc">UI should only update for click count</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dc-bf4f-eddfb5d91b88"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a2-bb8a-dbfebeac80ad" class="">✅ Expected Behavior</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-b6af-f72c5a818f40" class="bulleted-list"><li style="list-style-type:disc">Button click increases number on screen</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813c-9058-c61ed396770e" class="bulleted-list"><li style="list-style-type:disc">Render count increases on every re-render</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-b79e-f25ebe284bd2" class="bulleted-list"><li style="list-style-type:disc">Last click time updates but does NOT cause re-render</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814e-b44e-d67a37b70afa"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-8dbd-c841c5263352" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816b-b285-d98ebe9b3cf0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  const [clicks, setClicks] = useState(0);
+
+  const renderCount = useRef(0);
+  const lastClickTime = useRef(null);
+
+  renderCount.current++;
+
+  function handleClick() {
+    setClicks(clicks + 1);
+    lastClickTime.current = new Date().toLocaleTimeString();
+    console.log(&quot;Last clicked at:&quot;, lastClickTime.current);
+  }
+
+  console.log(&quot;Render count:&quot;, renderCount.current);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Total Clicks: {clicks}&lt;/h2&gt;
+      &lt;button onClick={handleClick}&gt;Click Me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-beb0-d16e080ab3d2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-a86a-cf4c4ae6d7c7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-b841-ca0ecf1af533" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8148-b752-fbe0d9b962bf" class="">🧪 <strong>Practice Assignment 2: Page Visit Tracker (Non-UI Data)</strong></h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fd-b1bd-c86d16d4c8dd" class="">🎯 Objective</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-b5b1-fcccd749d638" class="">Learn:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ff-8236-df87e739ce3a" class="bulleted-list"><li style="list-style-type:disc">Difference between render &amp; effect</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8167-b254-fe88050fd620" class="bulleted-list"><li style="list-style-type:disc">Using <code>useRef</code> for background tracking</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-8929-dc77c99df033" class="bulleted-list"><li style="list-style-type:disc">Avoiding unnecessary re-renders</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816c-96e5-e6fefc94ab77"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8162-97ae-c5ca5750e248" class="">📌 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-ae2d-de613cbb00ef" class="">Create a component that:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8129-a119-e5ee73e42a69" class="numbered-list" start="1"><li>Displays a heading: <strong>Welcome</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fc-b70a-ff650a0b72cc" class="numbered-list" start="2"><li>Tracks <strong>how many times the page was visited</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-810f-b8ef-c1b8935fe2fa" class="numbered-list" start="3"><li>Tracks <strong>how long the user stayed on the page</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8148-8378-dc62367043d4" class="numbered-list" start="4"><li>Do NOT show visit count or time on the UI</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8181-844f-ff774329efd2" class="numbered-list" start="5"><li>Log both values in the console when the user leaves the page</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b7-a6e5-c6969b50a195"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8189-b15e-ff8504f2c94d" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-8b47-dd6b9bf2dca3" class="bulleted-list"><li style="list-style-type:disc">Use <code>useRef</code> for:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815e-a222-f5c0d44a4d82" class="bulleted-list"><li style="list-style-type:circle">visit count</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e1-8629-e1bf5706023e" class="bulleted-list"><li style="list-style-type:circle">start time</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b0-b37d-fb4f2dd77dd8" class="bulleted-list"><li style="list-style-type:disc">Use <code>useEffect</code> cleanup correctly</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-b44d-f5b8fddce642" class="bulleted-list"><li style="list-style-type:disc">No <code>useState</code> required</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-99ed-c5ba7587b264"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ed-aac7-edd897b5d520" class="">💡 Solution</h2></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

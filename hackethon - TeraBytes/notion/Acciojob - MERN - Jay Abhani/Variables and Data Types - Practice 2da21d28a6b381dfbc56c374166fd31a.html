@@ -1,0 +1,906 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Variables and Data Types - Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81df-bc56-c374166fd31a" class="page sans"><header><h1 class="page-title" dir="auto">Variables and Data Types - Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e4-85a5-f1e7190fa871" class="">🔹 <strong>1. Declare and Print Variables</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-8bb8-d1f9dc3cdfe0" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-a605-dd032e746251" class="">Declare a variable <code>name</code> with value <code>&quot;John&quot;</code> and print it using <code>console.log()</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-9059-f4d77a1cf1cd" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f6-b02f-c01f1c5d3236" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let name = &quot;John&quot;;
+console.log(name);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-a16d-d87f2a9ae688" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-88bb-d7f18e8c2ea9" class="">We use <code>let</code> to declare a variable that can be reassigned. Strings are enclosed in double quotes.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8147-a7d3-ea0b35605ab9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814c-93fa-cddf79139e9d" class="">🔹 <strong>2. Reassigning Variables</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-b786-dac739f3c7d8" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-994d-ffead8e08261" class="">Declare a variable <code>age</code> with value <code>25</code>. Later, change the value to <code>30</code> and print the updated value.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-afd3-ccec6b839969" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8179-8787-e4d9eac9eea3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 25;
+age = 30;
+console.log(age);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-a59b-c138ee3d0576" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-88fb-f88f5d98de6a" class="">Variables declared with <code>let</code> can be reassigned new values.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8118-83d9-fd6ee1a470d4"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817a-92bf-dc78a09487b3" class="">🔹 <strong>3. Using </strong><code><strong>const</strong></code></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-ab41-fb9d4a8df95e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-812e-df9ce644ac33" class="">Declare a constant <code>PI</code> with value <code>3.14</code>. Try changing its value to <code>3.1415</code> and observe what happens.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-97f8-ee4ad73ebc9c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-be04-cd608b28278b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const PI = 3.14;
+PI = 3.1415; // ❌ This will throw an error
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-99df-c402cbb36b61" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-b1e2-d1f88b840e11" class="">Constants declared with <code>const</code> cannot be reassigned. Trying to do so will throw a <code>TypeError</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8135-b0b3-fec618e22a6f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8198-ae7d-f8d39151874f" class="">🔹 <strong>4. Type Checking with </strong><code><strong>typeof</strong></code></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-a6d7-e5922ea46690" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-9926-c646e70aecfa" class="">Check the type of variables:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b1-b003-d72f8cddf66f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 42;
+let y = &quot;Hello&quot;;
+let z = true;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-af7b-dc3d10043e14" class="">Print their types using <code>typeof</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-b9fa-d25e6e67927d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b0-b52f-ea29893e4e0a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 42;
+let y = &quot;Hello&quot;;
+let z = true;
+
+console.log(typeof x); // number
+console.log(typeof y); // string
+console.log(typeof z); // boolean
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fc-922f-dbd15737209d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a5-b5db-c6469e545672" class="">🔹 <strong>5. Declare All Primitive Data Types</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-872c-de93e5bc9ac8" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-8b29-ee169314d8f6" class="">Create one variable for each JavaScript primitive data type:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a0-92f6-edd98c78392c" class="bulleted-list"><li style="list-style-type:disc">String</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815d-a3bb-c9e4c3815da2" class="bulleted-list"><li style="list-style-type:disc">Number</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-9ac8-de423bc14371" class="bulleted-list"><li style="list-style-type:disc">Boolean</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-8419-ea2eada8103d" class="bulleted-list"><li style="list-style-type:disc">Null</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810f-b650-c864967eb442" class="bulleted-list"><li style="list-style-type:disc">Undefined</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-9697-e394b7d5b0fa" class="bulleted-list"><li style="list-style-type:disc">Symbol</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8120-86d3-c70da77b63c1" class="bulleted-list"><li style="list-style-type:disc">BigInt</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-ab9b-cc5476d6dad6" class="">Print their types.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-9d52-fda70645ce87" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-9515-c7a2b4c96437" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let str = &quot;Hi&quot;;
+let num = 123;
+let bool = false;
+let empty = null;
+let notDefined;
+let sym = Symbol(&quot;id&quot;);
+let bigNum = 1234567890123456789012345678901234567890n;
+
+console.log(typeof str);     // string
+console.log(typeof num);     // number
+console.log(typeof bool);    // boolean
+console.log(typeof empty);   // object (quirk in JavaScript)
+console.log(typeof notDefined); // undefined
+console.log(typeof sym);     // symbol
+console.log(typeof bigNum);  // bigint
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811c-93f2-f61239e7ac8c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-819d-ac75-e6e609cebe0f" class="">🔹 <strong>6. Variable Hoisting with </strong><code><strong>var</strong></code></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-bc2d-fd5729c4d699" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-a359-fef4ccc425d4" class="">What will be the output of the following code?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ba-9e5f-e195eb416a8f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(a);
+var a = 10;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-bff2-fd4be111d506" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a1-9938-db2bf569bf18" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">undefined
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-93c5-dd530e202e85" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-be3f-da4dec4d7445" class=""><code>var</code> declarations are hoisted to the top and initialized with <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812a-bd22-fb82d997af52"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8160-8531-dba3740d4513" class="">🔹 <strong>7. Arithmetic with Different Data Types</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-8f51-c6042f4ae632" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-85f4-e869979ba10d" class="">Predict the output of:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8102-b4ec-d46331f23393" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let result = &quot;5&quot; + 3;
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-9197-d129dd865b2b" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8199-8e32-d56d51db588c" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">53
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-8010-fe29e11c9371" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-a73b-de67d278c811" class="">The number <code>3</code> is converted to a string and concatenated with <code>&quot;5&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8105-836a-ff4f8cd90147"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fe-bf1f-f380ae9c2c01" class="">🔹 <strong>8. Boolean Conversion</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-8f91-c7e33926646e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-b6bf-d88b37158bc9" class="">What will be the output?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e9-b7ca-d7606dd20855" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(Boolean(0));
+console.log(Boolean(&quot;Hello&quot;));
+console.log(Boolean(&quot;&quot;));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-be0d-c1d60b837904" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8189-9984-e6124afed9f7" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">false
+true
+false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-8acf-e4f8b84d55d7" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817e-9650-e17eda17546b" class="bulleted-list"><li style="list-style-type:disc"><code>0</code> and <code>&quot;&quot;</code> are falsy values.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c9-a080-c836080282db" class="bulleted-list"><li style="list-style-type:disc">Non-empty strings like <code>&quot;Hello&quot;</code> are truthy.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b0-9a52-dea7d8564177"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-813c-8a1f-e6c3ec9d0957" class="">🔹 <strong>9. Implicit Type Conversion</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-ad66-ce6fc3770b24" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-8e24-e0767685ae16" class="">What will be the output?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-9577-c340ed5373b9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;10&quot; - 2);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-8dd5-f9f0108ee182" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8199-be3f-cf9209f5542d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">8
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-9ad0-cb2ba91bfc76" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-bfc6-c8526add5358" class="">In subtraction, <code>&quot;10&quot;</code> is converted to a number automatically.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813c-9eea-fb6e81a9c690"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8179-9f98-dae9c2c95f70" class="">🔹 <strong>10. Undefined vs Null</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-9d3a-c38f1292fbe8" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-a6f8-ecbcd99f9878" class="">What is the output?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8188-bcbb-e8f54331dc62" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x;
+let y = null;
+
+console.log(typeof x); // ?
+console.log(typeof y); // ?
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-9a06-fa168b1c47f9" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c0-bafa-ee961a842626" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">undefined
+object
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-ae17-e4767a721399" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fc-bb86-f8791e1fcabe" class="bulleted-list"><li style="list-style-type:disc"><code>typeof undefined</code> is <code>&quot;undefined&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811a-984c-e580d1e8c897" class="bulleted-list"><li style="list-style-type:disc"><code>typeof null</code> is <code>&quot;object&quot;</code> (a known JavaScript bug)</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-8c9a-e52f6298ad76" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-820a-d1bdff03dcf2" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8191-9801-c742b40bfeac" class="">🔹 <strong>11. Declare Multiple Variables in One Line</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-8bd3-fed6c82ef0f7" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-be99-f21b1cb644e1" class="">Declare three variables <code>firstName</code>, <code>lastName</code>, and <code>age</code> in a single line with values <code>&quot;Jane&quot;</code>, <code>&quot;Doe&quot;</code>, and <code>28</code> respectively.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-b2bf-d05c61a39480" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8155-96cb-f7a6cd5ffa3a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let firstName = &quot;Jane&quot;, lastName = &quot;Doe&quot;, age = 28;
+console.log(firstName, lastName, age);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8163-aa53-d669c06b614d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b9-b552-cba55abc7566" class="">🔹 <strong>12. Check Equality of Two Different Data Types</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-8502-e2020bf752d1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-88b2-e0d3c4e9d9c3" class="">What will the following code print?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-8b5b-d2e17e2a41c8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 5;
+let b = &quot;5&quot;;
+console.log(a == b);
+console.log(a === b);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-badd-e1898229f1ee" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8146-932f-c0224ccd5ac4" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">true
+false
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-9485-c2a274715b6d" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-9052-f0135bada2f2" class="bulleted-list"><li style="list-style-type:disc"><code>==</code> compares values after type conversion (loose equality)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-a12c-ca2726588f94" class="bulleted-list"><li style="list-style-type:disc"><code>===</code> compares values and types (strict equality)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d1-b0bf-da2d838d898d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c0-95f2-e7ab69ddecbe" class="">🔹 <strong>13. Use Template Literals</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-be68-c5c72d561cba" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9da9-c85dafcebfee" class="">Use a template literal to print:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-bf1a-f8c237bef323" class=""><code>My name is Sam and I am 20 years old.</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-b1bb-f5d0ddf855cd" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a4-9d15-f01f995dad5b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let name = &quot;Sam&quot;;
+let age = 20;
+console.log(`My name is ${name} and I am ${age} years old.`);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810b-adeb-ce710431884c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8100-97b4-f7cd5bc04586" class="">🔹 <strong>14. Swap Two Variable Values</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-8433-c7bfdf2c6d3f" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-b1ce-d66e39e4ae4f" class="">Swap values of <code>a = 10</code> and <code>b = 20</code> using a third variable.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-8351-f6e6b07ebdd7" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d6-aa4d-f010ae08db49" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 10, b = 20;
+let temp = a;
+a = b;
+b = temp;
+console.log(a, b); // 20 10
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-bdd0-d6212e459bff"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8111-8c48-ccd078eb1a46" class="">🔹 <strong>15. Add Two Numbers Entered by User (Prompt)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-b95a-fc6c8bef6fe2" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-bd9c-fdc7a576adba" class="">Use <code>prompt()</code> to get two numbers from the user, add them, and print the sum.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-a7e9-e6b4a5365eba" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8152-8aa8-d9d86552360a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num1 = Number(prompt(&quot;Enter first number:&quot;));
+let num2 = Number(prompt(&quot;Enter second number:&quot;));
+console.log(&quot;Sum:&quot;, num1 + num2);
+</code></pre></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8152-b73a-d1249fe5d0a6" class="">Note: prompt() works in browser environments only.</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b1-a096-ee62eb20e1d9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-815d-93b2-fe23d81f4b9a" class="">🔹 <strong>16. What’s the Output (String + Boolean)?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-aba4-f2cd9fd44fe2" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-b4e2-d2ecfd440324" class="">What will this code print?</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-965b-e379aea51da1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let result = &quot;Value is &quot; + true;
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-8213-e6238538503c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8196-a052-df7afde4f8e1" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Value is true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-95c5-e22cb8d91c2c" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-ac36-eefcd28ec8e4" class="">Boolean <code>true</code> is converted to a string and concatenated.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8182-9a56-d54641cdea82"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b4-9ed1-cec4c6d3e2d4" class="">🔹 <strong>17. Check if a Variable is </strong><code><strong>undefined</strong></code></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-a0f8-e8de26d739d1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-b329-dde3f2fdb51b" class="">Write code to check if variable <code>score</code> is <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-8466-dd1ffb7b1e00" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8117-9b8b-fdf10ffe5d51" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let score;
+if (typeof score === &quot;undefined&quot;) {
+  console.log(&quot;score is undefined&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8106-973f-db832d144a68"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e7-81d7-e964bf0b3b41" class="">🔹 <strong>18. Difference Between </strong><code><strong>null</strong></code><strong> and </strong><code><strong>undefined</strong></code></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-8e0f-f77b898a3455" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-9c1e-f3898c4733d1" class="">Explain the difference between <code>null</code> and <code>undefined</code> using code.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8b0f-e1232672c8d8" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8116-8945-d8d5a00ba3ee" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a;           // undefined (not assigned any value)
+let b = null;    // null (explicitly assigned as &quot;empty&quot;)
+
+console.log(typeof a); // undefined
+console.log(typeof b); // object
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-950d-f810a5f73ded" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cd-a5a2-c8dc2083b948" class="bulleted-list"><li style="list-style-type:disc"><code>undefined</code>: variable declared but not assigned</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-b139-d02628797a6b" class="bulleted-list"><li style="list-style-type:disc"><code>null</code>: intentional absence of value</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ac-9806-d9b15540d4ca"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-815b-b049-f388569db56d" class="">🔹 <strong>19. Use BigInt for Large Number</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-8bcb-e19f33f5744e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-871d-e236e5a0bc83" class="">Declare a very large number using <code>BigInt</code> and print its type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-b4d2-e5da61851328" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8130-a576-e0945f6478b3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let big = 123456789123456789123456789n;
+console.log(typeof big); // bigint
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8133-a402-d4e99221a900"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81be-89c4-c4439caf3511" class="">🔹 <strong>20. Check if Value is a Number</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-9ffe-d3030017bcbd" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-b776-fa04e46d6b44" class="">Use <code>isNaN()</code> to check if a variable contains a valid number.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-ace5-c687dbe038c4" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8181-bc95-de5f30fe52ec" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let value = &quot;123a&quot;;
+console.log(isNaN(value)); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-8311-fdc593278a59" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-9db9-db7f72fce56d" class=""><code>isNaN()</code> returns <code>true</code> if the value is <em>not</em> a number.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-9eb3-dbb402e82f64" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-9358-ec330b37be9c" class="">🔹 <strong>21. Declare a String and Check Its Type</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-b809-e61eb338273a" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-b5d2-e7e7352bd917" class="">Declare a variable <code>city</code> with the value <code>&quot;Mumbai&quot;</code> and print its type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-9384-eeaed6f3fd3d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8147-9fe1-c08b3aaf0b26" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let city = &quot;Mumbai&quot;;
+console.log(typeof city); // string
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8105-aca0-fcbbfbf23887"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-98c0-eb010166ab63" class="">🔹 <strong>22. Declare a Boolean Variable</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-90d4-d51d3c3306cc" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-84a6-e5a3a5361f7d" class="">Create a variable <code>isStudent</code> and assign it the value <code>true</code>. Print it and its data type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-8f5e-d840798207eb" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8133-97e5-c27dff8d25c6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let isStudent = true;
+console.log(isStudent);        // true
+console.log(typeof isStudent); // boolean
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8107-a0d6-c1a64950be5e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ea-b2e2-e14452c78142" class="">🔹 <strong>23. Declare an Undefined Variable</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-8b72-cc12e32539cb" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-baa6-c75b16d60011" class="">Declare a variable <code>marks</code> without assigning any value. Print its value and type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-9f5e-e7c5cf05b828" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8115-81aa-c6c97ee0bc57" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let marks;
+console.log(marks);        // undefined
+console.log(typeof marks); // undefined
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ed-8a69-fb4abc57880d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81dd-9f7d-fdc433d8ea75" class="">🔹 <strong>24. Declare a Null Variable</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-80dd-ff6485c2d661" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-b4df-c4713fb9759c" class="">Create a variable <code>response</code> and assign it <code>null</code>. Print its type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-9617-d311fde37e2b" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815d-9ddd-db19a046e18a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let response = null;
+console.log(typeof response); // object (JavaScript bug)
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814b-bc02-ee5398cb8b96"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816e-81e3-d020a6dd0fbb" class="">🔹 <strong>25. Use </strong><code><strong>const</strong></code><strong> for a Fixed Value</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-ae31-ecfebb7808f1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-b67a-e3bd6e3a8e60" class="">Declare a constant variable <code>country</code> with the value <code>&quot;India&quot;</code>. Try printing it.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-adf4-d7c3f230d75e" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b8-9f31-c836aaa088fe" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const country = &quot;India&quot;;
+console.log(country); // India
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bf-aa52-c2924e127e7d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-af3e-cd3347f50f65" class="">🔹 <strong>26. Check Type of a BigInt</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b7fc-d46df6155031" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-b785-d8d3e27707f7" class="">Create a variable <code>bigNumber</code> with a large number using <code>n</code> at the end. Print its type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-aef8-d09422667329" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8141-ae9f-fd4a62a90372" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let bigNumber = 987654321987654321n;
+console.log(typeof bigNumber); // bigint
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816f-aad9-f0ab5df7548a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8189-b418-df1d42729734" class="">🔹 <strong>27. Create a Symbol and Check Type</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-826a-d9bbc7138b8f" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-9c33-e7d774088e5a" class="">Declare a symbol variable <code>id</code> with description <code>&quot;userID&quot;</code> and print its type.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-82a5-c0a6b0316625" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-9ea9-e46fe4384fef" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let id = Symbol(&quot;userID&quot;);
+console.log(typeof id); // symbol
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8116-aa89-cf229b1456b6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e2-89a7-f5ce43d5f30f" class="">🔹 <strong>28. Declare Multiple Data Types Together</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-9116-d63a60c25046" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-aed2-d190335fa08c" class="">Declare the following variables:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8104-931b-d64931be7c8e" class="bulleted-list"><li style="list-style-type:disc"><code>title</code> as <code>&quot;Engineer&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8134-b3ca-dd3d93c8feb3" class="bulleted-list"><li style="list-style-type:disc"><code>experience</code> as <code>5</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8107-902c-e1e453549915" class="bulleted-list"><li style="list-style-type:disc"><code>available</code> as <code>false</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8c1c-f2afe6562575" class="">Print all three values and their types.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-bdfb-d31ab80a0f73" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812a-bf9a-e227a65acec4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let title = &quot;Engineer&quot;;
+let experience = 5;
+let available = false;
+
+console.log(title, typeof title);           // Engineer string
+console.log(experience, typeof experience); // 5 number
+console.log(available, typeof available);   // false boolean
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817f-baed-e05cc45eeabe"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817d-8f2c-fdc4b6fc840a" class="">🔹 <strong>29. Implicit Type from Assigned Value</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-84aa-c1f9f7e8c1ef" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-a48a-eec9901516cd" class="">Assign <code>&quot;500&quot;</code> to variable <code>price</code> without mentioning the type. What type will JavaScript assume?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8f94-f7d947d182c0" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8142-9eac-fe05c53357e3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let price = &quot;500&quot;;
+console.log(typeof price); // string
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8174-9d5e-fc8db127b19a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8140-b504-c97a49732b2e" class="">🔹 <strong>30. Use </strong><code><strong>var</strong></code><strong> to Declare a Variable</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-9ca5-fdccf45831c7" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-b3b0-f9c5776757f4" class="">Declare a variable <code>language</code> using <code>var</code> with the value <code>&quot;JavaScript&quot;</code> and print it.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-9244-f024dbfd53a3" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a0-8065-d2b5ecf9ffd8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">var language = &quot;JavaScript&quot;;
+console.log(language); // JavaScript
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-b3b6-ee12144b3441" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-8507-f8a6d19c5a4d" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-aa0f-d8a5e13d3bf3" class="">🔹 <strong>JavaScript Operator Precedence Table</strong></h3></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81c6-8bd1-fb93900bc2b7" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ab-b639-dd4e9bde6b0e"><td id="OGHW" class=""><strong>Precedence</strong></td><td id="hKXq" class=""><strong>Operator</strong></td><td id="XNd=" class=""><strong>Type</strong></td><td id="jbfM" class=""><strong>Associativity</strong></td><td id=";ac}" class=""><strong>Example</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8164-a36c-f76a5219dbe2"><td id="OGHW" class="">1 (Highest)</td><td id="hKXq" class=""><code>()</code></td><td id="XNd=" class="">Grouping</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>(a + b)</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8133-8b0f-cbffb705369b"><td id="OGHW" class="">2</td><td id="hKXq" class=""><code>.</code> <code>[]</code> <code>()</code></td><td id="XNd=" class="">Member / Call / Access</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>obj.prop</code>, <code>arr[0]</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81cc-b95a-d97988052ab3"><td id="OGHW" class="">3</td><td id="hKXq" class=""><code>new</code> (with argument list)</td><td id="XNd=" class="">Object creation</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>new Person()</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8119-871d-cd653a36c9ca"><td id="OGHW" class="">4</td><td id="hKXq" class=""><code>++</code> <code>--</code></td><td id="XNd=" class="">Postfix Increment/Decrement</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a++</code>, <code>b--</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a3-bf7c-c1e6c84168ba"><td id="OGHW" class="">5</td><td id="hKXq" class=""><code>++</code> <code>--</code> <code>+</code> <code>-</code> <code>~</code> <code>!</code></td><td id="XNd=" class="">Unary</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>++a</code>, <code>-a</code>, <code>!a</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8114-a4e2-f7d0d264e8f1"><td id="OGHW" class="">6</td><td id="hKXq" class=""><code>**</code></td><td id="XNd=" class="">Exponentiation</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>2 ** 3</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8132-86dc-cd1320bfbbe8"><td id="OGHW" class="">7</td><td id="hKXq" class=""><code>*</code> <code>/</code> <code>%</code></td><td id="XNd=" class="">Multiplication, Division, Modulus</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a * b</code>, <code>a % b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ae-bc3f-cd6382aa36a8"><td id="OGHW" class="">8</td><td id="hKXq" class=""><code>+</code> <code>-</code></td><td id="XNd=" class="">Addition, Subtraction</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a + b</code>, <code>a - b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81dd-885a-edfb48ff50c7"><td id="OGHW" class="">9</td><td id="hKXq" class=""><code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&gt;&gt;&gt;</code></td><td id="XNd=" class="">Bitwise Shifts</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a &lt;&lt; 2</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8158-964d-feb354bb6e9b"><td id="OGHW" class="">10</td><td id="hKXq" class=""><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td id="XNd=" class="">Comparison</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a &lt; b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81c8-af86-d7a7de0c6def"><td id="OGHW" class="">11</td><td id="hKXq" class=""><code>==</code> <code>!=</code> <code>===</code> <code>!==</code></td><td id="XNd=" class="">Equality</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a == b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8177-8836-ce0a98fdd372"><td id="OGHW" class="">12</td><td id="hKXq" class=""><code>&amp;</code></td><td id="XNd=" class="">Bitwise AND</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a &amp; b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a8-aec7-e30e0b5df7d1"><td id="OGHW" class="">13</td><td id="hKXq" class=""><code>^</code></td><td id="XNd=" class="">Bitwise XOR</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a ^ b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8103-94e7-f4aa9b104c3d"><td id="OGHW" class="">14</td><td id="hKXq" class="">`</td><td id="XNd=" class="">`</td><td id="jbfM" class="">Bitwise OR</td><td id=";ac}" class="">Left to Right</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8190-af0d-c5c2637f9622"><td id="OGHW" class="">15</td><td id="hKXq" class=""><code>&amp;&amp;</code></td><td id="XNd=" class="">Logical AND</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a &amp;&amp; b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81bd-b494-d34cab88d109"><td id="OGHW" class="">16</td><td id="hKXq" class="">`</td><td id="XNd=" class=""></td><td id="jbfM" class="">`</td><td id=";ac}" class="">Logical OR</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8134-988f-c88af0a02b9e"><td id="OGHW" class="">17</td><td id="hKXq" class=""><code>??</code></td><td id="XNd=" class="">Nullish Coalescing</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a ?? b</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-812d-9d0e-cbe69e4b4aa1"><td id="OGHW" class="">18</td><td id="hKXq" class=""><code>?:</code></td><td id="XNd=" class="">Ternary Conditional</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>a ? b : c</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8136-bd5b-dbdbac32b7ed"><td id="OGHW" class="">19</td><td id="hKXq" class=""><code>=</code> <code>+=</code> <code>-=</code> etc.</td><td id="XNd=" class="">Assignment</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>a = b</code>, <code>a += 5</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81cb-b719-de7b423d9e5a"><td id="OGHW" class="">20</td><td id="hKXq" class=""><code>yield</code>, <code>await</code></td><td id="XNd=" class="">Control Flow</td><td id="jbfM" class="">Right to Left</td><td id=";ac}" class=""><code>await fetch()</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-813a-9def-e6382b9108d6"><td id="OGHW" class="">21</td><td id="hKXq" class=""><code>,</code></td><td id="XNd=" class="">Comma</td><td id="jbfM" class="">Left to Right</td><td id=";ac}" class=""><code>a = 1, b = 2</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817f-9657-e2e9664a69e1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81de-b34a-dfa5f6b6d85a" class="">🧠 <strong>Notes:</strong></h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f1-8486-fb8b1afd9284" class="bulleted-list"><li style="list-style-type:disc"><strong>Higher precedence operators are evaluated first.</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bb-9d2b-c885d92d5063" class="bulleted-list"><li style="list-style-type:disc"><strong>Parentheses </strong><code><strong>()</strong></code> can always override default precedence.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e7-8e07-cc79f3154347" class="bulleted-list"><li style="list-style-type:disc"><strong>Right-to-left associativity</strong> means the operator on the right is evaluated first (e.g., <code>a = b = 5</code>).</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-a502-cc66abdf7656" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-b1d4-d996dc2fa168" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8185-bf66-cc36f90fdb21" class="">🔹 <strong>31. Add Two Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-8808-e045852a13f9" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8f92-f9c074ad342f" class="">Declare <code>a = 10</code> and <code>b = 15</code>. Print their sum.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-ba38-fa18277e2822" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8126-b931-e641b54c9caa" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 10;
+let b = 15;
+console.log(a + b); // 25
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8142-a27e-e1261a0784d7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811a-bc06-db5fc92ffd43" class="">🔹 <strong>32. Subtract Two Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-bc06-c107485b9f1b" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-87ac-e8969a4d72c2" class="">Declare <code>x = 50</code> and <code>y = 20</code>. Print the result of <code>x - y</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-9433-d538954c209d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8162-bad0-d300ee3cff01" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 50;
+let y = 20;
+console.log(x - y); // 30
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8166-beaf-df2139de5fcd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8108-8cdc-f666c4e294e2" class="">🔹 <strong>33. Multiply Two Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-a412-d02081222862" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-b07a-f6621fd64af7" class="">Multiply <code>num1 = 7</code> and <code>num2 = 6</code>. Print the result.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-89b3-d8830c0b2d02" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8165-b632-f3021053f646" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num1 = 7;
+let num2 = 6;
+console.log(num1 * num2); // 42
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8109-9c19-da8b2e7b30a6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817b-94af-c951ce8e692f" class="">🔹 <strong>34. Divide Two Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-b77e-f8be75ec92e2" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-a7ab-ccf013c9d97a" class="">Divide <code>total = 100</code> by <code>parts = 4</code> and print the result.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-bbfe-c886e6cbd207" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b3-a255-f5c682a848a4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let total = 100;
+let parts = 4;
+console.log(total / parts); // 25
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818e-b77c-c58b29375ccf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8177-a9af-c198e28dbf9e" class="">🔹 <strong>35. Find Remainder using Modulus Operator</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-878e-cc55bdb2b7ff" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-8cc7-cd4b59407840" class="">Declare <code>a = 13</code> and <code>b = 5</code>. Print the remainder when <code>a</code> is divided by <code>b</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-aab0-ea11525a9bea" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8188-a042-fe593fd6bcc7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 13;
+let b = 5;
+console.log(a % b); // 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cd-8bdd-e0eab3c5de0c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8127-9d0b-ea27dae261f4" class="">🔹 <strong>36. Exponentiation Operator</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-8d2a-e64f68dfba6e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-99f9-eb1686deaff1" class="">Calculate <code>base = 3</code> raised to the power <code>exp = 4</code> using the <code>**</code> operator.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-9712-ee9b6be34b7f" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815f-971c-da245fcd4502" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let base = 3;
+let exp = 4;
+console.log(base ** exp); // 81
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8155-8543-eee86a99a953"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8160-832c-d3e15a1797cd" class="">🔹 <strong>37. Use All Operators Together</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-8059-edaa84055522" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-85a0-f8516ea07310" class="">Let <code>a = 5</code> and <code>b = 2</code>. Print the result of:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-bd8d-e648274b2e6b" class="bulleted-list"><li style="list-style-type:disc"><code>a + b</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8160-8130-fbdcb5eb8f08" class="bulleted-list"><li style="list-style-type:disc"><code>a - b</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-a858-eb8f63eaaa1e" class="bulleted-list"><li style="list-style-type:disc"><code>a * b</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811f-b64a-fff4c007f4da" class="bulleted-list"><li style="list-style-type:disc"><code>a / b</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-b0b7-d472e375f3de" class="bulleted-list"><li style="list-style-type:disc"><code>a % b</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-993c-d24442669086" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f8-8e19-ca6effed020f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 5;
+let b = 2;
+
+console.log(a + b); // 7
+console.log(a - b); // 3
+console.log(a * b); // 10
+console.log(a / b); // 2.5
+console.log(a % b); // 1
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8188-bee4-c13593f026df"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a1-8766-c85227190096" class="">🔹 <strong>38. Order of Operations</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-b32d-ee6705109c69" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-94b5-e277b8cfe51a" class="">Evaluate <code>10 + 2 * 5</code> and print the result.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-95b0-dabb090ce4ef" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818a-b640-f3a261fc25a8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(10 + 2 * 5); // 20
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-b488-ed5af3dfdf5b" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-a45a-fe792f1608b6" class="">Multiplication happens before addition.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ed-ac27-c0759b01bce5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-a252-f9367d4bc5b1" class="">🔹 <strong>39. Parentheses to Change Order</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-a390-e6c6bce4082a" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-b0ca-f1a10dd55dcc" class="">What will <code>(10 + 2) * 5</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-bf29-d864c7900c92" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-a9f3-fa557f3fac2d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log((10 + 2) * 5); // 60
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-b4b8-d659f9cda7ea" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-8460-cde7a5ed78a8" class="">Parentheses change the evaluation order.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81db-acf7-eb50691dc42b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-93b0-f19f09dfc7f6" class="">🔹 <strong>40. Negative Numbers and Arithmetic</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-89fd-d4c1d8c0f2d7" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-8023-f19fcb14f117" class="">Evaluate <code>result = -5 + 3 * 2</code> and print it.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-bbe8-d49ef81760b4" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8130-bffc-c1a0de695cd1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let result = -5 + 3 * 2;
+console.log(result); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-8d47-c356ee4b4306" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-954c-f4dbf7516155" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8131-9cfa-ec6c593e8c47" class="">🔹 <strong>41. Multiply and Add in One Line</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-aee4-ffe04cbbbdcc" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-b357-d7752692a9b9" class="">If <code>a = 3</code>, <code>b = 4</code>, and <code>c = 5</code>, print the result of <code>a * b + c</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-ad24-f2e6101bbdfc" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8196-a0c7-c3034ae9eb50" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 3, b = 4, c = 5;
+console.log(a * b + c); // 12 + 5 = 17
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e0-92e8-d38eddf516ca"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8183-8b00-ed85dac77e1e" class="">🔹 <strong>42. Divide and Subtract in One Line</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-97b0-e0773030e2a8" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-b2ea-efe8d308f763" class="">Declare <code>x = 20</code>, <code>y = 4</code>, <code>z = 2</code>. Evaluate <code>x / y - z</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-9e81-e599c1a794ee" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8190-bbc4-cd407fd25469" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 20, y = 4, z = 2;
+console.log(x / y - z); // 5 - 2 = 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ba-adbd-dc364c075f26"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-b594-e59d18c6c674" class="">🔹 <strong>43. Use Modulus on Even Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-bf10-cdf50a380c03" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-a809-edb54cba3699" class="">If <code>num = 10</code>, what will <code>num % 2</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-950e-c6d08f1c5a43" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8160-b928-ff9e80b1d1ee" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 10;
+console.log(num % 2); // 0
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8116-b400-dab8a32eb50c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8185-9454-cd3bc07a132e" class="">🔹 <strong>44. Use Modulus on Odd Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-92ff-fe92c5548a02" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-a0b1-c7894977a6f5" class="">If <code>num = 17</code>, what will <code>num % 2</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-93bc-fcef8858cbc0" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-8e48-ec7955e42563" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 17;
+console.log(num % 2); // 1
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-a79f-cbe8bd3f8f31"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ee-b4e2-dcbf30d8f562" class="">🔹 <strong>45. Evaluate Expression with All Operators</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-8506-cb56430d6fdd" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-947d-dc0538a5cc38" class="">Evaluate: <code>5 + 3 * 2 - 4 / 2</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-ba82-ffc7e8213dae" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b7-9808-cc31f18c19d3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(5 + 3 * 2 - 4 / 2); // 5 + 6 - 2 = 9
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815b-bc88-d56a73e77005"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-a8bd-d5467e87a035" class="">🔹 <strong>46. Cube a Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-8e12-e880320d9636" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-b42b-cba8d553931c" class="">Declare <code>n = 4</code>. Print the cube of <code>n</code> using the exponentiation operator.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-8002-f6dbc7fa910b" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810d-81e9-ed173b85d905" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let n = 4;
+console.log(n ** 3); // 64
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b1-bf63-e97f57ea1f95"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-ac93-ea8bc78a7ee0" class="">🔹 <strong>47. Divide Floating Point Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a96d-c84021ed95a0" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-858b-d55ef304dd0d" class="">If <code>x = 7.5</code> and <code>y = 2.5</code>, what is <code>x / y</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-bd20-efdd615befa6" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ec-b861-ec43046ff854" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 7.5, y = 2.5;
+console.log(x / y); // 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c6-bd72-e8c5d2d46f5c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-b857-de4929e686a1" class="">🔹 <strong>48. Chained Operations Without Parentheses</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-8292-ed161718942a" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-9a4c-e3a05b5a4ca3" class="">Evaluate <code>8 + 6 / 2 * 3</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-a9b1-e15c311104c6" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8190-9abc-c492fb356321" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(8 + 6 / 2 * 3); // 8 + 3 * 3 = 8 + 9 = 17
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d6-a995-d589ef96f6d9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819e-bea8-ebaaa73e3d1f" class="">🔹 <strong>49. Use Negative Values</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-871c-cabca91b882e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811e-b28f-e2cd49e668b5" class="">If <code>a = -4</code> and <code>b = 2</code>, print <code>a * b</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-8318-c8b38e5f130a" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f8-ba61-c9a7a78c4cf8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = -4, b = 2;
+console.log(a * b); // -8
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fa-8b92-d030c07a0707"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8149-9dfc-d335c533a685" class="">🔹 <strong>50. Expression Using All Operators with Parentheses</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-a007-f65ed577b4a1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-810f-f8bc6c75e897" class="">Evaluate <code>((2 + 3) * (4 - 1)) ** 2</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-9dc4-fa51c943f51c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-af9f-ec1238da20a8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(((2 + 3) * (4 - 1)) ** 2); // (5 * 3)^2 = 15^2 = 225
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-9e38-dbe16f188a8d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-a02e-c35fe40a7cb2" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-9e5e-d7d100728ede" class="">🔹 <strong>51. String + Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-8b29-fe00550adabd" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-ac0f-d634c7021c2d" class="">What is the result of <code>&quot;10&quot; + 5</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-8722-fd70a0073af3" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d6-b1af-da26bc51504d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;10&quot; + 5); // &quot;105&quot;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-a6c1-f50247b69c86" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-8ba6-c4ec16b4b786" class=""><code>+</code> with a string causes string concatenation. Number <code>5</code> is converted to <code>&quot;5&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d9-a63a-f1cf725b81b0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-84c9-e7251e25ffce" class="">🔹 <strong>52. String - Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-bf0e-db25aae88264" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-8df8-f42c211d06cc" class="">What will <code>&quot;10&quot; - 3</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-afed-f9ce84a1dc25" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d1-8860-c7206ca0543b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;10&quot; - 3); // 7</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-905f-c91adb120e86" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-a3e1-e0d0f36e2367" class="bulleted-list"><li style="list-style-type:disc"> forces <code>&quot;10&quot;</code> to be converted to a number.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8177-a421-fa6d5350ed14"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817a-9765-ee11ecb2dcba" class="">🔹 <strong>53. Number + Boolean</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-98b1-e18709769686" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-b7e2-f97a918e8bf6" class="">What is <code>true + 2</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-89fc-e52a69cb56e9" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8115-940b-d333f3f40c31" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(true + 2); // 3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-8665-e4829ec2e9e3" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-a1e7-dd0bfdc76024" class=""><code>true</code> is converted to <code>1</code>. So, <code>1 + 2 = 3</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dc-969f-f913e41525c3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-9999-f97516ad7b7a" class="">🔹 <strong>54. Number - Boolean</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-850b-fedf06860d40" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-9614-d86e5be902ca" class="">Evaluate <code>5 - false</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-88bc-c8d56b42318c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8154-9792-c768ea0d6263" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(5 - false); // 5
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-b20e-d9e9ddee9ede" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-8226-c64bf9bc959f" class=""><code>false</code> becomes <code>0</code>. So, <code>5 - 0 = 5</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817f-84e8-d46cbd587502"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-bf71-c3c02d5152b2" class="">🔹 <strong>55. Number + null</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-935e-dd48f5461c86" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-bde6-d4b9c796fe34" class="">What is <code>10 + null</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-a9d6-c85571a2f570" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cc-87fb-d1d534fe58f5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(10 + null); // 10
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-8060-e024c5b72e70" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-919d-ee30caf9db7a" class=""><code>null</code> is converted to <code>0</code> in arithmetic operations.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8135-bcb9-df55b997b4fd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8131-831c-d4430b0c75e6" class="">🔹 <strong>56. Number + undefined</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8113-c3ca78365bf9" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-b9bb-f42eecc91f30" class="">What is the result of <code>10 + undefined</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-b929-dcfd2dd91d99" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813e-823e-cf5df994295f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(10 + undefined); // NaN
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-abfe-e8cae2ebd4dd" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-81b9-ee2df5b1bbc7" class=""><code>undefined</code> can&#x27;t be converted to a number → result is <code>NaN</code> (Not a Number).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e3-acc1-fa8bf1c4807f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-8dd5-daf2ea552c0b" class="">🔹 <strong>57. String * Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-85d4-ea41fddef0d1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-bac0-fc81b600121f" class="">Evaluate <code>&quot;4&quot; * 2</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-9243-e0a0e39f7a8b" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8152-8388-d3fc9da4da96" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;4&quot; * 2); // 8
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-8be5-f0fa6f80a939" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-a957-f5b7989ad1e5" class="bulleted-list"><li style="list-style-type:disc"> triggers string-to-number conversion.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-bce5-ebebec46a34b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816c-b444-fd0e6a68ec31" class="">🔹 <strong>58. String / Number</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-870b-c28f9cfc09b3" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-b62b-fd3e453bc1c4" class="">What is <code>&quot;100&quot; / 4</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-9332-ed39f9b092b1" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f6-93ce-f116c37024bc" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;100&quot; / 4); // 25
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-9e1d-f06f530df6c4" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-affc-c67b49bca052" class=""><code>&quot;100&quot;</code> becomes <code>100</code> for division.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8170-8490-fb58d47209a2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b3-adc4-d82676bf4e29" class="">🔹 <strong>59. null + true</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-97e8-e168654a789d" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-95ba-e8830d5472e1" class="">What is the result of <code>null + true</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-adf3-de25e500bbc3" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d3-abc2-c1677ec9b431" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(null + true); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-85af-fe71be863099" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-8ade-c77c8dc36786" class=""><code>null → 0</code>, <code>true → 1</code>, so <code>0 + 1 = 1</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f8-937f-e7fdbc5bfcba"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ed-97c4-cb4d01c5d851" class="">🔹 <strong>60. Boolean * String</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-9219-f1ec869b293a" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-a9e1-c6bf2d68548f" class="">What is <code>true * &quot;3&quot;</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-8d94-d61fb382f99f" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8146-9473-c0b09326eba4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(true * &quot;3&quot;); // 3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-98dd-c98175b06305" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-942c-c1ae41d6ec74" class=""><code>true → 1</code>, <code>&quot;3&quot; → 3</code>, so <code>1 * 3 = 3</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-93de-c1b0178136af" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-b7fa-eba528f08976" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f3-907a-ff588286584e" class="">🔹 <strong>61. undefined - undefined</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9dd8-fd5aabcd1bca" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-a396-fd08d26bdf15" class="">What will <code>undefined - undefined</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-948c-c2c215058608" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ae-8c1a-dd7237125d69" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(undefined - undefined); // NaN
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-8a06-c8ac967245e1" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-be36-f007ede768ed" class="">Arithmetic with <code>undefined</code> always gives <code>NaN</code> because it cannot be converted to a number.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811c-85ba-f471054c8901"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a8-8a3e-dffe79c4133c" class="">🔹 <strong>62. NaN + 5</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-9a98-f8222caf7826" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-8520-c5f2eafd025d" class="">What will <code>NaN + 5</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-b7e0-c63b3fd432c4" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8163-82a9-e1b1a42fdb37" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(NaN + 5); // NaN
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-a3c1-d045ef813fb0" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-bdec-db62e42d0af5" class="">Any arithmetic operation with <code>NaN</code> results in <code>NaN</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815c-a182-c6a46f064cb3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d9-8360-f1f1ae52b5c4" class="">🔹 <strong>63. &quot;abc&quot; - 2</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-89b9-c34cce19509b" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-9f9e-f3b3000a059c" class="">What is <code>&quot;abc&quot; - 2</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-a300-c0735bb0b3c1" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b9-9bfb-ee02a9755ec0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;abc&quot; - 2); // NaN
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-9ba6-c5df35505ece" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-be04-dfe0cb1bf9ba" class=""><code>&quot;abc&quot;</code> can’t be converted to a number, so the result is <code>NaN</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815d-8b64-e0af39f34025"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a9-b72b-f511f0ba1dda" class="">🔹 <strong>64. null / 2</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-828e-d87047714ce1" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-8505-f7e048143c0f" class="">What is <code>null / 2</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-9d55-d43eadcc2fef" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a3-af23-cea1000a6d91" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(null / 2); // 0
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-bdb1-dcfbbc7af4ed" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-a462-e071e4f2d564" class=""><code>null</code> becomes <code>0</code>, so <code>0 / 2 = 0</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812b-982f-e0886a98331b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d6-9a08-f49f4df3b7e8" class="">🔹 <strong>65. true - false</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-8ca3-fb83cc4568f5" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-9017-dd3490c63519" class="">What is <code>true - false</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-8ce3-ff53843ec2f0" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8185-b232-df87a6a41ef9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(true - false); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-8b16-eade4408496b" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-9dab-f753732fe6ae" class=""><code>true → 1</code>, <code>false → 0</code>, so <code>1 - 0 = 1</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d7-a499-ca8a03767b06"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-8f4e-efe284a81793" class="">🔹 <strong>66. &quot;20&quot; + true</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-8d96-de0113429651" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-8825-edaa19ec160c" class="">What will <code>&quot;20&quot; + true</code> return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-b40f-f4b0d6c4cdc1" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d8-a270-db38dcd3559a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;20&quot; + true); // &quot;20true&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-94a0-e9f5800a0470" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-a833-f6d1a5a1d04c" class=""><code>+</code> with a string results in string concatenation.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812a-a15c-d59ad301e39f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-8e2e-d132ed17acf7" class="">🔹 <strong>67. false + &quot;10&quot;</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-88c7-e7d7bd793e4a" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-944a-e1fc0f1cab5b" class="">Evaluate <code>false + &quot;10&quot;</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-8634-c9913680bcc1" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-80d4-d4b9a54cefad" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(false + &quot;10&quot;); // &quot;false10&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-ab50-de57ea7a74d1" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-b57e-d636d34074af" class="">String concatenation again. <code>false</code> becomes <code>&quot;false&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fc-95ad-fee1a04ae0bc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-be06-cf28a282e112" class="">🔹 <strong>68. true + null</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-8277-fe95c1418a7e" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-bb60-d3b46d1dbc3e" class="">What is <code>true + null</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-877c-dcf82191ea6c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-b46d-fcc74ebbaba0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(true + null); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-9882-ce48c7555202" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-b146-e2a5ca438984" class=""><code>true → 1</code>, <code>null → 0</code>, so <code>1 + 0 = 1</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8123-8677-e784b25f12dc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-93de-d68c09a6ca07" class="">🔹 <strong>69. &quot;5&quot; % 2</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-b642-c1e57e8ff1cb" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-a34c-f284e2e6fbcc" class="">What is the result of <code>&quot;5&quot; % 2</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-a977-c21deabc3ac9" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8116-ad4e-c0c1f6c429dd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;5&quot; % 2); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-8d05-c2d599b37317" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-bc35-c3429b5857c6" class=""><code>&quot;5&quot;</code> is converted to <code>5</code>, so <code>5 % 2 = 1</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c2-acbe-fda827445c93"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-95af-c3acce577b60" class="">🔹 <strong>70. &quot;8&quot; * null</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-835c-ebf7cfaed03c" class=""><strong>Question:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-8b8a-c6faf511c616" class="">What is <code>&quot;8&quot; * null</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a3ea-fa9d1d9cb2e4" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b0-abcd-c1143045fa07" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;8&quot; * null); // 0
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-8d5b-f12280b92e9a" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-bd6a-d7aec234cffc" class=""><code>&quot;8&quot;</code> becomes <code>8</code>, <code>null</code> becomes <code>0</code>, so <code>8 * 0 = 0</code>.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

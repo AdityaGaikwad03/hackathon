@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ReactJS Imp Intv Questions</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8153-91e3-ea41f2de085e" class="page sans"><header><h1 class="page-title" dir="auto">ReactJS Imp Intv Questions</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8173-b370-d34d51c4de8e" class="">🧠 <strong>1. React Fundamentals</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812c-8bcf-ca14211a8862" class="numbered-list" start="1"><li>What is React.js and why is it used?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81bf-ba16-fba676e4cc99" class="numbered-list" start="2"><li>What are the main features of React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a5-a980-e8e907400342" class="numbered-list" start="3"><li>What is the difference between a library and a framework?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8136-9772-eab3c56a5949" class="numbered-list" start="4"><li>What is the Virtual DOM and how does it work?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81de-a2ff-e03a4cd0d662" class="numbered-list" start="5"><li>Explain the concept of JSX.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-819b-be1a-d1e350c26688" class="numbered-list" start="6"><li>Why do we need a root element in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815f-9b60-d46f61ecf79b" class="numbered-list" start="7"><li>What are React components?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b3-94df-c66db44541a2" class="numbered-list" start="8"><li>Differentiate between class components and functional components.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8159-ae58-df8d4b90f4dc" class="numbered-list" start="9"><li>What is the significance of keys in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-ab8d-dcd8497874c8" class="numbered-list" start="10"><li>How does React handle rendering performance?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-b17f-c5aafeac3614"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cf-9e3f-f555c2c0422b" class="">⚙️ <strong>2. Components &amp; Props</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fa-8d09-d763657ac91e" class="numbered-list" start="1"><li>What are props in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8177-b9d7-d696d5bfb715" class="numbered-list" start="2"><li>How do you pass data from parent to child components?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813e-90f3-cf13d3e93970" class="numbered-list" start="3"><li>Can data be passed from child to parent in React? If yes, how?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8101-a49c-e3bc9e78dabd" class="numbered-list" start="4"><li>What are default props and how are they used?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a8-ac1a-c019c607b144" class="numbered-list" start="5"><li>What is prop drilling? How can it be avoided?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812d-a48f-fe59146114a6" class="numbered-list" start="6"><li>How do you validate props in React?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-81e6-f3bd49fab774"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815e-b405-f79f8beb2385" class="">🔁 <strong>3. State &amp; Lifecycle</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8187-b084-d18d2afa55ee" class="numbered-list" start="1"><li>What is state in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8116-963c-e71a127bf8d7" class="numbered-list" start="2"><li>How is state different from props?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b6-b048-fb8850147ab2" class="numbered-list" start="3"><li>How do you update state in a class component?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81af-8a84-ecc8964b62ee" class="numbered-list" start="4"><li>What are lifecycle methods in React class components?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ef-9697-fd32bd84f608" class="numbered-list" start="5"><li>What are <code>componentDidMount()</code> and <code>componentWillUnmount()</code> used for?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b8-b324-f30f4c31e95f" class="numbered-list" start="6"><li>How do you handle side effects in functional components?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8169-8c9f-e6116a59a42c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811e-8a5a-fb2893c6860d" class="">⚡ <strong>4. Hooks (Functional Components)</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8199-b8ed-cdd5953c3145" class="numbered-list" start="1"><li>What are React Hooks? Why were they introduced?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b9-8024-e422d3adc277" class="numbered-list" start="2"><li>What does the <code>useState</code> hook do?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813f-a0bd-e4ad42f8ee41" class="numbered-list" start="3"><li>What is <code>useEffect</code> used for?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8136-9e6d-fd7dac272d93" class="numbered-list" start="4"><li>What is the difference between <code>useEffect</code> and lifecycle methods?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f8-8b0d-eecbf949460d" class="numbered-list" start="5"><li>What are rules of hooks?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ca-ab59-e32bfdfd93e8" class="numbered-list" start="6"><li>What is <code>useRef</code> used for?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8134-be00-de37d32c7d90" class="numbered-list" start="7"><li>Explain the purpose of <code>useContext</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8120-a9ab-fd7f57f1ed35" class="numbered-list" start="8"><li>What is <code>useReducer</code>? When should you use it?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8174-825b-c79ee96bc635"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817c-b288-f1f0cd8b9207" class="">🌐 <strong>5. Event Handling &amp; Forms</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e0-b572-f0acf1b1aff3" class="numbered-list" start="1"><li>How do you handle events in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a0-96b9-ecfc2e1e7409" class="numbered-list" start="2"><li>What are synthetic events?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fb-983e-c0dc15bd7dec" class="numbered-list" start="3"><li>How do you handle form inputs in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-816e-87f1-c38b0b150d58" class="numbered-list" start="4"><li>What is a controlled component?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b9-89f6-f767cf6852a6" class="numbered-list" start="5"><li>What is an uncontrolled component?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c7-957f-db730e074f62" class="numbered-list" start="6"><li>How do you prevent default form submission in React?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-b0f6-fbc3afbd6de6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-b362-c8a90d364fea" class="">🧩 <strong>6. Conditional Rendering &amp; Lists</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813f-83b7-fb845e3ab8d1" class="numbered-list" start="1"><li>How can you conditionally render components?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8150-b4bd-c7ef7e6165bc" class="numbered-list" start="2"><li>How do you render a list of elements in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-9bf5-f1b3d3aca636" class="numbered-list" start="3"><li>Why should every list item have a unique key?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-816d-91cd-f4776c304abd" class="numbered-list" start="4"><li>What are fragments in React?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818c-9c78-c119c318d614"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-8b13-ebf418f017ae" class="">🔄 <strong>7. Routing &amp; Navigation</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e9-a511-fdf25ef52853" class="numbered-list" start="1"><li>What is React Router?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8139-bf54-f39c3dda9f94" class="numbered-list" start="2"><li>How do you set up routes in a React app?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8167-97ac-ef6679d96f7f" class="numbered-list" start="3"><li>What is the difference between <code>&lt;Link&gt;</code> and <code>&lt;NavLink&gt;</code>?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-9c1b-ed3039d91a05" class="numbered-list" start="4"><li>How do you navigate programmatically in React Router?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c4-b164-efce74b2bbbf" class="numbered-list" start="5"><li>What is a dynamic route?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8185-a7f1-cc775c7dc182"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8120-ac6c-fd9f541f2b44" class="">🧱 <strong>8. State Management</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8171-af09-dc42ddba8397" class="numbered-list" start="1"><li>What are the different ways to manage state in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815f-8a4c-f5a20638804c" class="numbered-list" start="2"><li>What is Context API?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8119-9738-e4ab0432d88a" class="numbered-list" start="3"><li>When should you use Redux instead of Context API?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8179-887a-fd07d290d1c9" class="numbered-list" start="4"><li>What are reducers in Redux?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8124-aafd-f75666181a8e" class="numbered-list" start="5"><li>What is the role of actions and dispatch in Redux?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813c-bef4-d77869f80e52"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8114-a11d-fde94351975c" class="">⚡ <strong>9. Performance Optimization</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b6-9339-dfcd9b175983" class="numbered-list" start="1"><li>What causes re-renders in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8150-8a58-e8558fdb13c8" class="numbered-list" start="2"><li>How can you optimize rendering performance?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-814f-86a6-deaea1ef2be0" class="numbered-list" start="3"><li>What is React.memo()?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e2-b3c9-f85685ebf6fd" class="numbered-list" start="4"><li>What does <code>useMemo</code> and <code>useCallback</code> do?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8147-92f4-dfae490832d5" class="numbered-list" start="5"><li>How do you lazy-load components?</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8137-a324-ffe270d936a6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-922c-efd9eb5b574f" class="">🧰 <strong>10. Miscellaneous / Practical</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8154-b120-e773962afd20" class="numbered-list" start="1"><li>What is create-react-app?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f2-b446-fb81fd634fa8" class="numbered-list" start="2"><li>How do you import and export components?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8148-b26f-d5c81edee6f3" class="numbered-list" start="3"><li>What is the difference between default and named exports?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81bb-b726-d7da3479279c" class="numbered-list" start="4"><li>How do you deploy a React app?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e3-9de5-cdbdccba3a01" class="numbered-list" start="5"><li>What are some common errors beginners face in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8105-ba57-c2df2a3e870d" class="numbered-list" start="6"><li>What are higher-order components (HOC)?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f4-9702-dcf4ac2bd1fc" class="numbered-list" start="7"><li>What are portals in React?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818f-b808-f67334543443" class="numbered-list" start="8"><li>What is the difference between React and React Native?</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-acb3-f1d1998b2ead" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

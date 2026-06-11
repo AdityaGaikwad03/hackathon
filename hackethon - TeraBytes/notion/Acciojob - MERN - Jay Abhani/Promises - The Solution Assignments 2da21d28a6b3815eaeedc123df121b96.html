@@ -1,0 +1,818 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Promises - The Solution Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-815e-aeed-c123df121b96" class="page sans"><header><h1 class="page-title" dir="auto">Promises - The Solution Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81aa-8099-ca76fdc5cdc7" class="">📝 Assignment 1</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-9e11-d6c6443641dd" class="">Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-9f76-edbdc43a6c79" class="">Write a function <code>checkStock(product)</code> that:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c4-b8da-d1c9603b7b03" class="bulleted-list"><li style="list-style-type:disc">Returns a Promise.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b8-97ce-f46e4f61f38b" class="bulleted-list"><li style="list-style-type:disc">After 1 second, it should:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-a33e-e91dc43a43f8" class="bulleted-list"><li style="list-style-type:circle">resolve with <code>&quot;In stock: &lt;product&gt;&quot;</code> if the product is <code>&quot;laptop&quot;</code> or <code>&quot;phone&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818e-b0e9-c81746d7c038" class="bulleted-list"><li style="list-style-type:circle">reject with <code>&quot;Out of stock: &lt;product&gt;&quot;</code> for anything else.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-bdc5-cc531b477b89" class="">Then call the function for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812a-b936-c800bc7ac4a2" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;laptop&quot;</code> → log the success message in <code>.then()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8103-aa19-c24cc16a7c49" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;tablet&quot;</code> → log the error in <code>.catch()</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-a134-fe049e9b7ed5" class="">Also, always log <code>&quot;Stock check complete&quot;</code> in <code>.finally()</code>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f4-a2fd-d4ab27453d1d" class="">Expected behavior</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c9-ad40-d2965d8aa6ce" class="bulleted-list"><li style="list-style-type:disc">For <code>&quot;laptop&quot;</code> it should log success.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d7-8fca-fd864abfeb86" class="bulleted-list"><li style="list-style-type:disc">For <code>&quot;tablet&quot;</code> it should log error.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d5-b9c5-db03d2be5d44" class="bulleted-list"><li style="list-style-type:disc">In both cases, <code>.finally()</code> should run.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815f-94e4-cd8315c0349e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8109-85f7-f66cf20a6832" class="">✅ Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8173-92cc-c44f1a1de6b3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">
+function checkStock(product) {
+    return new Promise((resolve, reject) =&gt; {
+        setTimeout(() =&gt; {
+            if(product === &quot;laptop&quot; || product === &quot;phone&quot;) {
+                resolve(`In stock: ${product}`)
+            } else {
+                reject(`Out of stock: ${product}`)
+            }
+        }, 1000);
+    });
+}
+
+checkStock(&quot;tablet&quot;)
+.then((msg) =&gt; {
+    console.log(msg);
+})
+.catch((err) =&gt; {
+    console.log(err);
+})
+.finally(() =&gt; {
+    console.log(&quot;Stock check complete&quot;);
+})</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8158-a5f2-d7e34062003a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817d-bef2-d12bf4325597" class="">📝 Assignment 2</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8178-b100-d3c0ce5342c5" class="">Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a832-eb5990609064" class="">Simulate a 3-step onboarding flow:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f0-99aa-eebaca893816" class="numbered-list" start="1"><li><code>createAccount()</code> → resolves with a <code>userId</code></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8179-9423-fcf0440353a0" class="numbered-list" start="2"><li><code>fetchUserProfile(userId)</code> → resolves with user profile object</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-814c-97bd-da529c414bd1" class="numbered-list" start="3"><li><code>showWelcomeScreen(profile)</code> → resolves with <code>&quot;Welcome &lt;name&gt;!&quot;</code></li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-ab9f-df44fe3bfa0b" class="">Requirements:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-8533-db33944d1a2c" class="bulleted-list"><li style="list-style-type:disc">Each function must return a Promise with a <code>setTimeout</code> to simulate delay.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819a-87cf-f072c072fa2a" class="bulleted-list"><li style="list-style-type:disc">Chain them using <code>.then()</code> (no nesting).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-9249-def052d85374" class="bulleted-list"><li style="list-style-type:disc">Add <code>.catch()</code> at the end to catch any failure.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-8dad-cab3745788c5" class="bulleted-list"><li style="list-style-type:disc">Add <code>.finally()</code> for cleanup: <code>&quot;Onboarding flow complete&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-8b15-f0476b877d63" class="">Expected output flow (in order):</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f6-a63a-cc1383c57095" class="bulleted-list"><li style="list-style-type:disc">&quot;Account created&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-8a65-e49af0dac8c4" class="bulleted-list"><li style="list-style-type:disc">&quot;Profile loaded for &quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8132-8089-e109dccc0859" class="bulleted-list"><li style="list-style-type:disc">&quot;Welcome !&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-8099-ff45170ba01f" class="bulleted-list"><li style="list-style-type:disc">&quot;Onboarding flow complete&quot;</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818a-9fbc-e28835d2b3d1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811e-bbcd-eb676d16610d" class="">✅ Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-b589-c085ee3140a9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createAccount() {
+  return new Promise((resolve, reject) =&gt; {
+    console.log(&quot;Creating account...&quot;);
+    setTimeout(() =&gt; {
+      const success = true; // change to false to test error flow
+      if (success) {
+        resolve({ userId: 101 });
+      } else {
+        reject(&quot;Account creation failed ❌&quot;);
+      }
+    }, 1000);
+  });
+}
+
+function fetchUserProfile(userId) {
+  return new Promise((resolve) =&gt; {
+    console.log(&quot;Fetching profile for user:&quot;, userId);
+    setTimeout(() =&gt; {
+      resolve({ id: userId, name: &quot;Aarav&quot;, plan: &quot;Pro&quot; });
+    }, 1000);
+  });
+}
+
+function showWelcomeScreen(profile) {
+  return new Promise((resolve) =&gt; {
+    console.log(&quot;Rendering welcome screen...&quot;);
+    setTimeout(() =&gt; {
+      resolve(`Welcome ${profile.name}! 🎉`);
+    }, 1000);
+  });
+}
+
+// Chaining them
+createAccount()
+  .then((user) =&gt; {
+    console.log(&quot;1️⃣ Account created:&quot;, user);
+    return fetchUserProfile(user.userId);
+  })
+  .then((profile) =&gt; {
+    console.log(&quot;2️⃣ Profile loaded:&quot;, profile);
+    return showWelcomeScreen(profile);
+  })
+  .then((welcomeMsg) =&gt; {
+    console.log(&quot;3️⃣&quot;, welcomeMsg);
+  })
+  .catch((err) =&gt; {
+    console.error(&quot;ERROR:&quot;, err);
+  })
+  .finally(() =&gt; {
+    console.log(&quot;Onboarding flow complete ✅&quot;);
+  });
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-a4fc-d0a197693609"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e4-9912-e9de8b45bd4f" class="">📝 Assignment 3</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ab-b69e-f49ce415c201" class="">Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-8833-f917b36fce7f" class="">You are given this &quot;callback hell&quot; version of steps:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-bf6e-fa47ab279044" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">setTimeout(() =&gt; {
+  console.log(&quot;Step 1: Preparing cart&quot;);
+  setTimeout(() =&gt; {
+    console.log(&quot;Step 2: Processing payment&quot;);
+    setTimeout(() =&gt; {
+      console.log(&quot;Step 3: Generating invoice&quot;);
+      setTimeout(() =&gt; {
+        console.log(&quot;Step 4: Sending email receipt&quot;);
+      }, 1000);
+    }, 1000);
+  }, 1000);
+}, 1000);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-ac73-da20f85186a2" class="">Your job:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8149-aa73-e296a0630878" class="numbered-list" start="1"><li>Create a helper function <code>runStep(stepName)</code> that returns a Promise.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8122-81bd-c3155cd000eb" class="numbered-list" start="2"><li>Use it to rewrite the whole process using a clean <code>.then().then().then()...</code> chain.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a4-bae7-ccaf691f80d9" class="numbered-list" start="3"><li>At the end log <code>&quot;Order complete ✅&quot;</code>.</li></ol></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-8aa7-d8b30fb55f18" class="">Expected output (order):</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-bb8d-e3475bccda1c" class="">Step 1 → Step 2 → Step 3 → Step 4 → Order complete ✅</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b8-957a-ffbbe7ab4edb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ff-87a2-d8644a98a50e" class="">✅ Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f5-ab1e-c1098dbc8750" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function runStep(stepName) {
+  return new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; {
+      console.log(stepName);
+      resolve();
+    }, 1000);
+  });
+}
+
+// Chained version (no nesting)
+runStep(&quot;Step 1: Preparing cart&quot;)
+  .then(() =&gt; runStep(&quot;Step 2: Processing payment&quot;))
+  .then(() =&gt; runStep(&quot;Step 3: Generating invoice&quot;))
+  .then(() =&gt; runStep(&quot;Step 4: Sending email receipt&quot;))
+  .then(() =&gt; {
+    console.log(&quot;Order complete ✅&quot;);
+  })
+  .catch((err) =&gt; {
+    console.error(&quot;Error in order flow:&quot;, err);
+  });
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-b7fd-f43f39d1c385" class="">💡 Why this matters:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-bd41-e5d60df0e1e7" class="bulleted-list"><li style="list-style-type:disc">This is literally how we fix callback hell.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814b-8a74-eb7aa3e772b0" class="bulleted-list"><li style="list-style-type:disc">Every step waits for the previous async step to finish.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ca-b0f6-cc90e3e6b5ef"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ee-bc63-f3c667930493" class="">📝 Assignment 4</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818f-8a00-eaa1bc23f091" class="">Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-86a6-d550e1b698d9" class="">Create a function <code>submitFeedback(formData)</code> that:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8129-841b-c420a9f45e90" class="bulleted-list"><li style="list-style-type:disc">Returns a Promise.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817c-9a3c-d47ecd089e28" class="bulleted-list"><li style="list-style-type:disc">After 1.5 sec:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-9d54-c0f0d1e63426" class="bulleted-list"><li style="list-style-type:circle">If <code>formData.message</code> is empty → reject with <code>&quot;Message is required&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-a2b8-f4661977d919" class="bulleted-list"><li style="list-style-type:circle">Else resolve with <code>&quot;Thanks &lt;name&gt;, your feedback was submitted!&quot;</code>.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-a6c5-d1976285713a" class="">Then:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8141-a972-d58882d387ab" class="numbered-list" start="1"><li>Call it with valid data</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8108-acba-e9a7dd1602dd" class="numbered-list" start="2"><li>Call it with invalid data (empty message)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-817b-8a48-cd11be6bcfb3" class="numbered-list" start="3"><li>For both calls, use <code>.then()</code>, <code>.catch()</code>, <code>.finally()</code> to log results.</li></ol></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-aab2-f6cd2d750a59" class="">Expected behavior:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-997b-c900aa6be0a4" class="bulleted-list"><li style="list-style-type:disc">Works for success and failure.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8163-ad70-c04066d91a18" class="bulleted-list"><li style="list-style-type:disc"><code>.finally()</code> should always log: <code>&quot;Feedback request finished&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-8740-c3894f886553"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f2-987b-fb51f6fcfb5b" class="">✅ Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8155-a33d-e426dd12f2f7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all"></code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b1-9412-d7b51a4234aa"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816a-910c-cdf6f2755fbf" class="">📝 Assignment 5: Parallel Loading with Promise.all()</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814e-9136-eb57bec66484" class="">Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-88be-d34154195479" class="">You’re building a dashboard.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-8854-e65db338bac0" class="">You have 3 async functions that return Promises:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8142-bdc4-cc18501df69b" class="bulleted-list"><li style="list-style-type:disc"><code>getUser()</code> → resolves <code>&quot;User loaded 👤&quot;</code> after 1s</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ec-b7a3-e591d75e02be" class="bulleted-list"><li style="list-style-type:disc"><code>getStats()</code> → resolves <code>&quot;Stats loaded 📊&quot;</code> after 1.5s</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816d-a592-c951dd02c7f3" class="bulleted-list"><li style="list-style-type:disc"><code>getNotifications()</code> → resolves <code>&quot;Notifications loaded 🔔&quot;</code> after 0.8s</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-99ed-d9fa84dea17e" class="">Your job:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-816f-b330-e3d1768fd0a9" class="numbered-list" start="1"><li>Implement these 3 functions.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8156-9c77-fc9892397637" class="numbered-list" start="2"><li>Use <code>Promise.all([ ... ])</code> to load them in parallel.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8154-b237-c1acbd34fc06" class="numbered-list" start="3"><li>In <code>.then()</code>, log all results in order.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8194-85ac-f9d99c29766f" class="numbered-list" start="4"><li>In <code>.catch()</code>, handle any failure.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8169-9c21-df37668f73ad" class="numbered-list" start="5"><li>Finally log <code>&quot;Dashboard ready&quot;</code>.</li></ol></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8195-9bf5-c237c82f8b5e" class="">Expected result:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8140-a56b-c98fcabe730e" class="bulleted-list"><li style="list-style-type:disc">All 3 promises run at the same time (not one after another).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8145-9089-de8ec61befa3" class="bulleted-list"><li style="list-style-type:disc">After all are done, you log all data and then <code>&quot;Dashboard ready&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8189-9799-ea066c3f052c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818a-a61c-cc615eda8d69" class="">✅ Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8117-bd66-edf0757a0670" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all"></code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-89b5-f8a80a4bb0f8" class="">💡 Why this matters:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d5-bffe-d6b2038e1dc1" class="bulleted-list"><li style="list-style-type:disc">This is how dashboards load multiple widgets fast.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-8a48-d54916dfc136" class="bulleted-list"><li style="list-style-type:disc">Your frontend doesn’t wait for one API to finish before starting the next.</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

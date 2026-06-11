@@ -1,0 +1,839 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>useMemo and useCallback</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8164-9986-d742c40c2bab" class="page sans"><header><h1 class="page-title" dir="auto">useMemo and useCallback</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-811d-ad75-f953c864b8cb" class="">🧠 PART 1: React Re-rendering — The Real Truth</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c5-9e50-f6f33a1d1750" class="">1️⃣ What does “re-render” ACTUALLY mean in React?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-a7ec-e8ef42519c4e" class=""><strong>Re-render ≠ page refresh</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-ad5b-c485d68b794d" class="">👉 Re-render means:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81ed-b1e7-decba1835b5b" class="">React re-runs your component function to calculate new JSX.</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-bf5c-d188fac5ab31" class="">That’s it.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-b720-ff9e9fdd887e" class="">Simple example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811c-b40f-ea7b7baa9e27" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  console.log(&quot;Component rendered&quot;);
+  return &lt;h1&gt;Hello&lt;/h1&gt;;
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-8449-db04ece426bd" class="">Whenever React decides to re-render:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cd-abea-c48258bd59ac" class="bulleted-list"><li style="list-style-type:disc"><code>App()</code> function runs again</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-94aa-cd54a0f6a14f" class="bulleted-list"><li style="list-style-type:disc"><code>console.log</code> runs again</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8181-ad6a-d47d8a2fc4f3" class="bulleted-list"><li style="list-style-type:disc">JSX is recalculated</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-9ffd-ff93279b75cc" class="">❌ Browser page does NOT refresh</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-90da-ca381ed5988e" class="">❌ DOM is NOT rebuilt fully</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-bf45-dd0591d52629" class="">✅ React only updates <strong>what changed</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c6-a4e3-db390fd7b8a5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8175-aaaa-f13daad5d205" class="">2️⃣ When does a component re-render?</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d6-8867-dda401d88963" class="">A component re-renders when:</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ad-8cb7-d7f81ffbe694" class="numbered-list" start="1"><li><strong>State changes</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b5-97dd-e4f8f1ef6fb8" class="numbered-list" start="2"><li><strong>Props change</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8144-aa7f-cd64a872d7e0" class="numbered-list" start="3"><li><strong>Parent re-renders</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8187-962f-d8d35f67598f" class="numbered-list" start="4"><li><strong>Context value changes</strong></li></ol></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-bc9c-ff77a983bf6f" class="">Example: State change</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810b-844f-fe58dd491b15" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function Counter() {
+  const [count, setCount] = React.useState(0);
+
+  console.log(&quot;Counter rendered&quot;);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      Count: {count}
+    &lt;/button&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-9c49-ce82ab54f8e9" class="">🧠 Every click:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-8a0a-e67747a99120" class="bulleted-list"><li style="list-style-type:disc"><code>setCount</code> → state changes</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8135-8ca8-fd8817743099" class="bulleted-list"><li style="list-style-type:disc">React re-runs <code>Counter()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-ba19-e69dfa0c1201" class="bulleted-list"><li style="list-style-type:disc">JSX recalculated</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-bc38-d9f2571cf3b5" class="">This is <strong>EXPECTED and CORRECT</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e0-b62d-d5a2c01eb579"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c4-978d-cfd9cae3f67d" class="">3️⃣ Important rule (Most people miss this)</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81a0-a65d-d2b71366f2cd" class="">React re-runs the entire component function on every render</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-a8ce-d56a69105a6d" class="">That means:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816d-aceb-f564b5aec998" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// ALL of this runs again
+const value = heavyCalculation();
+const arr = [];
+const obj = {};
+const fn = () =&gt; {};
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811e-bd03-ec1f039c318f" class="">Even if:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-93bb-d4818d102dca" class="bulleted-list"><li style="list-style-type:disc">UI looks same</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8141-80d2-cf1516232a0e" class="bulleted-list"><li style="list-style-type:disc">Logic didn’t change</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-a9f0-f5614de8015a" class="">React doesn’t “skip lines” inside component functions.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8168-91ac-e26df7cb50af"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8135-ba08-d501303ac0ab" class="">4️⃣ What is an “expensive computation”?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-ba7e-e3bc335fadc9" class="">An expensive computation is:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-856e-c6c72f023b69" class="bulleted-list"><li style="list-style-type:disc">Heavy loop</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-873e-d7fc300bad99" class="bulleted-list"><li style="list-style-type:disc">Large data processing</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-a1d9-cdfebad4a57f" class="bulleted-list"><li style="list-style-type:disc">Filtering / sorting big arrays</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819d-a1d7-c3f9174fb484" class="bulleted-list"><li style="list-style-type:disc">Complex math</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816d-9ac4-c776b6cbd511" class="bulleted-list"><li style="list-style-type:disc">Anything that takes noticeable time</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8100-9d22-d307cd4c1722" class="">Example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8130-aab1-c1b34cc18c29" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function slowFunction(num) {
+  console.log(&quot;Slow function running...&quot;);
+  let result = 0;
+
+  for (let i = 0; i &lt; 1_000_000_000; i++) {
+    result += num;
+  }
+
+  return result;
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-8e76-c74928834e2a" class="">Now use it:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81aa-b6e1-cab417a3720f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  const [count, setCount] = React.useState(0);
+
+  const result = slowFunction(count);
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{result}&lt;/h1&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-87c7-ee2d8682176a" class="">😨 Problem:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-811b-def81d457e69" class="bulleted-list"><li style="list-style-type:disc">Every click → component re-renders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8198-9e0d-d8cf1b4fce7c" class="bulleted-list"><li style="list-style-type:disc"><code>slowFunction</code> runs <strong>again</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-b779-f90a7b7c6b04" class="bulleted-list"><li style="list-style-type:disc">App feels laggy / frozen</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8118-9b49-c9cd5be278ed"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814b-86bd-d9c29c4a1c8a" class="">5️⃣ The REAL problem (core issue)</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-814e-a6f2-e340b28306e6" class="">React is FAST, but your code may not be</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-8863-f41f1950d135" class="">React is doing its job:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813e-9d55-cc656bfc6161" class="bulleted-list"><li style="list-style-type:disc">State changed → re-render → correct</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-9977-fa3433609668" class="">But:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ed-944a-e8c75b242fa9" class="bulleted-list"><li style="list-style-type:disc">Some calculations <strong>don’t need to run again</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c5-ab0b-f096c41a3652" class="bulleted-list"><li style="list-style-type:disc">Some functions <strong>don’t need to be recreated</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817e-b352-c09d8d511763" class="bulleted-list"><li style="list-style-type:disc">Some values <strong>did not logically change</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-8b4d-e7f681254210" class="">Yet React has <strong>no memory by default</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8174-b775-e1bc5c6d3678"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8111-aa7c-d34464bcb9fb" class="">6️⃣ Why React doesn’t cache by default?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-b82e-f486b9719874" class="">Because:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8103-823a-e25e4b42d832" class="bulleted-list"><li style="list-style-type:disc">React components are <strong>pure functions</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-9a52-e6260213c921" class="bulleted-list"><li style="list-style-type:disc">Given same state + props → same UI</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8130-be08-fa5e18bb8c75" class="bulleted-list"><li style="list-style-type:disc">React avoids assumptions</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-a02b-c84e58125148" class="">So React says:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8189-ad8c-e8662a68d45c" class="">“I’ll rerun everything. YOU tell me what to cache.”</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-a508-f7f3090f37a4" class="">That’s where:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-ba27-c224600bd709" class="bulleted-list"><li style="list-style-type:disc"><code>useMemo</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-ad94-fa59c0141028" class="bulleted-list"><li style="list-style-type:disc"><code>useCallback</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-b602-fcdbec978a4c" class="">come in.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8189-a493-cb5fc40cdc78"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8162-a5e9-da8157c3eaf3" class="">7️⃣ Key takeaway from Part 1 (VERY IMPORTANT)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-9b1f-f6351c764723" class="">📌 <strong>Re-render means function re-execution</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-b892-f88c9208b9c3" class="">📌 <strong>Every variable inside component is recreated</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-8a50-cc3dcbfa415b" class="">📌 <strong>Expensive logic runs again unless optimized</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-9f75-f357086b999a" class="">📌 <strong>React doesn’t cache values or functions automatically</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-b2c2-ec75f964eacb"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f8-8526-edf0c5ad6d25" class="">🔑 Mental Model (Lock this in your head)</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fc-92d7-ee92c5f72223" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">State change
+   ↓
+Component function runs again
+   ↓
+All variables recreated
+   ↓
+All functions recreated
+   ↓
+All calculations rerun
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f9-ba32-febb651ba5a6"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814f-954b-ee5fe68f55cd" class="">❗ Common Beginner Misunderstanding</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-bbc7-c344515f5e03" class="">❌ “React updates only changed lines”</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-a992-fb387acb2e8b" class="">❌ “Only JSX re-renders”</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-9296-dd17a4f45bf5" class="">✅ <strong>Entire component function runs again</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-a4c7-f16f42486e19" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-9fca-e0285825a71a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-a627-f0b0836cac20" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-aec4-c0117b198c94" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-a018-e2e594c62a7f" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8126-8b6f-c09c2832002f" class="">🧠 PART 2: Reference Equality (The REAL Problem)</h1></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8163-9be3-e066964da5b9" class="">❗ Almost all useMemo / useCallback confusion comes from not understanding this</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f2-8c79-f51fd1b1df6c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8115-88b4-f284ad49f239" class="">1️⃣ Primitive vs Reference values (VERY BASIC, VERY IMPORTANT)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-a1f0-ee4cdf540754" class="">🔹 Primitive values</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81bc-ae64-cdbe3f35e97c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">number, string, boolean, null, undefined, symbol
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-bac7-c2c5ecea3608" class="">Example:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8117-8a18-fca7396f6589" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 10;
+let b = 10;
+
+console.log(a === b); // true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-abc0-ea60677f8b02" class="">👉 React compares <strong>value</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8120-8405-fd31b0438512"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bc-9969-d966c6072526" class="">🔹 Reference values</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818b-a26b-c9a590bbc4aa" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">object, array, function
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-92ca-ed5a77aafe5b" class="">Example:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816e-88e3-d49b60ccdbe7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = {};
+let b = {};
+
+console.log(a === b); // false ❌
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-ba60-c1e2cb73aaf3" class="">Why?</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8101-ac58-d31e74dc0e91" class="bulleted-list"><li style="list-style-type:disc">Because they live at <strong>different memory locations</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-8208-cdee75bb8a22" class="">Even though:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8146-856c-f077cc0124c2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">{} and {}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-9b01-d7d32514b454" class="">look same, they are <strong>not the same reference</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c4-896d-fa1ef4295ace"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bf-87c6-cd6141ca3712" class="">2️⃣ What happens inside a React component?</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ad-9c1a-e6d1c177f1a7" class="">Example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-a993-f8ea64ea56f1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  const arr = [];
+  const obj = {};
+  const fn = () =&gt; {};
+
+  console.log(arr === arr); // true (same reference)
+  return null;
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-bda2-d6b8be663170" class="">Now important part:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-be9b-cd953605b8de" class="">👉 On <strong>EVERY re-render</strong>, React <strong>re-runs this function</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-a2e9-c5563be31b44" class="">So this happens:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d3-8acf-f9b4c57fd364" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Render 1 → arr #1, obj #1, fn #1
+Render 2 → arr #2, obj #2, fn #2
+Render 3 → arr #3, obj #3, fn #3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-9f47-e7bb3d9ad944" class="">Even though code is same, <strong>references are new every time</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cf-8138-d9709f9f03fa"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8100-942e-f8c673a8ea0a" class="">3️⃣ Why React thinks “something changed” (even when it didn’t)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-b2d6-c11746be5ac5" class="">React compares <strong>reference</strong>, not deep values.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-bf9d-c61bf2239c2f" class="">Example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8128-a607-eaa6d74661cf" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  const [count, setCount] = React.useState(0);
+
+  const user = { name: &quot;Jay&quot; };
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+      &lt;Child user={user} /&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818b-931c-d2fcec762130" class="">What React sees:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a5-94e4-efea328f5f52" class="bulleted-list"><li style="list-style-type:disc"><code>count</code> changes → parent re-renders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8149-b367-d9e8bbc59202" class="bulleted-list"><li style="list-style-type:disc"><code>user</code> is <strong>recreated</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-8ad2-ecb8a047a04b" class="bulleted-list"><li style="list-style-type:disc">New object reference</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818d-97d5-c748fef5feff" class="bulleted-list"><li style="list-style-type:disc">React thinks: ❗ “Props changed”</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-b57d-d1123bbeeffc" class="">So:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-b538-edb8b652cee5" class="">👉 <strong>Child re-renders unnecessarily</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8181-a64c-f305d7604a85"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812c-be5f-d1fcfe24c688" class="">4️⃣ Functions are ALSO reference values (BIGGEST TRAP)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815b-86ce-d38fd13d66e8" class="">Example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81eb-bc62-dbd4faa50fc8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function App() {
+  const handleClick = () =&gt; {
+    console.log(&quot;Clicked&quot;);
+  };
+
+  return &lt;Child onClick={handleClick} /&gt;;
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-b471-d335c1d61ea8" class="">On every render:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8168-afc8-cf2ef68be08f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">() =&gt; {} !== () =&gt; {}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-8145-dc3f6ef77f31" class="">So:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8192-8a8d-e155b847d08e" class="bulleted-list"><li style="list-style-type:disc">New function reference</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d0-8291-c918ba2256de" class="bulleted-list"><li style="list-style-type:disc">Child thinks props changed</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8100-92ad-f9842d06cccc" class="bulleted-list"><li style="list-style-type:disc">Child re-renders</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-a3f5-da925a27b81c" class="">Even though logic is same 😐</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811a-9783-f8521b8226f9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81da-b561-c6427ae24749" class="">5️⃣ Real-world bug example (VERY COMMON)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a7-9509-e88991d3eb82" class="">Parent</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-9e7e-d7582d2f6b5c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function Parent() {
+  const [count, setCount] = React.useState(0);
+
+  const handleClick = () =&gt; {
+    console.log(&quot;Hello&quot;);
+  };
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+&lt;/button&gt;
+      &lt;Child onClick={handleClick} /&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8180-a95a-c7bb04d795e9" class="">Child</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-a17b-c8f5e078cf3d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const Child = React.memo(({ onClick }) =&gt; {
+  console.log(&quot;Child rendered&quot;);
+  return &lt;button onClick={onClick}&gt;Child Button&lt;/button&gt;;
+});
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-8d82-e204fd9471ff" class="">❌ EXPECTATION:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-a822-c3804dd03dfe" class="">Child should not re-render when <code>count</code> changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-9c01-fc586a4c8456" class="">❌ REALITY:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-ab14-cb50f3cc5bc5" class="">Child <strong>re-renders every time</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-bc12-fdcbb6396864" class="">WHY?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-8ee5-c9a929ad8225" class="">👉 Because:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810a-afbe-cb060f491780" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">handleClick !== previous handleClick
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813c-bb5e-e437d8e3da9c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8123-89f5-e01d1d0d4f27" class="">6️⃣ Reference Equality Mental Model (LOCK THIS)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-83de-c6c82b9fb3b2" class="">Primitive</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815e-9bd1-f72d1f9f46ae" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">10 === 10  ✅
+&quot;hi&quot; === &quot;hi&quot; ✅
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c4-9019-f4d55d304ab1" class="">Reference</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8181-a905-db92e7ba6880" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">{} === {} ❌
+[] === [] ❌
+() =&gt; {} === () =&gt; {} ❌
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-a5ea-ecaf7ab32e7e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811a-af3e-c24fd3a79e2d" class="">7️⃣ This is the CORE problem useMemo/useCallback solve</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-b9b6-d3c120d39a9f" class="">React asks you:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8163-a641-d95a85488e55" class="">“Should I reuse the old reference or create a new one?”</blockquote></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fe-8630-d4da8dad5844" class="">Solutions:</h3></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81ed-bf86-f9953a0a37c4" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-814f-82ec-e24ca729b205"><th id="UWWB" class="simple-table-header-color simple-table-header">Problem</th><th id="O@YN" class="simple-table-header-color simple-table-header">Solution</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-819d-946b-d4adf836f21f"><td id="UWWB" class="">Expensive value recalculated</td><td id="O@YN" class=""><code>useMemo</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a1-af75-fde45984b643"><td id="UWWB" class="">Function recreated</td><td id="O@YN" class=""><code>useCallback</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8129-be94-ce011e19c6cb"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-b80b-cb481054d5f2" class="">8️⃣ Key Takeaways (Very Important)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-98bf-f40aa83b7d19" class="">📌 Objects, arrays, functions are <strong>new on every render</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-8278-e2c330bc9665" class="">📌 React compares <strong>references</strong>, not deep equality</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-a549-f7255bb60ce7" class="">📌 New reference = React thinks “changed”</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-a0bb-d07e54adf0d6" class="">📌 This causes unnecessary re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-8412-cf2bdbd06e06" class="">📌 <code>useMemo</code> &amp; <code>useCallback</code> exist ONLY to solve this</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f7-b509-cb161784b2f8"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8107-9b38-f728ab066722" class="">❗ DO NOT MEMORIZE THIS LINE — UNDERSTAND IT</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81ee-ae20-f6fec5fb6ff8" class="">useMemo caches values<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-8661-e34e11bd5ba5" class=""><code>useCallback</code> caches <strong>functions</strong></p></div></blockquote></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

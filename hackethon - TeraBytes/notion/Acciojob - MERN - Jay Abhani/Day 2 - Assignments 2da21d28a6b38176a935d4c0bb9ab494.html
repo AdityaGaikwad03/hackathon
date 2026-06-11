@@ -1,0 +1,1237 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Day 2 - Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8176-a935-d4c0bb9ab494" class="page sans"><header><h1 class="page-title" dir="auto">Day 2 - Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-8b2c-cb2976e8bb3d" class="">App.css</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8127-86fc-d12fd4b82102" class="code code-wrap"><code class="language-CSS" style="white-space:pre-wrap;word-break:break-all">/* ==== RESET &amp; BASE ==== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+    color-scheme: light dark;
+    --bg: #0f172a;
+    --card-bg: #0b1120;
+    --border: #1f2937;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1f2937, var(--bg));
+    color: var(--text-main);
+}
+
+/* ==== ROOT LAYOUT ==== */
+#root {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* Wrap your whole app in this class (in App.jsx) */
+.app-shell {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* ==== ASSIGNMENT CARD ==== */
+.assignment-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 1.75rem 2rem;
+    box-shadow:
+        0 20px 40px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(148, 163, 184, 0.1);
+    backdrop-filter: blur(12px);
+}
+
+/* Heading inside card (like Assignment 1, 2, etc.) */
+.assignment-card h2,
+.assignment-card h3 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.assignment-card h2 {
+    font-size: 1.4rem;
+}
+
+.assignment-card h3 {
+    font-size: 1.1rem;
+}
+
+/* ==== CONTENT LAYOUT ==== */
+.assignment-card p {
+    margin: 0.5rem 0 1rem;
+    color: var(--text-muted);
+}
+
+/* Spacing between controls */
+.assignment-card&gt;*+* {
+    margin-top: 0.75rem;
+}
+
+/* ==== INPUTS &amp; TEXTAREAS ==== */
+.assignment-card input,
+.assignment-card textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--text-main);
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.assignment-card input::placeholder,
+.assignment-card textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.assignment-card input:focus,
+.assignment-card textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-soft);
+    background: #020617;
+}
+
+/* ==== BUTTONS ==== */
+.assignment-card button {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    margin-right: 0.5rem;
+    margin-top: 0.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: linear-gradient(to right, #0f172a, #020617);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.assignment-card button:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.8);
+    background: radial-gradient(circle at top left, var(--accent-soft), #020617);
+}
+
+.assignment-card button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.assignment-card button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ==== LISTS &amp; TABLES ==== */
+.assignment-card ul {
+    margin-top: 0.75rem;
+    list-style: disc;
+    padding-left: 1.2rem;
+}
+
+.assignment-card li {
+    margin: 0.25rem 0;
+}
+
+.assignment-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.assignment-card th,
+.assignment-card td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+}
+
+.assignment-card th {
+    background: rgba(15, 23, 42, 0.9);
+    font-weight: 500;
+}
+
+.assignment-card tr:nth-child(even) td {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* Small helper for spacing sections inside card */
+.assignment-section+.assignment-section {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(148, 163, 184, 0.3);
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-b761-c6e42d51036e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-9d30-d75f47ac887d" class="">App.js</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b6-b278-e837cdc043a2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import DoubleTriple from &quot;./components/DoubleTriple&quot;
+import &quot;./App.css&quot;;
+
+function App() {
+
+  return (
+    &lt;div className=&quot;app-shell&quot;&gt;
+      &lt;div className=&quot;assignment-card&quot;&gt;
+        &lt;DoubleTriple /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-a1a6-f286eb48cabc" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a0-80cb-d0efd60b4a2d" class=""><strong>Assignment 1 — Click Counter (With Step Value)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-90c9-c76f84604444" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-b8dd-e825f054c409" class="">Make a counter where the user enters a <strong>step value</strong> (like +5, +10), and the counter increases by that step.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-b938-e6329df87506" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-b13d-e32f80ee8924" class="">Step = 5</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-aee9-c1b4d82b864b" class="">Click → count: 0 → 5 → 10 → 15 → …</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-adcf-fd0dff4aeba8" class=""><strong>Hints:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fd-91ef-e38323062840" class="bulleted-list"><li style="list-style-type:disc">Use two states: <code>step</code>, <code>count</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8131-ba07-f9982b6cfd47" class="bulleted-list"><li style="list-style-type:disc">Input controls the step</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8194-9d8b-c6ea41f85e50" class="bulleted-list"><li style="list-style-type:disc">Button increases count</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815a-bdfc-e63ef7461936" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+function CountStep() {
+    let [count, setCount] = useState(0);
+    let [step, setStep] = useState(1);
+
+    function handleIncrease() {
+        setCount(count + Number(step));
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Assignment 1: Step Counter&lt;/h2&gt;
+
+            &lt;input type=&quot;number&quot; placeholder=&quot;Enter step value&quot; value={step} onChange={(e) =&gt; setStep(e.target.value)} /&gt;
+
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+
+            &lt;button onClick={handleIncrease}&gt;Increase by step&lt;/button&gt;
+        &lt;/div&gt;
+    )
+}
+
+export default CountStep;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-8fea-f72b84954683" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-b03d-d74da35571c8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-afc7-da3f184f18b9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-9716-f8abe8740eef" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8186-b2b8-ccda890c1889" class=""><strong>Assignment 2 — Double/Triple Number</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-b40c-d113aeafe4b8" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-9c32-d5831ce0a9b2" class="">Show a number on screen.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-86df-d8d8437e2919" class="">Below it, two buttons:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819d-8a68-c719fd28427e" class="bulleted-list"><li style="list-style-type:disc">Double</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8121-bdd4-c450f9fd4c94" class="bulleted-list"><li style="list-style-type:disc">Triple</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-b2a4-e9400050bd9d" class="">Clicking them should update state accordingly.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-9c5b-fcdd33cf4c4e" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811c-96ab-ddbf41bc679f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;
+
+export default function DoubleTriple() {
+    let [num, setNum] = useState(1);
+
+    function handleDouble() {
+        setNum(prev =&gt; prev*2);
+    }
+
+    function handleTriple() {
+        setNum(prev =&gt; prev*3);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;Assignment 2: Double/Triple Number&lt;/h1&gt;
+            &lt;p&gt;Number: {num}&lt;/p&gt;
+            &lt;button onClick={handleDouble}&gt;Double&lt;/button&gt;
+            &lt;button onClick={handleTriple}&gt;Triple&lt;/button&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-999b-d1e65e70f64d" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8176-9317-eeece4addd22" class=""><strong>Assignment 3 — Simple Toggle Text</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-8a45-ffbaffc190e8" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8363-da64a00d3f38" class="">Show a text: <code>&quot;Hello Student!&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-8b43-c74dcf0fa2a9" class="">Add a button: <strong>Toggle Message</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-a5c6-d207aeafc6ef" class="">Toggle between:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8127-8129-d64a02370099" class="bulleted-list"><li style="list-style-type:disc">&quot;Hello Student!&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8136-9209-f7d1786474f0" class="bulleted-list"><li style="list-style-type:disc">&quot;Welcome to React!&quot;</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-bd74-c7309113db06" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8198-9016-f3efc72a4e23" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function ToggleText() {
+    let [showFirst, setShowFirst] = useState(true);
+
+    function handleToggle() {
+        setShowFirst(!showFirst);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Assignment 3: Simple Toggle Text&lt;/h2&gt;
+            &lt;p&gt;{showFirst ? &quot;Hello Students!&quot; : &quot;Welcome to React&quot;}&lt;/p&gt;
+            &lt;button onClick={handleToggle}&gt;Toggle Message&lt;/button&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-9723-ce02cb270981" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-8e96-d5dc55970faf" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816f-9e3e-d2d81c0a6204" class=""><strong>Assignment 4 — Live Preview Input</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-b09c-fc713a30516b" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-8d3b-ca37ee8ec20b" class="">Add an input box.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-aef0-d4bc8878d681" class="">Whatever the user types, show it live below it.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-ab4d-f584f86fe71b" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-bfeb-c6b34be2a7c2" class="">Typing: <code>Hello React</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-bf4a-f45c97f3d99d" class="">Preview: <code>Hello React</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-b858-f746fea2203d" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b7-bd05-f1cb868c90dd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function LivePreviewInput() {
+    let [text, setText] = useState(&quot;&quot;);
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Assignment 4: Live Preview Input&lt;/h2&gt;
+            &lt;input type=&quot;text&quot; value={text} onChange={(e) =&gt; setText(e.target.value)} /&gt;
+            &lt;p&gt;You are typing: {text}&lt;/p&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-b872-edf2000fe2ed" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-b50b-ca09ac83f8b1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-83cb-fe71119db238" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81dc-ba56-d4bf928c2049" class=""><strong>Assignment 5 — Color Changer (Based on Buttons)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-bd32-c6effdb6e3eb" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-9833-f658ebbcd3a0" class="">Show a square (150x150).</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-90d1-c5ee54c40e42" class="">Below it, buttons:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8192-a3d9-e3cf861c8957" class="bulleted-list"><li style="list-style-type:disc">Red</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8164-90af-f5c50c6c3008" class="bulleted-list"><li style="list-style-type:disc">Green</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-bcd2-f9913ad2dd6d" class="bulleted-list"><li style="list-style-type:disc">Blue</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-8d55-dc07ae605c9f" class="">Clicking any button should change the square color.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-922d-c9c77b72e027" class=""><strong>Hints:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-bfd6-e2c8a5bf8255" class="bulleted-list"><li style="list-style-type:disc">State: <code>color</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8188-8830-d5c833727c6d" class="bulleted-list"><li style="list-style-type:disc">Inline style: <code>backgroundColor: color</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-b4f7-c8587a160c12" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d5-895b-d467c937615d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function ColorChanger() {
+  const [color, setColor] = useState(&quot;gray&quot;);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Assignment 5: Color Changer&lt;/h2&gt;
+
+      &lt;div
+        style={{
+          width: 150,
+          height: 150,
+          backgroundColor: color,
+          border: &quot;1px solid #000&quot;,
+          marginBottom: 12,
+        }}
+      /&gt;
+
+      &lt;button onClick={() =&gt; setColor(&quot;red&quot;)}&gt;Red&lt;/button&gt;
+      &lt;button onClick={() =&gt; setColor(&quot;green&quot;)}&gt;Green&lt;/button&gt;
+      &lt;button onClick={() =&gt; setColor(&quot;blue&quot;)}&gt;Blue&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-88fa-e1789d7f1630" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-baf1-c0942f073ccd" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d6-a022-f93e99502dbd" class=""><strong>Assignment 6 — Increment &amp; Decrement by 2 (Functional Update Required)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-ab2e-f357dddbaa2c" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-beb7-f28064fe0453" class="">Make a counter that:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819e-b90f-dad45f442997" class="bulleted-list"><li style="list-style-type:disc">Increases by 2 using functional update</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-a4a5-ed9736978761" class="bulleted-list"><li style="list-style-type:disc">Decreases by 2 using functional update</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8154-b6b5-c5c3543fdff3" class="bulleted-list"><li style="list-style-type:disc">Has a Reset button</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-aff3-e1e8a9256f67" class=""><strong>Why?</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-b560-d9f84ea88f34" class="">To ensure they use:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ec-81b0-d8a476de72a0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">setCount(prev =&gt; prev + 2);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-b29b-cc6733cf6fca" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d3-bba3-e4652d4b5aa9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function IncreDecreByTwo() {
+    const [count, setCount] = useState(0);
+
+    function increase() {
+        setCount(prev =&gt; prev + 2);
+    }
+
+    function decrease() {
+        setCount(prev =&gt; prev - 2);
+    }
+
+    function reset() {
+        setCount(0);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Assignment 6: ±2 Counter&lt;/h2&gt;
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+
+            &lt;button onClick={increase}&gt;+2&lt;/button&gt;
+            &lt;button onClick={decrease}&gt;-2&lt;/button&gt;
+            &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-83b0-c526cf5c69cf" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818c-88e3-db874c96e6ed" class=""><strong>Assignment 7 — Fruits List (Add + Remove)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-b11f-c46a5ef85349" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-a5ef-ccfe8d873299" class="">Start with an empty array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-8d60-f7b8b3e1cc9f" class="">Have an input to enter fruit name.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-b715-e8f594db05c6" class="">Buttons: <strong>Add Fruit</strong>, <strong>Remove Last Fruit</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-b27d-c9206d67f30e" class=""><strong>Display all fruits in a list.</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-9979-f8403972b324" class="">This reinforces array updates using:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8135-85ac-c66fc17b16fe" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">[...prev]
+// prev.filter()
+prev.slice()
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-bdf8-f62711873926" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812d-aa55-c73298be75e9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function FruitsList() {
+    let [input, setInput] = useState(&quot;&quot;);
+    let [fruits, setFruits] = useState([]);
+
+    function handleAddFruit() {
+        let trimmed = input.trim();
+        setFruits(prev =&gt; [...prev, trimmed]);
+        setInput(&quot;&quot;);
+    }
+
+    function handleRemoveLastFruit() {
+        setFruits(prev =&gt; fruits.slice(0, -1));
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Assignment 7: Fruits List&lt;/h2&gt;
+
+            &lt;input 
+                type=&quot;text&quot;
+                value={input}
+                placeholder=&quot;Enter fruit name&quot;
+                onChange={(e) =&gt; setInput(e.target.value)}
+            /&gt;
+
+            &lt;button onClick={handleAddFruit}&gt;Add fruit&lt;/button&gt;
+            &lt;button onClick={handleRemoveLastFruit} disabled={fruits.length === 0}&gt;Remove last fruit&lt;/button&gt;
+
+            &lt;ul&gt;
+                {fruits.map((fruit) =&gt; {
+                    return &lt;li&gt;{fruit}&lt;/li&gt;
+                })}
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-82d1-fb211919a5c7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-8694-ff89dd3fe11e" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f2-ae89-c7850bc8a8f7" class=""><strong>Assignment 8 — Mini Form (Object State)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-9949-d704cb2f4003" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-9c2f-dc5ad389b09c" class="">Create a form with:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f6-9285-c924f8270baf" class="bulleted-list"><li style="list-style-type:disc">Name</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-b520-e2248784b182" class="bulleted-list"><li style="list-style-type:disc">City</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f9-a222-e0d9bb4ab006" class="bulleted-list"><li style="list-style-type:disc">Age</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-b2c2-e2b7afe0d0e5" class="">Display all submitted info below the form.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-b668-ccbf7ec9cc49" class=""><strong>Hint:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-a962-c0ab63910041" class="">Use object state.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-86b5-eb5ed72d3c11" class="">Use <code>[e.target.name]</code> pattern.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-b939-c5be518c0605" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-bf39-ff4c56d000a9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function MiniForm() {
+  const [form, setForm] = useState({
+    name: &quot;&quot;,
+    city: &quot;&quot;,
+    age: &quot;&quot;,
+  });
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm(prev =&gt; ({
+      ...prev,
+      [name]: value,
+    }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert(`Name: ${form.name}, City: ${form.city}, Age: ${form.age}`);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Assignment 8: Mini Form&lt;/h2&gt;
+
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;input
+          name=&quot;name&quot;
+          placeholder=&quot;Name&quot;
+          value={form.name}
+          onChange={handleChange}
+        /&gt;
+        &lt;br /&gt;
+
+        &lt;input
+          name=&quot;city&quot;
+          placeholder=&quot;City&quot;
+          value={form.city}
+          onChange={handleChange}
+        /&gt;
+        &lt;br /&gt;
+
+        &lt;input
+          name=&quot;age&quot;
+          placeholder=&quot;Age&quot;
+          value={form.age}
+          onChange={handleChange}
+        /&gt;
+        &lt;br /&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;h4&gt;Live Preview&lt;/h4&gt;
+      &lt;p&gt;Name: {form.name || &quot;-&quot;}&lt;/p&gt;
+      &lt;p&gt;City: {form.city || &quot;-&quot;}&lt;/p&gt;
+      &lt;p&gt;Age: {form.age || &quot;-&quot;}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-a610-cb9124f31d13" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-a107-e11ed1a506a4" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816a-8883-f9092ec6b096" class=""><strong>Assignment 9 — Light/Dark Theme</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-a822-daf3124f0a1d" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-80ef-c9e1ac48768c" class="">Build a theme toggle:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ab-b4a2-f71414b522ae" class="bulleted-list"><li style="list-style-type:disc">Light Mode</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-a872-d63c73293bf3" class="bulleted-list"><li style="list-style-type:disc">Dark Mode</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ff-b81e-f8f762f942e3" class="bulleted-list"><li style="list-style-type:disc">Text updates</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e8-bf0b-e0cee04e4933" class="bulleted-list"><li style="list-style-type:disc">Page background changes</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-83c2-f15cede8050a" class=""><strong>Extra challenge:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-95ba-d145d72ca125" class="">Keep a text:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-b6dc-ec36a298ee51" class=""><code>Current Mode: Light</code> or <code>Dark</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-b757-f32e5a200a52" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-9571-c28880a5a8cd" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814c-baca-e0facb5950d2" class=""><strong>Assignment 10 — Expense Tracker (Basic Version)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-b977-e688f5b992a3" class=""><strong>Task:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-b4fa-dd7d4a261d01" class="">Build a small app:</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818f-8856-d4604f17cccf" class="">UI:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-9fd9-e8e207168592" class="bulleted-list"><li style="list-style-type:disc">Input 1: Expense title</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ab-af17-fc69d25cfd79" class="bulleted-list"><li style="list-style-type:disc">Input 2: Expense amount</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8179-bb5a-f28c03216007" class="bulleted-list"><li style="list-style-type:disc">Button: Add Expense</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-81f6-e75fc1481699" class="bulleted-list"><li style="list-style-type:disc">Show a list of expenses</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fe-a94e-c5db8ae537cc" class="bulleted-list"><li style="list-style-type:disc">Show <strong>Total amount</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-b47f-e8e7fdca7136" class=""><strong>Example Output:</strong></p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-819d-8975-f15f4dbe08a5" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8172-8667-c5366ef4ab29"><th id="S}d?" class="simple-table-header-color simple-table-header">Title</th><th id="IzYQ" class="simple-table-header-color simple-table-header">Amount</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8197-8fe3-cdfdc4b84343"><td id="S}d?" class="">Tea</td><td id="IzYQ" class="">20</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ba-9042-e83e7ac3a0c6"><td id="S}d?" class="">Breakfast</td><td id="IzYQ" class="">30</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-a557-e4ed137a7e08" class=""><strong>Total = 50</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8176-b928-f8371ed75e2e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+
+export default function ExpenseTracker() {
+  const [title, setTitle] = useState(&quot;&quot;);
+  const [amount, setAmount] = useState(&quot;&quot;);
+  const [expenses, setExpenses] = useState([]);
+
+  function addExpense(e) {
+    e.preventDefault();
+
+    const trimmedTitle = title.trim();
+    const numAmount = Number(amount);
+
+    if (!trimmedTitle || !numAmount || numAmount &lt;= 0) return;
+
+    const newExpense = {
+      id: Date.now(),
+      title: trimmedTitle,
+      amount: numAmount,
+    };
+
+    setExpenses(prev =&gt; [...prev, newExpense]);
+    setTitle(&quot;&quot;);
+    setAmount(&quot;&quot;);
+  }
+
+  const total = expenses.reduce((sum, exp) =&gt; sum + exp.amount, 0);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Assignment 10: Expense Tracker&lt;/h2&gt;
+
+      &lt;form onSubmit={addExpense}&gt;
+        &lt;input
+          placeholder=&quot;Expense title&quot;
+          value={title}
+          onChange={(e) =&gt; setTitle(e.target.value)}
+        /&gt;
+
+        &lt;input
+          type=&quot;number&quot;
+          placeholder=&quot;Amount&quot;
+          value={amount}
+          onChange={(e) =&gt; setAmount(e.target.value)}
+        /&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Add Expense&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;h3&gt;Expenses&lt;/h3&gt;
+      {expenses.length === 0 &amp;&amp; &lt;p&gt;No expenses added yet.&lt;/p&gt;}
+
+      &lt;table border=&quot;1&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Title&lt;/th&gt;
+            &lt;th&gt;Amount (₹)&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          {expenses.map(exp =&gt; (
+            &lt;tr key={exp.id}&gt;
+              &lt;td&gt;{exp.title}&lt;/td&gt;
+              &lt;td&gt;{exp.amount}&lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+
+      &lt;h3&gt;Total: ₹{total}&lt;/h3&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-9447-cad50d9d7a07" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-9f30-eb62032e2f87" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-8209-ca3724982bc5" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

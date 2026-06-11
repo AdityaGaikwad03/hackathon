@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Interview Approach</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81e4-81ed-f5f5064bcce0" class="page sans"><header><h1 class="page-title" dir="auto">Interview Approach</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-814a-bfb8-c64fa0ec5cab" class="">How to Answer ReactJS Interview Questions – A Structured Approach</h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-b910-dcc600e76808" class="">This document is designed to help students understand <strong>how to approach and answer any technical question in a ReactJS interview</strong>. The goal is not just to give the correct answer, but to <strong>think clearly, structure responses, and communicate confidently</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-b110-e5de925ab729"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811d-b392-cf5aae694f77" class="">1. Understand the Question Before Answering</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-9ea0-dfa4cad1714f" class="">Before speaking, take <strong>2–3 seconds</strong> to understand what the interviewer is really asking.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-aebc-e8be9d78e35c" class="">Interviewers often test:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-b888-e85427270e8d" class="bulleted-list"><li style="list-style-type:disc">Conceptual clarity</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-9a20-f88aeb36aae9" class="bulleted-list"><li style="list-style-type:disc">Practical understanding</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8134-b21c-f1fe23d32b53" class="bulleted-list"><li style="list-style-type:disc">Real-world usage</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-a62d-e66df933def8" class=""><strong>Tip:</strong> If the question is unclear, it is perfectly acceptable to ask for clarification.</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81a4-b112-c4676de5f46d" class="">Example:<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-a0c7-dfb1a984f154" class="">“Do you want a conceptual explanation or a real project-based example?”</p></div></blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810b-8994-f3c1b3d694d0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8146-afc2-f07e518a8fbb" class="">2. Follow the 4-Step Answering Framework (MOST IMPORTANT)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-94b5-e9237c04c63d" class="">Every ReactJS answer should follow this flow:</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8153-89ce-dba72bd9b1f5" class="">Step 1: Short Definition (What is it?)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-a5c4-c6fbe259096d" class="">Give a <strong>1–2 line clear definition</strong>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8184-b3c9-f25e817966f1" class="">Step 2: Why it Exists (Why do we need it?)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-aecd-ff60caf7e96c" class="">Explain the <strong>problem it solves</strong>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8139-91e6-d02b3112e22a" class="">Step 3: How it Works (High-level, not code-heavy)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-9374-f59fc5c37974" class="">Briefly explain how React handles it internally or conceptually.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-bd5f-cc8460ef0922" class="">Step 4: Real-World Usage / Example</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-87e8-cf1b013e5389" class="">Connect the concept to <strong>real projects or scenarios</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813a-96e6-d3db8446ddc3"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8136-9639-db17ec6b9dae" class="">3. Example Breakdown (useState)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-a107-f4401aa092e6" class=""><strong>Question:</strong> What is <code>useState</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-992b-d990b9ac9634" class=""><strong>Good Answer Structure:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-98b5-f21ee04d001c" class="bulleted-list"><li style="list-style-type:disc"><strong>Definition:</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-ab97-f77c1444399c" class=""><code>useState</code> is a React hook that allows functional components to manage state.</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-8be9-e95429e5709f" class="bulleted-list"><li style="list-style-type:disc"><strong>Why:</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-be4b-cb30f0de1dee" class="">It was introduced so functional components can store and update data without using class components.</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8127-85e3-f88523144fbc" class="bulleted-list"><li style="list-style-type:disc"><strong>How:</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-ab1a-d37551faf85a" class="">It returns the current state value and a function to update it. Updating state triggers re-render.</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-b952-e6162b3e5901" class="bulleted-list"><li style="list-style-type:disc"><strong>Real-world usage:</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-a0e4-c336a92bb312" class="">Used in counters, form inputs, toggles, API data storage, etc.</p></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-bc83-e383c74eb226" class="">This structure shows <strong>clarity + confidence</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-a904-fb710a853075"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8157-89cf-f59474c486e4" class="">4. Do NOT Jump Directly to Code</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-9ce6-eecc54a96435" class="">Many students immediately start writing code. This is a mistake.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-b687-c97fa988940b" class="">Interviewers want:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818c-b796-eafa98f79a85" class="bulleted-list"><li style="list-style-type:disc">Your thinking process</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f6-a732-eb404f61d5f5" class="bulleted-list"><li style="list-style-type:disc">Conceptual understanding</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-bd58-d094482f7aab" class=""><strong>Correct order:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81d5-8ff4-e5d971cc7312" class="numbered-list" start="1"><li>Explain concept</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815f-86ec-f93a22321918" class="numbered-list" start="2"><li>Explain flow</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812b-bed2-d57da3c2e1a3" class="numbered-list" start="3"><li>Then show code (if asked)</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-9b2e-ed44484290db"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b1-941e-e6b5d5a43eee" class="">5. Use Simple Language (Avoid Over-Engineering)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-b809-f28bacd6b02a" class="">Do not use heavy technical words unless required.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-8fee-e37f8399b1ca" class="">❌ Bad:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8178-afaf-d7e837d8a572" class="">“React leverages reconciliation algorithms for efficient DOM diffing.”</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-b916-c5b9bb79cf43" class="">✅ Good:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8104-9ce6-e4e58023d852" class="">“React compares the old UI with the new one and updates only what changed.”</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-ad6c-cd295455095a" class="">Clarity &gt; Vocabulary.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fa-ac28-f9a7897f6a0a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fb-8762-ffd946d4739c" class="">6. Handle Follow-Up Questions Smartly</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-bac8-ee30f095da77" class="">Interviewers often ask <strong>why</strong> after your answer.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-ac47-edfd2224c136" class="">Example:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8102-90e5-f194f46ce556" class="bulleted-list"><li style="list-style-type:disc">Why is state update asynchronous?</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-9c52-c2a0073ace28" class="bulleted-list"><li style="list-style-type:disc">Why should we not use index as key?</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-96f6-eb28be4a33fb" class=""><strong>Approach:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813f-9be0-ed701df9e477" class="bulleted-list"><li style="list-style-type:disc">Acknowledge the reason</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c4-b96a-dfa43fc74718" class="bulleted-list"><li style="list-style-type:disc">Explain in simple cause–effect format</li></ul></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81f3-beea-c8e43df762eb" class="">“React batches updates to improve performance, that’s why state updates are asynchronous.”</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81df-b1e6-ecc7ca033516"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8193-b7d2-d185da165a09" class="">7. When You Don’t Know the Exact Answer</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-9219-cff1381b1adb" class="">Never say: ❌ “I don’t know.”</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-ab40-fa99397db79b" class="">Instead say:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81f8-89de-ea0e56d36e5a" class="">“I may not recall the exact internal implementation, but conceptually this is how it works.”</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-841e-c594751f332c" class="">This shows:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8193-a6c5-f4aebb346e92" class="bulleted-list"><li style="list-style-type:disc">Honesty</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d8-9209-dd79a250267f" class="bulleted-list"><li style="list-style-type:disc">Problem-solving mindset</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8159-bb2f-ccfb17def91c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a8-94c6-ce6fcc223fae" class="">8. How to Answer Performance Questions</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-83dc-e14f7d4313a9" class="">Performance questions expect <strong>trade-off thinking</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-a770-fbdf5d2ad9fb" class="">Always mention:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8152-b546-f233b46813ef" class="bulleted-list"><li style="list-style-type:disc">When to use</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e6-bb34-c9102848c0f3" class="bulleted-list"><li style="list-style-type:disc">When NOT to use</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-ab52-c936aec64f0f" class="">Example:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-811d-8a32-efa39b38d126" class="">“useMemo should be used for expensive calculations, but overusing it can make code harder to maintain.”</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-ae8f-e50320122528"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c9-ad3a-dc9c4dcf639a" class="">9. React Interview Mindset</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-b8f8-c500b58a79fc" class="">Interviewers are NOT checking:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815c-bf26-f3f2693558be" class="bulleted-list"><li style="list-style-type:disc">How fast you speak</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8117-a8fc-dc32c96429f0" class="bulleted-list"><li style="list-style-type:disc">How complex your answer is</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-b629-e1e502c98c3d" class="">They ARE checking:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-a5a9-de5572eb101c" class="bulleted-list"><li style="list-style-type:disc">Concept clarity</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-83ad-f4abc6039fd2" class="bulleted-list"><li style="list-style-type:disc">Logical thinking</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8146-aff0-d886eda11ee6" class="bulleted-list"><li style="list-style-type:disc">Real-world understanding</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-8126-fe2cd66f69dd" class="bulleted-list"><li style="list-style-type:disc">Communication skills</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-af95-ffd30f824218"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f2-9455-f0a7f9fa54d0" class="">10. Final Golden Rule</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-814f-98a2-dc2d048e59cd" class="">Think → Structure → Speak</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-861c-cf08f977e220" class="">If your answer is:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-bce5-c304764839be" class="bulleted-list"><li style="list-style-type:disc">Clear</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8122-89c4-f08ed0436cbc" class="bulleted-list"><li style="list-style-type:disc">Structured</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-93a6-e88eb82dfe5a" class="bulleted-list"><li style="list-style-type:disc">Practical</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-8dfd-f1b7d9abd6d4" class="">You will stand out, even if you are not a senior developer.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8138-b566-e0c0999a0589"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8196-ba45-c9322f93ce33" class="">Suggested Practice for Students</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81de-b2e1-c5e875726cb4" class="bulleted-list"><li style="list-style-type:disc">Take 1 React topic per day</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818a-a6fa-e38704eb6cbf" class="bulleted-list"><li style="list-style-type:disc">Apply the 4-step framework</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-8bf3-c8fb06a22da2" class="bulleted-list"><li style="list-style-type:disc">Answer aloud</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-a96a-d1993fdf99c9" class="bulleted-list"><li style="list-style-type:disc">Record yourself if possible</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-919e-e5db73509395" class="">This single habit dramatically improves interview performance.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,996 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Hoisting, Lexical Scoping and Closure</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-814f-b04f-f65e8d689855" class="page sans"><header><h1 class="page-title" dir="auto">Hoisting, Lexical Scoping and Closure</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-a0b2-ec147dd3a516" class=""><strong>Hoisting in JavaScript: Comprehensive Explanation</strong></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d0-a989-d0c1428b60f8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bb-926b-cdc84e013fc1" class=""><strong>What is Hoisting?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-a1ed-d538e485b2e4" class="">Hoisting is a mechanism in JavaScript where variable and function declarations are moved to the top of their containing scope during the <strong>creation phase</strong> of the execution context. This means you can reference variables or functions before their declaration in code, though their behavior depends on how they are declared (<code>var</code>, <code>let</code>, <code>const</code>, or as functions).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8147-85eb-d490d70f619c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-8552-cd32d725b25d" class=""><strong>How Hoisting Works?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-9529-e1dbda65a66d" class="">When JavaScript code is executed, two phases occur:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8127-94be-f1bc2d2ad18b" class="numbered-list" start="1"><li><strong>Creation Phase</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-9fe2-d44878bc3995" class="bulleted-list"><li style="list-style-type:disc">Memory is allocated for variables, functions, and classes.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811d-8322-ebf6783ff5b5" class="bulleted-list"><li style="list-style-type:disc">Declarations are hoisted to the top of their scope.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8120-abae-d0e5567c9e4d" class="bulleted-list"><li style="list-style-type:disc">Initialization is done differently based on the type (<code>undefined</code> for <code>var</code>, no initialization for <code>let</code> and <code>const</code>, and full hoisting for function declarations).</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81cc-990e-e64fdcae2653" class="numbered-list" start="2"><li><strong>Execution Phase</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-a818-d235d4958abc" class="bulleted-list"><li style="list-style-type:disc">Code is executed line by line.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c7-80fd-c3a33cbe1741" class="bulleted-list"><li style="list-style-type:disc">Variables and functions are assigned values if their initialization exists in the code.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81aa-9f53-e8668fb02685"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-9f58-c1c81b166b5a" class=""><strong>Behavior of Hoisting for Variables</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813f-86b5-f55c2cdd1b51" class="numbered-list" start="1"><li><code><strong>var</strong></code>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8102-b9d2-dd774942672a" class="bulleted-list"><li style="list-style-type:disc">Hoisted to the top of the scope and initialized with <code>undefined</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-b914-c9b2fd4d0d8e" class="bulleted-list"><li style="list-style-type:disc">Can be accessed before its declaration, but the value will be <code>undefined</code>.</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f0-b430-e121367bb633" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(a); // undefined
+var a = 10;
+console.log(a); // 10
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b4-b4a9-d72ee27513f8" class="numbered-list" start="2"><li><code><strong>let</strong></code><strong> and </strong><code><strong>const</strong></code>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-9378-e0c08c8d283d" class="bulleted-list"><li style="list-style-type:disc">Hoisted but <strong>not initialized</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811f-b7c9-ee5b60f07d74" class="bulleted-list"><li style="list-style-type:disc">Exist in the <strong>Temporal Dead Zone (TDZ)</strong> until the code reaches their declaration.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a5-9d0f-ee378369df43" class="bulleted-list"><li style="list-style-type:disc">Accessing them before declaration results in a <code>ReferenceError</code>.</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ba-ad50-dfb314134f4a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(b); // ReferenceError: Cannot access &#x27;b&#x27; before initialization
+let b = 20;
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8101-8308-d4a5a6c627bb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812a-b83b-f2c2acb62da3" class=""><strong>Temporal Dead Zone (TDZ)</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-a3b6-e8c78bccdb52" class="">The <strong>TDZ</strong> is the period between the start of the block and the point where the variable is declared. Variables in the TDZ are hoisted but cannot be accessed until the code execution reaches their declaration.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8dfa-f2d82536bbb6" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f8-8a83-ccf9301c18fe" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">{
+    console.log(x); // ReferenceError
+    let x = 5;      // x is hoisted but in TDZ
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8136-a567-c3e44679bc70"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8175-8dc2-d69ec2481311" class=""><strong>Behavior of Hoisting for Functions</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c4-b1cb-f255e52755cd" class="numbered-list" start="1"><li><strong>Function Declarations</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-90c5-c7b2234ed149" class="bulleted-list"><li style="list-style-type:disc">Fully hoisted, including their body.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-8ac9-da77db60a2c6" class="bulleted-list"><li style="list-style-type:disc">Can be called before their declaration.</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e3-a2cc-e8690adb0fe0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">greet(); // &quot;Hello!&quot;
+function greet() {
+    console.log(&quot;Hello!&quot;);
+}
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fe-9a71-cbe63f29b58e" class="numbered-list" start="2"><li><strong>Function Expressions</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d1-8e39-ffd36a2164d7" class="bulleted-list"><li style="list-style-type:disc">Behave like variables.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-b556-c9e07c7af03d" class="bulleted-list"><li style="list-style-type:disc">Their hoisting depends on how they are declared (<code>var</code>, <code>let</code>, or <code>const</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-8383-c9ed0fe97708" class="bulleted-list"><li style="list-style-type:disc">Not initialized during hoisting.</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d0-a925-f12b80c8a974" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(greet); // undefined (because `var` is hoisted as undefined)
+var greet = function () {
+    console.log(&quot;Hi!&quot;);
+};
+
+console.log(greet); // Function is now defined
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c8-8f4d-cf2400727825" class="numbered-list" start="3"><li><strong>Arrow Functions</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c0-9f59-da529520cefb" class="bulleted-list"><li style="list-style-type:disc">Also behave like variables and depend on how they are declared (<code>let</code>, <code>const</code>, or <code>var</code>).</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810a-953a-de8e3d877c21"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-a5f3-e473f5bc9830" class=""><strong>Behavior of Hoisting for Classes</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-a0b5-e82ec20eac78" class="">Classes are hoisted but not initialized, meaning they behave like <code>let</code> and <code>const</code>:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81dc-9a7c-c0ae5e17eae7" class="bulleted-list"><li style="list-style-type:disc">Accessing a class before its declaration results in a <code>ReferenceError</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81da-8ede-f57066377983" class="bulleted-list"><li style="list-style-type:disc">Methods and static properties are not hoisted individually; the class must be fully declared before it can be used.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-ab17-cc12b66547c1" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-9488-f21c30e58612" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const obj = new MyClass(); // ReferenceError
+class MyClass {
+    constructor() {
+        this.name = &quot;Example&quot;;
+    }
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8132-86f0-ff18ac8b56e2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ea-ba98-ea54f6952298" class=""><strong>Hoisting in Function Parameters</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-8f03-d09163d02366" class="">Function parameters are implicitly hoisted, similar to <code>let</code>. However, they are automatically initialized with the value passed during the function call or <code>undefined</code> if no value is provided.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-a981-cd0f4a99f70e" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8195-9160-fb0c6bf7242d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function myFunc(param1, param2) {
+    console.log(param1); // 10
+    console.log(param2); // undefined (no value passed)
+}
+myFunc(10);
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-badc-e3a403131694" class=""><strong>Key Details:</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f1-839b-e15a000eed02" class="numbered-list" start="1"><li>Parameters cannot be redeclared inside the function using <code>let</code> or <code>const</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8119-9b52-deb55cefd502" class="numbered-list" start="2"><li>They can be shadowed inside nested blocks.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8159-8ca2-cc68086a7b95"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ac-b7ce-f20c5daa006f" class=""><strong>Scopes in JavaScript</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-814e-aff7-c7630ff8f40d" class="numbered-list" start="1"><li><strong>Global Scope</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8145-8f0a-dd410a8b8e55" class="bulleted-list"><li style="list-style-type:disc">Variables declared outside of functions or blocks.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fb-a630-feff135f4e3c" class="bulleted-list"><li style="list-style-type:disc">Accessible throughout the program.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8173-86cd-eb4505643bf5" class="numbered-list" start="2"><li><strong>Function Scope</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ef-96a5-f35d55487079" class="bulleted-list"><li style="list-style-type:disc">Variables declared with <code>var</code> inside a function are accessible only within that function.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8113-8741-c0bb75e8b3b2" class="numbered-list" start="3"><li><strong>Block Scope</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8163-9ea0-ce416cf4ad0f" class="bulleted-list"><li style="list-style-type:disc">Variables declared with <code>let</code> or <code>const</code> are accessible only within the block they are defined in.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8151-a022-e45179c13450"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8127-a54c-c5a8217620be" class=""><strong>Why Hoisting Happens?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-a4a3-e7d9b1202f12" class="">The purpose of hoisting is to allow flexible ordering of code. By hoisting declarations to the top of the scope, JavaScript ensures that the interpreter recognizes variables, functions, and classes even if they are referenced before being explicitly declared.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-bd7b-e7f73b6c2264"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814e-9d08-e84c1992c04b" class=""><strong>Key Differences in Hoisting</strong></h3></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81d4-8200-f90616b92568" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8153-bc96-ea116fb005e2"><td id="[c_W" class=""><strong>Entity</strong></td><td id="}SE?" class=""><strong>Hoisted?</strong></td><td id="}L:~" class=""><strong>Initialized?</strong></td><td id="_o&gt;t" class=""><strong>Access Before Declaration?</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8127-b647-f9e3c7d2f944"><td id="[c_W" class=""><code><strong>var</strong></code></td><td id="}SE?" class="">Yes</td><td id="}L:~" class=""><code>undefined</code></td><td id="_o&gt;t" class="">Yes, but value is <code>undefined</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8125-9437-deb0199ef693"><td id="[c_W" class=""><code><strong>let</strong></code></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">No (TDZ)</td><td id="_o&gt;t" class="">No, <code>ReferenceError</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81f8-9526-e6a6f1beb157"><td id="[c_W" class=""><code><strong>const</strong></code></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">No (TDZ)</td><td id="_o&gt;t" class="">No, <code>ReferenceError</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81aa-98be-c0d9e728cbcd"><td id="[c_W" class=""><strong>Function Declaration</strong></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">Fully hoisted with body</td><td id="_o&gt;t" class="">Yes, can call before declaration.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8131-a271-c8dc54965ef5"><td id="[c_W" class=""><strong>Function Expression (</strong><code><strong>var</strong></code><strong>)</strong></td><td id="}SE?" class="">Yes</td><td id="}L:~" class=""><code>undefined</code></td><td id="_o&gt;t" class="">No, behaves like <code>var</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8165-bba0-d0878ee9c915"><td id="[c_W" class=""><strong>Function Expression (</strong><code><strong>let</strong></code><strong> or </strong><code><strong>const</strong></code><strong>)</strong></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">No (TDZ)</td><td id="_o&gt;t" class="">No, <code>ReferenceError</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811c-899c-c57dfdb29108"><td id="[c_W" class=""><strong>Class</strong></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">No (TDZ)</td><td id="_o&gt;t" class="">No, <code>ReferenceError</code>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-816a-b1d0-e9a140cdeccd"><td id="[c_W" class=""><strong>Function Parameters</strong></td><td id="}SE?" class="">Yes</td><td id="}L:~" class="">Initialized with argument value</td><td id="_o&gt;t" class="">Yes, using the passed argument value.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815e-a7ca-fc4b9dcca1d1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8108-9188-c473a7d44040" class=""><strong>Practical Examples</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-819c-8ce8-e66f5d85c17e" class="numbered-list" start="1"><li><code><strong>var</strong></code><strong> Hoisting</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8117-8e07-c4118d21ffeb" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(x); // undefined
+var x = 10;
+console.log(x); // 10
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8115-8953-d5798bd31c54" class="numbered-list" start="2"><li><code><strong>let</strong></code><strong> and TDZ</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-873b-f349a45f96cd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(y); // ReferenceError
+let y = 20;
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ac-a5ca-ff89b40e039f" class="numbered-list" start="3"><li><strong>Function Declaration</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8187-b4d9-eaab9b6c2245" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">greet(); // &quot;Hello!&quot;
+function greet() {
+    console.log(&quot;Hello!&quot;);
+}
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c5-a8dd-d50075ad3fbc" class="numbered-list" start="4"><li><strong>Class Hoisting</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812f-af84-cdc49cdfd795" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const obj = new MyClass(); // ReferenceError
+class MyClass {
+    constructor() {
+        this.name = &quot;Example&quot;;
+    }
+}
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815b-9dff-d35fd93a5ef5" class="numbered-list" start="5"><li><strong>Function Parameters</strong>:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815e-8505-ecff10b7c3d2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function myFunc(param1 = 5) {
+    console.log(param1); // 10
+}
+myFunc(10);
+</code></pre></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f7-80de-e85a5a2a743c"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-ab40-dcc2385cb781" class="">By understanding hoisting and scoping, you can write more predictable and bug-free JavaScript code.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-9150-dfb02e8ebaaa" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-960f-ce2e80c51f29" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-a4c8-f0c7a3bf16e7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-b765-cd11911a745b" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-80f5-d1a78d05f8ec" class=""><strong>Lexical Scoping in JavaScript: Simple Explanation</strong></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-bb26-eba656254ae5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-a177-e7fced41da32" class=""><strong>What is Lexical Scoping?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-8fe8-e32e19d042ca" class="">Imagine your code is like a set of <strong>nested boxes</strong> (scopes), where each box contains variables. <strong>Lexical scoping</strong> means that a function can look into the boxes it is written inside (outer scopes) to find variables, but it cannot see inside smaller boxes (inner scopes).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8113-b9c1-cb15275b1676"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8124-a4da-edc794939e7d" class=""><strong>Key Points About Lexical Scoping</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ca-98b4-ddf9ffa0ae09" class="numbered-list" start="1"><li><strong>Where Variables Can Be Accessed</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-826a-f6ac5b250c13" class="bulleted-list"><li style="list-style-type:disc">A function can use variables from its own box (scope) and any boxes it is written inside (outer scopes).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a6-8335-d8a52342c696" class="bulleted-list"><li style="list-style-type:disc">A variable outside a function cannot access variables inside the function.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b3-97c5-e8c1b4a2d2ea" class="numbered-list" start="2"><li><strong>Why &quot;Lexical&quot;?</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8188-b876-c05b05efbde6" class="bulleted-list"><li style="list-style-type:disc">It’s called <strong>lexical</strong> because it depends on <strong>where the function is written</strong> in the code, not where it is called.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-9bdf-f2be649d5a06"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8157-b609-e1013c4ece71" class=""><strong>Simple Example</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8151-9085-c3443d87a56a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outerFunction() {
+    let outerVariable = &quot;Hello from the outer scope&quot;;
+
+    function innerFunction() {
+        console.log(outerVariable); // Can access outerVariable
+    }
+
+    innerFunction();
+}
+
+outerFunction();
+// Output: &quot;Hello from the outer scope&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-ad30-ce77aa424127" class=""><strong>What’s Happening?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d7-a9be-f095fd2df21f" class="bulleted-list"><li style="list-style-type:disc"><code>outerFunction</code> creates a variable called <code>outerVariable</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b1-a201-f9d61c03fdea" class="bulleted-list"><li style="list-style-type:disc"><code>innerFunction</code> is written <strong>inside</strong> <code>outerFunction</code>, so it can access <code>outerVariable</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-80c3-ebc6021fbef5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8105-853a-e429288285f3" class=""><strong>Scope: The Box Example</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-84d9-fbdb4f1083ed" class="">Think of this:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812b-bcb3-df0000cef5df" class="numbered-list" start="1"><li><strong>Global Scope</strong> (biggest box):<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-bed3-f00e7197034f" class="bulleted-list"><li style="list-style-type:disc">Variables here are available everywhere.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8130-89ac-cc76b7d06793" class="numbered-list" start="2"><li><strong>Function Scope</strong> (smaller box inside global):<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-8bdc-fe9c9b7e42fe" class="bulleted-list"><li style="list-style-type:disc">Variables here are only available inside the function.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812b-8d1f-d033902997c8" class="numbered-list" start="3"><li><strong>Block Scope</strong> (even smaller box inside a function):<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810e-bebd-c411a63b59dc" class="bulleted-list"><li style="list-style-type:disc">Variables declared with <code>let</code> or <code>const</code> inside <code>{}</code> are only available inside that block.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8192-84c4-d3140f03cb7f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811e-8cab-f2aa337bd08c" class=""><strong>Scope Chain</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-a46e-f020cab1a556" class="">When a variable is used, JavaScript looks for it in the current box (scope). If it doesn’t find it, it looks into the outer box. This is called the <strong>scope chain</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-9605-d0f6f8d7740b" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b1-bfae-ffa3b179d628" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outerFunction() {
+    let outerVariable = &quot;Outer&quot;;
+
+    function innerFunction() {
+        console.log(outerVariable); // Looks in outerFunction&#x27;s box
+    }
+
+    innerFunction();
+}
+
+outerFunction();
+// Output: &quot;Outer&quot;
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-ad5d-e9144c30c16c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8184-9583-d966066ce246" class=""><strong>Why Can’t Outer Scopes See Inside Inner Scopes?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-b723-caf7ef7eef9b" class="">Just like a smaller box is closed inside a bigger one, the bigger box cannot see what’s inside the smaller box.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-9de1-f6f7984149d3" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ae-a215-c58e9ea691dc" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outerFunction() {
+    function innerFunction() {
+        let innerVariable = &quot;Inner&quot;;
+    }
+
+    console.log(innerVariable); // Error: innerVariable is not defined
+}
+
+outerFunction();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-8791-fb25740643cb" class="">Here, <code>innerVariable</code> is inside the <code>innerFunction</code> box, so <code>outerFunction</code> cannot see it.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8174-8b38-e99a969b94d0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e1-b134-ffc9c698c8a1" class=""><strong>Lexical Scoping in Real Life</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-9ca8-d0134fae441e" class="">Lexical scoping enables <strong>closures</strong>, which let a function remember the variables from where it was written.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-b787-f3ceba776215" class=""><strong>Example</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-b828-ffb3c6e8b8e4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outerFunction() {
+    let counter = 0;
+
+    return function increment() {
+        counter++;
+        console.log(counter);
+    };
+}
+
+const add = outerFunction();
+add(); // 1
+add(); // 2
+add(); // 3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-9aa6-c8fb26febe49" class="">Here’s what happens:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-9e98-e3d842a9955b" class="bulleted-list"><li style="list-style-type:disc"><code>outerFunction</code> creates a <code>counter</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d4-b506-fb481e1e05b2" class="bulleted-list"><li style="list-style-type:disc"><code>increment</code> remembers <code>counter</code> because it was written inside <code>outerFunction</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815a-a18b-ff0b28a594b5" class="bulleted-list"><li style="list-style-type:disc">Even after <code>outerFunction</code> finishes, <code>increment</code> can still access <code>counter</code>.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815b-a7b1-d32aaac684ef"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cc-a11a-cfb8e8007447" class=""><strong>Simple Takeaways</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815d-b490-c7636e3bef9c" class="numbered-list" start="1"><li>A function can always see variables in the box (scope) where it was <strong>written</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8138-8b18-dfd47161b21d" class="numbered-list" start="2"><li>JavaScript looks for variables in the current box and keeps looking in outer boxes until it finds the variable or reaches the global box.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8166-b87c-df68e52f5f48" class="numbered-list" start="3"><li>This is called <strong>lexical scoping</strong> because it depends on where things are written in the code.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-a5d6-d719193d58d4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-9914-e06ea5a0e533" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-8b9d-e26a31222e5f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a0cd-dbe4599f77a2" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812c-b4f8-c8331a299f0e" class=""><strong>What is a Closure in Simple Terms?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-a011-cb6bc7bc8a34" class="">A <strong>closure</strong> happens when a function <strong>remembers</strong> the variables from its outer function <strong>even after the outer function has finished running</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-862d-c837b8cbfe44" class="">Think of it like this:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-b554-c06a9e58cdd6" class="">A function is holding on to a <strong>&quot;backpack&quot;</strong> of variables that were in scope when it was created, so it can use them later, no matter where it’s called.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f2-8339-df73d008f1a9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816c-a153-d8af0354159f" class=""><strong>How Closures Work</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ad-9d4a-fa9191cbf347" class="numbered-list" start="1"><li>A function is <strong>nested</strong> inside another function.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81bc-a8d8-f88b476429a9" class="numbered-list" start="2"><li>The inner function can <strong>access</strong> variables from its outer function.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c2-b3a4-ece1dcff7363" class="numbered-list" start="3"><li>Even after the outer function is done, the inner function keeps access to those variables because it &quot;remembers&quot; its environment.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-8b7e-ff27f39abe0f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-a798-de6ba131274a" class=""><strong>A Simple Example</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810e-8ec2-ce7e648517e2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function outerFunction() {
+    let count = 0; // A variable in the outer function
+
+    function innerFunction() {
+        count++; // Inner function can access `count`
+        console.log(count);
+    }
+
+    return innerFunction; // Return the inner function
+}
+
+const increment = outerFunction(); // Call outerFunction, get `innerFunction`
+increment(); // 1
+increment(); // 2
+increment(); // 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8176-be76-dbdbfcc21ada"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-9ce8-e86b341358ce" class=""><strong>What’s Happening?</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812b-a9ed-e1a3375669dc" class="numbered-list" start="1"><li>When <code>outerFunction</code> runs:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c0-919f-e6c46a53f403" class="bulleted-list"><li style="list-style-type:disc">It creates the <code>count</code> variable.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-944e-f2bf974c3f52" class="bulleted-list"><li style="list-style-type:disc">It defines <code>innerFunction</code> and returns it.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8165-9944-f9e6f68d40d5" class="numbered-list" start="2"><li>When you call <code>increment()</code>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d1-815a-fdafcac08284" class="bulleted-list"><li style="list-style-type:disc"><code>innerFunction</code> is executed.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-a5f1-f75fcfd2d394" class="bulleted-list"><li style="list-style-type:disc">It <strong>remembers</strong> the <code>count</code> variable, even though <code>outerFunction</code> is finished.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-a0b7-d10d9d383f49" class="">This happens because <strong>closures let a function remember its outer variables</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8119-b9e7-d70055da80fd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bc-8e4d-e2cc24cff346" class=""><strong>Why Closures Are Useful</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-a5e4-c600f1a9c1ad" class="">Closures are useful for many real-life coding scenarios, such as:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8120-bb4f-da4c285c54e9" class="numbered-list" start="1"><li><strong>Remembering a Value (Encapsulation)</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b1-93b3-fc17cfea5338" class="bulleted-list"><li style="list-style-type:disc">You can use closures to create private variables that can’t be accessed directly.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-914d-db7ec2a33d0f" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8147-8995-f4d363e2fd27" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createCounter() {
+    let count = 0;
+
+    return function increment() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-a337-f02040036691" class="">Here, <code>count</code> is private. It’s only accessible to the <code>increment</code> function.</p></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-8722-e76d0af8687f"/></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81bb-8915-fef5dc4dcdf8" class="numbered-list" start="1"><li><strong>Creating Functions with Specific Data</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a1d4-cae93a048ed1" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-9f0f-ca3ffc16a001" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createMultiplier(multiplier) {
+    return function multiply(number) {
+        return number * multiplier;
+    };
+}
+
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+
+console.log(double(5)); // 10
+console.log(triple(5)); // 15
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-82da-e1d39ee02543" class=""><strong>What’s Happening?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8157-b960-cbc4a1a85f3f" class="bulleted-list"><li style="list-style-type:disc"><code>double</code> remembers <code>multiplier = 2</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8111-9587-fcecd2753f9c" class="bulleted-list"><li style="list-style-type:disc"><code>triple</code> remembers <code>multiplier = 3</code>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-8240-c555be0f9a60"/></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-817c-9726-f8454b8c033d" class="numbered-list" start="1"><li><strong>Event Listeners or Timers</strong><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-802b-c66efb22f2ab" class="">Closures are often used in asynchronous code, like timers or event listeners.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-8496-f157b07396f9" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8134-8ed7-e4c430411b73" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function delayedGreeting(name) {
+    setTimeout(function () {
+        console.log(`Hello, ${name}!`);
+    }, 2000);
+}
+
+delayedGreeting(&quot;Sohan&quot;); // After 2 seconds: &quot;Hello, Sohan!&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-9397-d69b9575f514" class=""><strong>What’s Happening?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-add3-c9b9931ec25a" class="bulleted-list"><li style="list-style-type:disc">The function inside <code>setTimeout</code> remembers the <code>name</code> variable.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813e-afd1-cd385ec3d795"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8101-8779-e4ad54b01ace" class=""><strong>How Closures Use Memory</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-b790-f612ce6a2bea" class="">Closures keep variables alive in memory as long as the inner function exists.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-8de6-df5a8ebb88f7" class="">That’s why closures can lead to <strong>memory usage</strong> if not used carefully.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8104-b8a5-dadcd21d3c0a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b4-93fe-f336f363d0cc" class=""><strong>Key Takeaways</strong></h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8102-95ed-f9e8035a8bca" class="numbered-list" start="1"><li><strong>Closures = Function + Variables from Outer Scope</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cb-8a50-f7b65ac1949d" class="bulleted-list"><li style="list-style-type:disc">A function <strong>remembers</strong> variables from where it was created.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815c-a431-e29b7baeee57" class="numbered-list" start="2"><li><strong>Closures Are Everywhere</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-8152-e05a89e944f3" class="bulleted-list"><li style="list-style-type:disc">Whenever you have a function inside another, a closure is created.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b3-a3f0-d75ad79e7053" class="numbered-list" start="3"><li><strong>Real-Life Uses</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8160-b98f-e3c0c57d45b5" class="bulleted-list"><li style="list-style-type:disc">Maintaining private variables.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81dd-9f3f-fc600870c196" class="bulleted-list"><li style="list-style-type:disc">Customizing functions (like the multiplier example).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e6-b719-c8cbc4923c90" class="bulleted-list"><li style="list-style-type:disc">Handling asynchronous code (like timers).</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-93a8-fb167bc501ca" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815b-8374-de76e45954ae" class=""><strong>Real-Life Use Cases of Closures</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-ac44-d21afd9aca41" class="">Closures are everywhere in JavaScript! Here are some practical implementations to help you understand where and how closures are used in real-world scenarios:</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818b-b018-d842bd65e6de"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815f-ba0b-dd9ae80e5678" class=""><strong>1. Data Privacy (Encapsulation)</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-9e92-e7fc1dfa0436" class="">Closures are often used to create private variables in JavaScript. This is especially useful when you want to hide certain data or logic from outside access.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-8d2b-da5c5b3ef39c" class=""><strong>Example: Creating a Private Counter</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810b-8bf8-d83a52083b04" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createCounter() {
+    let count = 0; // Private variable
+
+    return {
+        increment: function () {
+            count++;
+            return count;
+        },
+        decrement: function () {
+            count--;
+            return count;
+        },
+        getCount: function () {
+            return count;
+        },
+    };
+}
+
+const counter = createCounter();
+console.log(counter.increment()); // 1
+console.log(counter.increment()); // 2
+console.log(counter.decrement()); // 1
+console.log(counter.getCount());  // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-9b69-ff88acc4c290" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-803e-fabb1ada47b7" class="bulleted-list"><li style="list-style-type:disc"><code>count</code> is private and cannot be modified directly from outside the <code>createCounter</code> function.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8141-90a5-fd0c8d7822c4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8125-a32c-ec728c1bcc03" class=""><strong>2. Function Factories</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-b753-d0afdd02fd10" class="">Closures can generate functions dynamically based on input parameters. This is useful for customizing behavior.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-a367-dedb8c785f0b" class=""><strong>Example: Multipliers</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819f-8897-f86b2bd5abd3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createMultiplier(multiplier) {
+    return function (number) {
+        return number * multiplier;
+    };
+}
+
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+
+console.log(double(4)); // 8
+console.log(triple(4)); // 12
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-918b-ff6b92e043f9" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-b8ac-cec731f76e34" class="bulleted-list"><li style="list-style-type:disc">You can create reusable functions without repeating code.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8146-8bc6-d2b15d5a572c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cb-96ff-e0b9b25a6f9f" class=""><strong>3. Event Listeners</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-8d87-ddedc69dabfa" class="">Closures are used in event listeners to &quot;remember&quot; values from the outer scope.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-8c78-f5f23b14c809" class=""><strong>Example: Button Click Tracker</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81bc-98eb-eddbbf0d15ce" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function setupButton() {
+    let clickCount = 0;
+
+    document.getElementById(&quot;myButton&quot;).addEventListener(&quot;click&quot;, function () {
+        clickCount++;
+        console.log(`Button clicked ${clickCount} times`);
+    });
+}
+
+setupButton();
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-99f0-e0dd2fcfdd5f" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819c-bf5d-f13a48a1884e" class="bulleted-list"><li style="list-style-type:disc">The <code>clickCount</code> variable persists across multiple button clicks because of the closure.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-9b3a-ff7c29cfca30"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-b402-f460aa85115f" class=""><strong>4. Timer and Async Operations</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-9087-d0d49c83ebdc" class="">Closures are crucial in asynchronous code like timers or callbacks to remember the state.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-a856-ee7a0d603ea2" class=""><strong>Example: Delayed Messages</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fa-82b7-d205273219bf" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function delayedMessage(message, delay) {
+    setTimeout(function () {
+        console.log(message);
+    }, delay);
+}
+
+delayedMessage(&quot;Hello after 2 seconds&quot;, 2000); // Prints after 2 seconds
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-8851-c12fd342d276" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-9414-dbbcc3e26820" class="bulleted-list"><li style="list-style-type:disc">The function inside <code>setTimeout</code> remembers the <code>message</code> variable due to the closure.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813f-b269-f0941fa0f0e2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-a417-fadac63d42df" class=""><strong>5. Maintaining State in Iterative Functions</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-b30f-f1712cf3964f" class="">Closures can help when creating functions inside loops to remember the correct value.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-9af5-cb6acb021e47" class=""><strong>Problem: Variable Reference in Loops</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819c-9c04-c452b2dcea2d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createButtons() {
+    for (let i = 1; i &lt;= 3; i++) {
+        document.getElementById(`button${i}`).addEventListener(&quot;click&quot;, function () {
+            console.log(`Button ${i} clicked`);
+        });
+    }
+}
+
+createButtons();
+// Clicking Button 1 logs: &quot;Button 1 clicked&quot;
+// Clicking Button 2 logs: &quot;Button 2 clicked&quot;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-9450-f06f76872701" class="">Here, the block-scoped <code>let</code> in the loop works due to closures.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813e-8dd9-fe876abb9607"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-9afb-fe1e26c26b7e" class=""><strong>6. Customizable Event Handlers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-9526-c973ebe79340" class="">Closures allow you to create event handlers with pre-configured data.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-9947-c918079e15b3" class=""><strong>Example: Logging Custom Data</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-b713-e46d0796651d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function logOnClick(data) {
+    return function () {
+        console.log(`You clicked: ${data}`);
+    };
+}
+
+const button1 = document.getElementById(&quot;button1&quot;);
+button1.addEventListener(&quot;click&quot;, logOnClick(&quot;Button 1&quot;));
+
+const button2 = document.getElementById(&quot;button2&quot;);
+button2.addEventListener(&quot;click&quot;, logOnClick(&quot;Button 2&quot;));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-80e8-cff4161eadbe" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8147-9e1d-ef5a37a04715" class="bulleted-list"><li style="list-style-type:disc">You can &quot;pre-load&quot; specific data for each button click without creating global variables.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8116-b83d-d108e24bec67"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8129-b0e2-da8ff4550c34" class=""><strong>7. Memoization</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-821d-fa1bdc45e70b" class="">Closures are commonly used to store results of expensive function calls and reuse them when the same inputs are provided.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-97aa-c51d80c17048" class=""><strong>Example: Fibonacci Memoization</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8138-968c-f3f369238567" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function memoize(fn) {
+    const cache = {};
+
+    return function (num) {
+        if (cache[num] !== undefined) {
+            return cache[num];
+        }
+        const result = fn(num);
+        cache[num] = result;
+        return result;
+    };
+}
+
+function fibonacci(n) {
+    if (n &lt;= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+const memoizedFibonacci = memoize(fibonacci);
+console.log(memoizedFibonacci(40)); // Much faster than plain recursion
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-8ed5-c81c9220ac45" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-a600-c417a0ca322a" class="bulleted-list"><li style="list-style-type:disc">Reduces computation time by caching results.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-8b4e-e49abd25ce4d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-8cd8-eee3b069bd98" class=""><strong>8. Module Pattern</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-ab42-c69cd77e4b72" class="">Closures allow you to emulate modules, keeping variables private while exposing only necessary functions.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-86f3-c99c26d760b0" class=""><strong>Example: Module</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814b-8cc5-c776f1adc2a4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const CounterModule = (function () {
+    let count = 0; // Private variable
+
+    return {
+        increment: function () {
+            count++;
+            return count;
+        },
+        reset: function () {
+            count = 0;
+        },
+    };
+})();
+
+console.log(CounterModule.increment()); // 1
+console.log(CounterModule.increment()); // 2
+CounterModule.reset();
+console.log(CounterModule.increment()); // 1
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-ba47-f67ffdf29850" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8146-83f2-c854a3473c9a" class="bulleted-list"><li style="list-style-type:disc">Organizes code and protects private data.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e9-8fba-ddf2bb6db1dc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8136-b6fe-e91f94be0e4a" class=""><strong>9. Dynamic UI Components</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-994f-f65b28bc556b" class="">Closures are helpful in creating components with isolated state for frameworks like React or vanilla JavaScript.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-a6ae-c196b5d5db66" class=""><strong>Example: Accordion</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8157-9524-d0c3836db3bf" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function createAccordion(section) {
+    let isOpen = false;
+
+    section.addEventListener(&quot;click&quot;, function () {
+        isOpen = !isOpen;
+        console.log(`Section is now ${isOpen ? &quot;open&quot; : &quot;closed&quot;}`);
+    });
+}
+
+const section1 = document.getElementById(&quot;section1&quot;);
+createAccordion(section1);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81de-bbdb-d80f8925111d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-a082-e4aa3a93c4a5" class=""><strong>10. Function Debouncing or Throttling</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-ad39-d8dafa126ce7" class="">In performance optimization, closures help manage state across rapid function calls.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-8eaa-e1edae24cc3b" class=""><strong>Example: Debouncing</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8194-9b8b-cc6492c1e443" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function debounce(func, delay) {
+    let timeout;
+
+    return function () {
+        clearTimeout(timeout);
+        timeout = setTimeout(func, delay);
+    };
+}
+
+const logMessage = debounce(() =&gt; console.log(&quot;Debounced!&quot;), 300);
+logMessage(); // Waits 300ms before executing
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-9832-e76a8ac361b1" class=""><strong>Why Useful?</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d1-9963-fbabff55d64b" class="bulleted-list"><li style="list-style-type:disc">Prevents a function from running too frequently.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ef-b2f7-d79f5691cebd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817a-9364-e4d031ea1454" class=""><strong>Summary</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-92ef-f2104a4ba890" class="">Closures are incredibly versatile. They allow:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b3-bcb1-d88e25903df4" class="numbered-list" start="1"><li><strong>Data Privacy</strong>: Keeping variables safe from outside interference.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812d-8ee2-d9f8d0a43a4d" class="numbered-list" start="2"><li><strong>State Management</strong>: Storing values for dynamic behavior.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81bb-ae7f-d1d08e248072" class="numbered-list" start="3"><li><strong>Reusable Functions</strong>: Generating customized functions (e.g., multipliers).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8171-b3fa-dccab1cade2e" class="numbered-list" start="4"><li><strong>Performance</strong>: Optimizing expensive computations with memoization.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8162-8088-f36851cb3724" class="numbered-list" start="5"><li><strong>Dynamic Applications</strong>: Building interactive and event-driven programs.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-ad35-f635a2f4c06a" class="">In short, closures are a core concept that powers modern JavaScript applications.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

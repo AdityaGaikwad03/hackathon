@@ -1,0 +1,861 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Arrays Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-810a-ad7d-e1db4cab6e9a" class="page sans"><header><h1 class="page-title" dir="auto">Arrays Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813e-a156-f79d980ef48f" class="">✅ <strong>Problem 1: Sum of All Elements</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-9136-eefe76fe05ac" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-8d91-d6e6af0648ba" class="">Given an array of numbers, return the sum of all elements.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-9189-cc7a7af9748a" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-a807-d409bd48d57e" class="">Input: <code>[1, 2, 3, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-89a2-c56d6f888e34" class="">Output: <code>10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-914f-c748346cdb01" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8124-a2fb-c973faa9380f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function sumArray(arr) {
+  let sum = 0;
+  for (let num of arr) {
+    sum += num;
+  }
+  return sum;
+}
+
+console.log(sumArray([1, 2, 3, 4])); // Output: 10</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8110-9b67-df4e663a270c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c0-9260-d8008762335b" class="">✅ <strong>Problem 2: Find Maximum Element</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-9c1e-e7c5fd9a9af3" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-a45e-c7f2dd61af97" class="">Return the largest number in the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-894c-d76d23725a58" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-9bd1-fce7103a6d07" class="">Input: <code>[10, 22, 5, 7]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-9b1a-f11e28d6c87c" class="">Output: <code>22</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-a33b-faf119169ae4" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e1-b4f1-ce5bf1ab56d5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function findMax(arr) {
+  let max = arr[0];
+  for (let num of arr) {
+    if (num &gt; max) {
+      max = num;
+    }
+  }
+  return max;
+}
+
+console.log(findMax([10, 22, 5, 7])); // Output: 22
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e0-bb08-c77b319187c3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-bba1-fd0b697a2b63" class="">✅ <strong>Problem 3: Count Even Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b352-f6b63fb4c5af" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-9f94-db71e94364d1" class="">Count how many even numbers are present in the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-b9b2-c3f63f9f4eec" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-afc9-d3108e84cc4c" class="">Input: <code>[1, 4, 6, 7, 8]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-bae5-de76f75ca2e2" class="">Output: <code>3</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-aa21-cae7ae132a87" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817e-8aab-e6400364b65f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function countEvens(arr) {
+  let count = 0;
+  for (let num of arr) {
+    if (num % 2 === 0) {
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log(countEvens([1, 4, 6, 7, 8])); // Output: 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a5-a056-df7b2d5b2601"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-adad-cac5e6f8883c" class="">✅ <strong>Problem 4: Reverse an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-b632-e1562dd9d830" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-95e2-e2343e00aa7c" class="">Return a new array with the elements in reverse order.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-b66c-ecefbb686f6d" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9e38-eb436722b68c" class="">Input: <code>[1, 2, 3]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b298-dbd402f22504" class="">Output: <code>[3, 2, 1]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-80e3-c28ebfafeb47" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f3-a5a8-d59451428f61" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function reverseArray(arr) {
+  let reversed = [];
+  for (let i = arr.length - 1; i &gt;= 0; i--) {
+    reversed.push(arr[i]);
+  }
+  return reversed;
+}
+
+console.log(reverseArray([1, 2, 3])); // Output: [3, 2, 1]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-bb4e-ff7304b6cd8d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d7-a72f-d1e962b1c1cb" class="">✅ <strong>Problem 5: Check if Array Contains Element</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-b095-e614236a6c07" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-aab4-d053f819cb23" class="">Write a function to check if a given element exists in an array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-9371-d7a2b6d820c7" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-bc1f-f243f18b5962" class="">Input: <code>[5, 10, 15], 10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-b81b-d3630eb56b9c" class="">Output: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-8efd-ea81816bbe1d" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810e-970f-f3238e2a97f3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function containsElement(arr, element) {
+  for (let item of arr) {
+    if (item === element) {
+      return true;
+    }
+  }
+  return false;
+}
+
+console.log(containsElement([5, 10, 15], 10)); // Output: true
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818c-aaa0-e6b2798a941e" class="">✅ <strong>Problem 6: Find the Length of an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-b4b2-f36d918b3d31" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-9c38-f747eaf4efd2" class="">Return the number of elements in the given array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-9479-f8d172667b14" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-9111-f288c769e049" class="">Input: <code>[4, 5, 6]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-aa87-e014034601fa" class="">Output: <code>3</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-af57-f9a86abbe9e1" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8121-aff1-e2118958b8c0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function getLength(arr) {
+  return arr.length;
+}
+
+console.log(getLength([4, 5, 6])); // Output: 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-9cec-fd7d8919162a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-bad4-d99063db0479" class="">✅ <strong>Problem 7: Get the First Element of an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-9911-df8d036c27bf" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-ad62-fd9b59b1cb94" class="">Return the first element of the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-88f8-dbf8228eee2f" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-90ad-d764bd509991" class="">Input: <code>[10, 20, 30]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-a9ea-db50a8164f1c" class="">Output: <code>10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-b9d7-c85c0e3943fc" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8190-b3f5-ebee0b759fea" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function getFirstElement(arr) {
+  return arr[0];
+}
+
+console.log(getFirstElement([10, 20, 30])); // Output: 10
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-98a4-e3cbcc23352b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8123-b8ef-dccf4f74d536" class="">✅ <strong>Problem 8: Get the Last Element of an Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-9549-dea826df4d00" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-bd71-decefbb7067a" class="">Return the last element of the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-879c-e542c2f74445" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b6a0-e1e0eeedc371" class="">Input: <code>[1, 2, 3, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-a127-f1f828d7cfc6" class="">Output: <code>4</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-8251-c74f4645f258" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817d-9ceb-c2a696abf1e5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function getLastElement(arr) {
+  return arr[arr.length - 1];
+}
+
+console.log(getLastElement([1, 2, 3, 4])); // Output: 4
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812e-b206-f91aee4c4187"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8148-89fe-d0c7e28f7f99" class="">✅ <strong>Problem 9: Filter Numbers Greater Than 5</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-8691-ee2bfb3f9648" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-ad76-ecf09db37ca4" class="">Return a new array containing only numbers greater than 5.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-a9ba-ffdf51554ed4" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-aba3-ffdecf02c505" class="">Input: <code>[2, 6, 8, 3]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-aaae-fc260a81addb" class="">Output: <code>[6, 8]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-adc9-d07058d44437" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d2-8543-ecffe20a2d30" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function filterGreaterThanFive(arr) {
+  let result = [];
+  for (let num of arr) {
+    if (num &gt; 5) {
+      result.push(num);
+    }
+  }
+  return result;
+}
+
+console.log(filterGreaterThanFive([2, 6, 8, 3])); // Output: [6, 8]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-a0c7-d213811fb794"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fa-8609-f434652ae515" class="">✅ <strong>Problem 10: Double Each Element in Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-a9fe-dd4a173ddc4b" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-aaa4-f8b7e25a4c8d" class="">Return a new array where each element is doubled.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-9a8f-fe9ba2d06e45" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-bd75-e2ba36a049d6" class="">Input: <code>[1, 2, 3]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-b8d1-e91dd7d4604f" class="">Output: <code>[2, 4, 6]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-9b3b-fca6e8d3acd3" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818b-bc03-ec6a51fa3f3e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function doubleElements(arr) {
+  let result = [];
+  for (let num of arr) {
+    result.push(num * 2);
+  }
+  return result;
+}
+
+console.log(doubleElements([1, 2, 3])); // Output: [2, 4, 6]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-bfb6-cfa896eb74b1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-80cf-dde76dc19010" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-9bc3-da020865f013" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-bcc1-fbbbfb59988b" class="">✅ <strong>Problem 1: Print All Elements Using </strong><code><strong>forEach</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-8040-e31a45dd4b5e" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-80c2-f9cb839ca030" class="">Use <code>forEach</code> to print each element in the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-9adb-c76e32416c7a" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-8cb0-d3f0f6b9efc8" class="">Input: <code>[10, 20, 30]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-b00e-c69c3b8aeac1" class="">Output:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ec-89cf-de5bf2d0b8a3" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">10
+20
+30
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-bfee-d1b3479e2f12" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8166-9444-fcedf2630eac" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function printElements(arr) {
+  arr.forEach((num) =&gt; {
+    console.log(num);
+  });
+}
+
+printElements([10, 20, 30]);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c3-8b77-e19b36ecd650"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8133-a930-cc8cd6e38d2e" class="">✅ <strong>Problem 2: Double Each Element Using </strong><code><strong>map</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-a636-d463aab38989" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-ae58-c4dc8178b6ee" class="">Use <code>map</code> to return a new array with each number doubled.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-9ce7-eda5439b785e" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-afc7-f58263f64cdf" class="">Input: <code>[2, 3, 4]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-9537-d6e1802391dd" class="">Output: <code>[4, 6, 8]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-9f33-f4c6e6f24f4e" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8193-82c0-dd3d22989f09" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function doubleArray(arr) {
+  return arr.map(num =&gt; num * 2);
+}
+
+console.log(doubleArray([2, 3, 4])); // Output: [4, 6, 8]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e0-ab01-ff13f1227f92"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8124-b0c6-dafdeb2ae7c7" class="">✅ <strong>Problem 3: Get Only Even Numbers Using </strong><code><strong>filter</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-bda9-c7d1eb8fdf7a" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8613-ca8696935bc5" class="">Use <code>filter</code> to return only the even numbers from the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-b75b-e046d5070f6b" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-a74d-dce2717b4b2c" class="">Input: <code>[1, 2, 3, 4, 5, 6]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-af6c-f9066d34cbe6" class="">Output: <code>[2, 4, 6]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-95f5-ee043d6aca4f" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818d-a300-d004161cfad6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function getEvens(arr) {
+  return arr.filter(num =&gt; num % 2 === 0);
+}
+
+console.log(getEvens([1, 2, 3, 4, 5, 6])); // Output: [2, 4, 6]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c3-b2b5-c2e5a0cd908e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8177-8992-f76e8f5b3df3" class="">✅ <strong>Problem 4: Add &quot;Hi&quot; Before Each Name Using </strong><code><strong>map</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-b60b-f970e6a00d24" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-b85b-f1b9477711f5" class="">Given an array of names, return a new array with &quot;Hi&quot; prefixed to each name.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-8311-c9f9999b3096" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-af13-d4c8aca4a1b5" class="">Input: <code>[&quot;Alice&quot;, &quot;Bob&quot;]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-a96d-ecfa62e14faf" class="">Output: <code>[&quot;Hi Alice&quot;, &quot;Hi Bob&quot;]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-96ad-d2e99722cb8c" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8143-b1b0-e80fc1096823" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function greetNames(arr) {
+  return arr.map(name =&gt; `Hi ${name}`);
+}
+
+console.log(greetNames([&quot;Alice&quot;, &quot;Bob&quot;])); // Output: [&quot;Hi Alice&quot;, &quot;Hi Bob&quot;]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-a198-c01cebb884b8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d1-b79d-f174c26391c7" class="">✅ <strong>Problem 5: Count Positive Numbers Using </strong><code><strong>forEach</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-b42e-d9d64ec163f7" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-ba54-c2c996e036b5" class="">Use <code>forEach</code> to count how many numbers are positive in the array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-a165-c6de42f6d1c5" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-9a9c-dcf5af65cd7c" class="">Input: <code>[-2, 5, 3, -1, 0]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-a326-e85ecfb8c8b0" class="">Output: <code>2</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-8dc2-f251f73c5866" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8198-9ae0-ee9ca34069ea" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function countPositive(arr) {
+  let count = 0;
+  arr.forEach(num =&gt; {
+    if (num &gt; 0) count++;
+  });
+  return count;
+}
+
+console.log(countPositive([-2, 5, 3, -1, 0])); // Output: 2
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8150-a4a3-d40cc8e3b960"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-b194-c1874dcbe74b" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-a79a-ca594dd3c516" class="">✅ <strong>Problem 6: Convert All Strings to Uppercase Using </strong><code><strong>map</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-8024-d16896e44be5" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-83c7-ec3a4412ec48" class="">Given an array of lowercase strings, return a new array with all strings in uppercase.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-8839-dc689f26e8db" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-b591-f23f2e84a191" class="">Input: <code>[&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-a13c-deae91a7d2b1" class="">Output: <code>[&quot;APPLE&quot;, &quot;BANANA&quot;, &quot;CHERRY&quot;]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-8448-dd6de7e0a8f0" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b5-a97b-e31d70da6481" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function toUpperCaseArray(arr) {
+  return arr.map(str =&gt; str.toUpperCase());
+}
+
+console.log(toUpperCaseArray([&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ce-bc6a-f15655fd23f6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81dc-a608-c88d8fecaf8a" class="">✅ <strong>Problem 7: Find All Numbers Greater Than 50 Using </strong><code><strong>filter</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-9696-f9ec358169cd" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-8b6a-f6a84cdc6a8b" class="">Use <code>filter</code> to return a new array of numbers greater than 50.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-a29e-ca1ad91b6cd1" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-b10d-e72a78a7a07f" class="">Input: <code>[10, 60, 45, 80, 30]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-a662-f79aeee0742a" class="">Output: <code>[60, 80]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-b8b5-fce299a02d6d" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c5-983c-fc437ea32515" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function filterGreaterThan50(arr) {
+  return arr.filter(num =&gt; num &gt; 50);
+}
+
+console.log(filterGreaterThan50([10, 60, 45, 80, 30]));
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81db-8d17-cb34a1f79c88"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f4-80be-d1966fdf7a0b" class="">✅ <strong>Problem 8: Print Each Element with Its Index Using </strong><code><strong>forEach</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-8518-f178bb049fae" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-b12e-f71a85776e39" class="">Print every element along with its index using <code>forEach</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-aea9-ea7ed3c22700" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-963a-d6d7740dc927" class="">Input: <code>[&quot;x&quot;, &quot;y&quot;, &quot;z&quot;]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-bb44-f3d60845cb01" class="">Output:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b5-8218-ee8c56b4acfd" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Index 0: x
+Index 1: y
+Index 2: z
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a578-f915df5f749c" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8167-862c-ecf53949800e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function printWithIndex(arr) {
+  arr.forEach((element, index) =&gt; {
+    console.log(`Index ${index}: ${element}`);
+  });
+}
+
+printWithIndex([&quot;x&quot;, &quot;y&quot;, &quot;z&quot;]);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8124-973e-da8f9aa42037"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-aa6f-eaa339022e47" class="">✅ <strong>Problem 9: Add 10 to Each Number Using </strong><code><strong>map</strong></code></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-b756-c853c9550a28" class=""><strong>📝 Problem:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-8e72-fb12218e4226" class="">Return a new array with 10 added to each number using <code>map</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-8f99-c0b141515fc4" class=""><strong>💡 Example:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-8437-c7f37373a57f" class="">Input: <code>[5, 10, 15]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-b0b1-ec54b53c3c47" class="">Output: <code>[15, 20, 25]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-a26f-c7a8cd1dbe09" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8149-85fb-ca3e7f075b9e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function addTen(arr) {
+  return arr.map(num =&gt; num + 10);
+}
+
+console.log(addTen([5, 10, 15]));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-a755-cabfaaf701ff" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

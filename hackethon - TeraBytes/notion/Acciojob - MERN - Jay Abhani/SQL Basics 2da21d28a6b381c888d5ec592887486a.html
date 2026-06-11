@@ -1,0 +1,733 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>SQL Basics</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81c8-88d5-ec592887486a" class="page sans"><header><h1 class="page-title" dir="auto">SQL Basics</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-9de8-c65d73bf99df" class="">data - raw facts</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-97bb-c9ee3d8fc6be" class="">information - processed data / meaningful data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-86e9-e581882a5a0d" class="">→ business decision</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-8f4c-c2b42c86c98a" class="">database - where data is stored</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-8909-deb4abda0702" class="">dbms - managing data / operations on data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-9f8f-dae48e91b0ff" class="">rdbms - tables (relation)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b4ea-f7693ff079e3" class="">non-rdbms - documents, graphs, trees</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-b536-c947d5196753" class="">sql - language to work with data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-aa85-c3c801d8b5be" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-b22c-c0638acb4061" class="">\sql</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-8879-d9e822d98e25" class="">\connect root@localhost</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-b629-d04da4fc1fcd" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81ec-a378-d37d2d1295db" class="">🔹 PART 0: SQL &amp; Database Fundamentals (Foundations)</h1></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d4-8bb6-df606bdb8b75"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814e-a6b8-d0e349c8326a" class="">0.1 What Problem Does a Database Solve?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-b900-d68bdaea8a1f" class="">Imagine this situation 👇</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-9971-c1c2c2bd733c" class="">You’re building:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-9cf4-fd54e49206a5" class="bulleted-list"><li style="list-style-type:disc">a <strong>website</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b0-af76-fa00c65e4e54" class="bulleted-list"><li style="list-style-type:disc">a <strong>mobile app</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8121-b17a-c49dc65df65c" class="bulleted-list"><li style="list-style-type:disc">an <strong>admin panel</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8127-bd7d-f5e8b8ce3600" class="bulleted-list"><li style="list-style-type:disc">a <strong>backend system</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-b327-dd3b62fb7ba2" class="">You need to store:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-94f4-ccac644ff3c8" class="bulleted-list"><li style="list-style-type:disc">users</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8143-880f-c865f06e6012" class="bulleted-list"><li style="list-style-type:disc">passwords</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8124-a765-e11ec4fd57d4" class="bulleted-list"><li style="list-style-type:disc">orders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-b749-f881a06a382b" class="bulleted-list"><li style="list-style-type:disc">payments</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8192-837c-dc5543250508" class="bulleted-list"><li style="list-style-type:disc">logs</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a0-8f1c-edfefc02c655" class="bulleted-list"><li style="list-style-type:disc">attendance</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8128-94d2-cc8648025f41" class="bulleted-list"><li style="list-style-type:disc">scores</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fc-86c0-d1737036a494" class="bulleted-list"><li style="list-style-type:disc">messages</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f9-9672-c1de6b5925d2" class="">❌ Bad way (real beginners do this)</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-b8cd-e20930ee3bed" class="bulleted-list"><li style="list-style-type:disc">Excel files</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8132-9c6c-cfaeb536c003" class="bulleted-list"><li style="list-style-type:disc">JSON files</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-8a68-ef937e87653b" class="bulleted-list"><li style="list-style-type:disc">Hardcoded data in code</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e8-80d1-c0530986a0b7" class="">❌ Problems</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e3-be92-fe17545610f5" class="bulleted-list"><li style="list-style-type:disc">Data gets lost</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-b9c7-e545c14dbe93" class="bulleted-list"><li style="list-style-type:disc">Multiple users can’t access safely</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816f-bf68-d49f92dcb813" class="bulleted-list"><li style="list-style-type:disc">Searching becomes slow</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-94d5-f8140c7d891d" class="bulleted-list"><li style="list-style-type:disc">No security</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-9e1e-d8eef24f2957" class="bulleted-list"><li style="list-style-type:disc">No structure</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ec-8a1e-c9ee7c45e8d2" class="">✅ Correct way (industry way)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-8c8e-c1b6eb1c5a31" class="">➡️ <strong>Use a Database</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8105-95d0-d948ce7d65e5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81df-b9c3-d43c24608785" class="">0.2 What is a Database?</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8136-aa35-de476768d3e9" class="">Database = a structured place to store data permanently</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-ad23-c64be543bf24" class="">Think of it like:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8158-b136-d31b29721141" class="bulleted-list"><li style="list-style-type:disc">Excel, but <strong>super powerful</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8117-91b1-f1bf6b54bcca" class="bulleted-list"><li style="list-style-type:disc">Handles <strong>millions of rows</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ed-84d8-d0cfd6d7e5f0" class="bulleted-list"><li style="list-style-type:disc">Used by <strong>multiple users at the same time</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-ba02-e341d4f7998f" class="bulleted-list"><li style="list-style-type:disc">Safe &amp; fast</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8118-8e9a-f31707330b81" class="">Real Examples</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8174-aaba-d4a70c6f5ba5" class="bulleted-list"><li style="list-style-type:disc">Instagram → users, posts, likes</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8149-b209-f2e86bec639e" class="bulleted-list"><li style="list-style-type:disc">Amazon → products, orders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-b776-fa291e92d806" class="bulleted-list"><li style="list-style-type:disc">Zomato → restaurants, orders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-9ac1-cf044bcb3c75" class="bulleted-list"><li style="list-style-type:disc">Your company → employees, attendance</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8146-b5c4-c0a4f6087cfa"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818d-8806-d70f537d8bc0" class="">0.3 What is a Table?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-bea0-ed2bd7888047" class="">A <strong>table</strong> stores data in rows and columns.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-b7e3-fed48df061d3" class="">Example: <code>users</code> table</p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-811c-b48c-cff2d00e423f" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-817a-a056-eec0a7fd4319"><th id="pqjZ" class="simple-table-header-color simple-table-header">id</th><th id="_yp^" class="simple-table-header-color simple-table-header">name</th><th id=":A]S" class="simple-table-header-color simple-table-header">email</th><th id="gU`Y" class="simple-table-header-color simple-table-header">is_active</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8109-8e0d-dc42a60a5419"><td id="pqjZ" class="">1</td><td id="_yp^" class="">Jay</td><td id=":A]S" class=""><a href="mailto:jay@mail.com">jay@mail.com</a></td><td id="gU`Y" class="">true</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81aa-b1f3-edd664779efb"><td id="pqjZ" class="">2</td><td id="_yp^" class="">Neha</td><td id=":A]S" class=""><a href="mailto:neha@mail.com">neha@mail.com</a></td><td id="gU`Y" class="">true</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-bdf9-ebfd76ea4d69" class="">Important terms</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-a1b0-c09b106fb6a1" class="bulleted-list"><li style="list-style-type:disc"><strong>Column</strong> → name, email, is_active</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8182-b48e-d1444d43ce19" class="bulleted-list"><li style="list-style-type:disc"><strong>Row</strong> → one complete user</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c3-97d5-f8cf6f438573" class="bulleted-list"><li style="list-style-type:disc"><strong>Record</strong> → same as row</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-b7fd-fe9f44f1ffc1" class="">📌 <strong>Industry language</strong>:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8149-a4ae-dcaf3b614d85" class="">“Insert a record”, “Fetch rows”, “Update user record”</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b6-b8cd-c764aa586f80"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e1-8ad2-f13188b05b31" class="">0.4 What is SQL?</h2></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-813d-a4b7-d7c7cfa62f6d" class="">SQL = Structured Query Language</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-8f29-c9c8d6e69311" class="">SQL is <strong>not a programming language</strong> like JS or Java.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-b2be-df7c9e0431da" class="">SQL is:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-9218-c66360837e17" class="bulleted-list"><li style="list-style-type:disc">a <strong>query language</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a9-ac34-dfb183072a07" class="bulleted-list"><li style="list-style-type:disc">used to <strong>talk to databases</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811b-b5df-f083e0a72ef3" class="bulleted-list"><li style="list-style-type:disc">used to:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8194-82d9-c9c223ce4c92" class="bulleted-list"><li style="list-style-type:circle">insert data</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8169-86bf-c9413e39f934" class="bulleted-list"><li style="list-style-type:circle">read data</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812c-b2d8-e87fd3a0413d" class="bulleted-list"><li style="list-style-type:circle">update data</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810d-b213-f7180d10119c" class="bulleted-list"><li style="list-style-type:circle">delete data</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fc-8860-f6b11482dbea" class="">Simple Example</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811a-815a-cba33ae1818d" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT * FROM users;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-a0c6-d8c72d491806" class="">Meaning:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81b9-aa03-db706fc42428" class="">“Give me all data from users table”</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-808e-dd03d95715d5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8190-b262-ec33abcb8f42" class="">0.5 SQL vs MySQL (VERY IMPORTANT)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-a330-c02024c50bd7" class="">Many beginners get confused here.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819d-a4aa-cdcc099b76f0" class="">SQL</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-b634-ec83350dbdde" class="bulleted-list"><li style="list-style-type:disc">A <strong>language</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8177-8875-ff04e15e6de5" class="bulleted-list"><li style="list-style-type:disc">Rules + syntax</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-8764-daf0e4344dca" class="bulleted-list"><li style="list-style-type:disc">Same everywhere (mostly)</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bc-b72a-c636b79361be" class="">MySQL</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b8-ad3f-d6a453b986a1" class="bulleted-list"><li style="list-style-type:disc">A <strong>database software</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818c-862c-cc243bbdb803" class="bulleted-list"><li style="list-style-type:disc">Understands SQL</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8138-86f1-e2fe3e95dfc5" class="bulleted-list"><li style="list-style-type:disc">Stores data physically on disk</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-b747-e49eb5815423" class="">So:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-811d-a1f9-f93545c4db47" class="">You write SQL,<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-85e6-e901bc23d4ad" class="">MySQL <strong>executes it</strong>.</p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8136-b8fe-dbbf1b3b0f20" class="">Real Analogy</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810c-a252-e87533deeda0" class="bulleted-list"><li style="list-style-type:disc">English → Language</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81dc-96a0-fc28b180ea9f" class="bulleted-list"><li style="list-style-type:disc">Human → understands English</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-bb5d-ebf199df0912" class="">➡️ SQL → Language</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-80ce-f633b1e0d1b0" class="">➡️ MySQL → understands SQL</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-ba55-f766374e5269"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-b684-cdc7cac2252a" class="">0.6 What is MySQL and Why Industry Uses It?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-aad6-db3e1e5c66f9" class="">MySQL is:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8193-b48e-fe78e95220ec" class="bulleted-list"><li style="list-style-type:disc">Open source</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8127-bbe4-d3fa5c518c07" class="bulleted-list"><li style="list-style-type:disc">Fast</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8116-8851-e4cb7d1648fd" class="bulleted-list"><li style="list-style-type:disc">Reliable</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-925c-ce04d6a14327" class="bulleted-list"><li style="list-style-type:disc">Used in <strong>real companies</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-aad3-edfd269538fd" class="">Where MySQL is used</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81af-b54a-e6f2297a2a52" class="bulleted-list"><li style="list-style-type:disc">Backend APIs (Node.js, Java, PHP)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815f-9ee6-f2e9211f743d" class="bulleted-list"><li style="list-style-type:disc">Admin dashboards</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-8c61-def2cc220a33" class="bulleted-list"><li style="list-style-type:disc">Reporting tools</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8124-8b0d-ec9913b90480" class="bulleted-list"><li style="list-style-type:disc">Production apps</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-9f11-e9e2e3937d99" class="">Companies using MySQL</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8101-b4cf-c21b7ddb94fb" class="bulleted-list"><li style="list-style-type:disc">Startups</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819d-8462-f53225ca89d7" class="bulleted-list"><li style="list-style-type:disc">SaaS products</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8182-87e3-f7f3668e010a" class="bulleted-list"><li style="list-style-type:disc">Internal tools</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-a4ce-dcbbeea94b31" class="bulleted-list"><li style="list-style-type:disc">ERP systems</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ec-8b63-c3ccd3ab280e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d4-adf9-ec09a6f1739a" class="">0.7 How Does Data Flow in Real Applications?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-97e1-dd2c8f1fac0b" class="">Let’s understand <strong>big picture</strong> (very important).</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8115-bd32-d323a390dd5f" class="">Step-by-step</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8141-8234-c97617483d49" class="numbered-list" start="1"><li>User opens website</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-816a-a76b-de8969b81aca" class="numbered-list" start="2"><li>Clicks <strong>Login</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8173-b25f-c5a894cc33f7" class="numbered-list" start="3"><li>Frontend sends request</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8114-a53b-cd122df99ca6" class="numbered-list" start="4"><li>Backend runs SQL query</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8182-964e-c59ae4c7d8ee" class="numbered-list" start="5"><li>MySQL returns data</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812b-8f67-d89ac4a654d1" class="numbered-list" start="6"><li>Backend sends response to frontend</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-9675-dab80c977b02" class="">📌 SQL runs <strong>ONLY on backend</strong>, never in browser.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-8e0a-cea09b14b7e4"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bf-87d7-e90c896a4411" class="">0.8 Does Entire App Download From Server?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-ad73-d917005c9b90" class="">This clears a BIG confusion.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8135-9266-ca54a8860ec0" class="">What actually happens</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-bf19-f931ac871458" class="bulleted-list"><li style="list-style-type:disc">Browser downloads:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-820d-cdb0809378fc" class="bulleted-list"><li style="list-style-type:circle"><code>index.html</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c4-8341-ca1958774654" class="bulleted-list"><li style="list-style-type:circle">JS files</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8169-9e8d-fdc013686595" class="bulleted-list"><li style="list-style-type:circle">CSS</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-82b1-d61c517752f0" class="bulleted-list"><li style="list-style-type:disc">Database data ❌ NOT downloaded</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-8b85-cc4fed5ca297" class="">Data is fetched:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8194-aa4f-dc9c96c7259d" class="bulleted-list"><li style="list-style-type:disc"><strong>on demand</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-a372-c436c9fcf631" class="bulleted-list"><li style="list-style-type:disc">via API calls</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8160-bf78-f283cf2b0f09" class="bulleted-list"><li style="list-style-type:disc">using SQL at backend</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-804d-d456e7a6e968" class="">So:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8143-8575-cfde552af4b3" class="">Database stays on server<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-96ac-fd75724a032c" class="">SQL runs on server</p></div></blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8103-b36f-f60e2b1f3bd1"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ef-a01e-e203b1acb3e2" class="">0.9 Why SQL Is Still Mandatory in 2025</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-894f-c0b8fd7004fb" class="">People say:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8143-9b5f-d6b8aced9846" class="">“ORM use karo, SQL nahi”</blockquote></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-aa6a-e54f6798ade2" class="">Reality:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816c-b45d-c02029bef1e3" class="bulleted-list"><li style="list-style-type:disc">ORM internally uses SQL</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-9593-d856c43e312f" class="bulleted-list"><li style="list-style-type:disc">Debugging requires SQL</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-934c-cced459bbc6d" class="bulleted-list"><li style="list-style-type:disc">Performance tuning requires SQL</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8198-bdf6-c8c53b9ff225" class="bulleted-list"><li style="list-style-type:disc">Interviews ask SQL</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-8ac8-fd9e4aff9837" class="">📌 <strong>Strong SQL = strong backend developer</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-aee4-c7a1e5d073a0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818d-a33c-d39e43631699" class="">0.10 Mental Model You Must Lock In</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-b6ce-f9bfdc46e65d" class="">Before moving forward, lock this in your head:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814f-8eea-d53bb4284364" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Application → Backend → SQL → MySQL → Data
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-bf4f-d0c8b716e6f6" class="">You:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-95e5-f47a28fa89c1" class="bulleted-list"><li style="list-style-type:disc"><strong>write SQL</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8153-99bb-c292b78af800" class="bulleted-list"><li style="list-style-type:disc">MySQL:</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-93c7-fa34457121b2" class="bulleted-list"><li style="list-style-type:disc"><strong>stores &amp; retrieves data</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815b-a348-d5e741a9a2bd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fb-b235-ff90a07fe7cc" class="">🧪 Quick Check</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8107-ad31-f8cac37cafc4" class="numbered-list" start="1"><li>Is SQL a database?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f2-b5a6-eddd7ec33788" class="numbered-list" start="2"><li>Is MySQL a language?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81cd-81cc-d2c2d552c9b6" class="numbered-list" start="3"><li>Does browser run SQL?</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-978b-e062605aa5b6" class="">(If you answered correctly → you’re on right track)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-9852-ed1a5e96b56f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-bc39-d1cb7a232ff1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-9998-d04b3ee65444" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cc-a657-c671b2825168" class="">2.4 Common Datatypes (Only What Industry Uses Daily)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-ac50-ff551be65ab1" class="">We will <strong>not overload</strong> you.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-916a-fa1411c7aa30" class="">1️⃣ INT</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-b362-c83b11ba5f43" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812c-a57a-f499c5b25004" class="bulleted-list"><li style="list-style-type:disc">IDs</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ca-b6d2-e63a15ce18ca" class="bulleted-list"><li style="list-style-type:disc">counts</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810e-9065-d53168857fc9" class="bulleted-list"><li style="list-style-type:disc">numbers</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8193-a391-e5fb9302505b" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">id INT
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ac-8f8d-dc91a9a22a3b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f3-9832-f0d58abfde1e" class="">2️⃣ VARCHAR(length)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-9815-dafeb46f10b5" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-9801-dba98eb9e3e4" class="bulleted-list"><li style="list-style-type:disc">names</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ac-8d56-cf532c501f1f" class="bulleted-list"><li style="list-style-type:disc">email</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c8-8f88-e8f7139ecc4a" class="bulleted-list"><li style="list-style-type:disc">titles</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8132-b95e-f9913ecb55ab" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">name VARCHAR(100)
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-8d7b-cb96b43b19c4" class="">📌 Why length matters:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8166-9ae6-fe8c9b1c71bb" class="bulleted-list"><li style="list-style-type:disc">Saves memory</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-94ec-e313f3aeebed" class="bulleted-list"><li style="list-style-type:disc">Improves performance</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-b8ab-d72e19494203"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c3-bf16-ecfd39baa111" class="">3️⃣ TEXT</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-a559-c80bbace6e55" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8145-97ce-e1b27974a15d" class="bulleted-list"><li style="list-style-type:disc">descriptions</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cf-aa99-fc2110053860" class="bulleted-list"><li style="list-style-type:disc">comments</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ba-b5b6-fe6741be471c" class="bulleted-list"><li style="list-style-type:disc">messages</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8187-ab5a-fd29bf91c64a" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">bio TEXT
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b6-9f09-fc4ae802d4f7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8133-ab3e-c79745d3f182" class="">4️⃣ BOOLEAN</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-a3c5-e1020dadf9c2" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817e-90c1-cafc58177cc7" class="bulleted-list"><li style="list-style-type:disc">flags</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ae-a80e-dc32c42bb8a4" class="bulleted-list"><li style="list-style-type:disc">yes/no values</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8129-b83e-dcd874ef50fb" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">is_active BOOLEAN
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a197-c7b2e33ccf30" class="">Internally:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b2-bc43-ce3e5fb557f6" class="bulleted-list"><li style="list-style-type:disc">true → 1</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ef-bf86-d9e98efb8bc1" class="bulleted-list"><li style="list-style-type:disc">false → 0</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a5-9a83-f8f0c9347a67"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e6-a13a-d012a07009d2" class="">5️⃣ DATE</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a3ad-f1625f4b3b78" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8165-b49f-f9691a9e6a37" class="bulleted-list"><li style="list-style-type:disc">birth date</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815c-a9e2-eda8b31566be" class="bulleted-list"><li style="list-style-type:disc">joining date</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fa-8b30-d1e52c846e8c" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">joining_date DATE
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811b-82d4-e248fd061811"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-acab-ff56df1c2520" class="">6️⃣ DATETIME</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-8699-dcaa3bcb1231" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a2-9993-e9abfd79a733" class="bulleted-list"><li style="list-style-type:disc">created_at</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d4-abbd-eba76e0d78a0" class="bulleted-list"><li style="list-style-type:disc">updated_at</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811d-94a1-c1b76115c3c2" class="bulleted-list"><li style="list-style-type:disc">logs</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e3-a4ca-fb883c70f4e1" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">created_at DATETIME
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8149-afb5-c8ac8b4d66db"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b9-88a9-fe2062e7fa86" class="">7️⃣ DECIMAL</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-8a40-e40f47a53a3b" class="">Used for:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-9291-fd1f5e4544f4" class="bulleted-list"><li style="list-style-type:disc">salary</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-bde5-ce05ed3e6c49" class="bulleted-list"><li style="list-style-type:disc">price</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8138-8edf-df86251fb064" class="bulleted-list"><li style="list-style-type:disc">money</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8118-b05f-f40751871b54" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">salary DECIMAL(10,2)
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-9732-c1913ca51ec0" class="">📌 NEVER use FLOAT for money.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fe-b743-df389abb41f1"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d5-a08f-ef3aae7d69bb" class="">2.5 Constraints (Rules That Protect Your Data)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-ac21-c6306de93f31" class="">Constraints = <strong>data safety rules</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8166-abb7-edf648b45576"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ea-bbdd-e6f57c14a80a" class="">🔹 PRIMARY KEY (MOST IMPORTANT)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-9d8a-d5d03ea34a35" class="">Rules:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bb-8ab0-c69001fbd947" class="bulleted-list"><li style="list-style-type:disc">Uniquely identifies a row</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8170-8263-c763ceb69d71" class="bulleted-list"><li style="list-style-type:disc">Cannot be NULL</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8165-93ff-d6556e901e46" class="bulleted-list"><li style="list-style-type:disc">Only ONE per table</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8171-a4fc-f840d1ee8293" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">id INT PRIMARY KEY
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-a023-f85c40d93769" class="">Industry meaning:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-8125-9182-e8a89129067c" class="">“This row can be uniquely referenced”</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81de-8466-fd822911b83c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-973e-cddd2a4122ed" class="">🔹 AUTO_INCREMENT</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-842a-e0be90074a67" class="">Used with IDs.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d7-be7c-cbf703705924" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">id INT AUTO_INCREMENT
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-acb8-f533a3a40b9d" class="">Meaning:</p></div><div style="display:contents" dir="auto"><blockquote id="2da21d28-a6b3-81bc-ab00-c8418b870da1" class="">MySQL automatically increases value</blockquote></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811a-95fd-f59f41795b53"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813a-a99a-d26527a5f920" class="">🔹 NOT NULL</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-a58a-cf8d2f7a1618" class="">Prevents missing data.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-bc3c-c820389d0c77" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">name VARCHAR(100) NOT NULL
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8118-b44a-ec81af46bb78"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b5-9b07-ed60e242704a" class="">🔹 UNIQUE</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-a828-c31785c67399" class="">Prevents duplicates.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8127-a0f5-eeed39a836b6" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">email VARCHAR(150) UNIQUE
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-8199-f9d83674d1c2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d7-b794-dc9283645765" class="">🔹 DEFAULT</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-87b9-dc5af87f57f4" class="">Sets default value.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811c-b63b-f042b7888e6d" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">is_active BOOLEAN DEFAULT true
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-9d5c-d68af9d3a390" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a2-9528-ec0d12ee9982" class="bulleted-list"><li style="list-style-type:disc">- show databases<br/>show databases;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815c-9804-d628ca729d85" class="bulleted-list"><li style="list-style-type:disc">- create database<br/>create database company_db;<br/>create database test_db;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c0-8fc3-e96b421168e9" class="bulleted-list"><li style="list-style-type:disc">- delete database<br/>drop database test_db;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a9-97a6-d46fa2aee71f" class="bulleted-list"><li style="list-style-type:disc">- create a table<br/>-- create table tab_name (<br/>--	col_name datatype constraints,<br/>-- secondcol,<br/>-- thirdcol<br/>-- );</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8102-b9f6-f16aa1916891" class="bulleted-list"><li style="list-style-type:disc">- check current database<br/>select database();</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8121-9b33-ee437875db8e" class="bulleted-list"><li style="list-style-type:disc">- select company_db<br/>use company_db;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8119-8000-cc1a7f1e1746" class="bulleted-list"><li style="list-style-type:disc">- create users table<br/>create table users (<br/>id int auto_increment primary key,<br/>name varchar(100) not null,<br/>email varchar(150) unique,<br/>password varchar(255) not null,<br/>is_active boolean default true,<br/>created_at datetime<br/>);</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-bcfa-e32479799ee9" class="bulleted-list"><li style="list-style-type:disc">- describe table<br/>describe users;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-ac40-f6970edbf5c8" class="bulleted-list"><li style="list-style-type:disc">- create employees table<br/>CREATE TABLE employees (<br/>id INT AUTO_INCREMENT PRIMARY KEY,<br/>full_name VARCHAR(120) NOT NULL,<br/>department VARCHAR(50),<br/>salary DECIMAL(10,2),<br/>joining_date DATE,<br/>is_permanent BOOLEAN DEFAULT false<br/>);</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ba-810a-e91db84b8c0e" class="bulleted-list"><li style="list-style-type:disc">- create products table<br/>create table products (<br/>id int auto_increment primary key,<br/>name varchar(100) not null,<br/>price decimal(10, 2),<br/>stock_quantity int,<br/>is_available boolean,<br/>created_at datetime<br/>);</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811d-abb8-ecd28ecec4b7" class="bulleted-list"><li style="list-style-type:disc">- show all tables<br/>show tables;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8147-9d04-d6d9acb9176a" class="bulleted-list"><li style="list-style-type:disc">- insert data in users table<br/>describe users;<br/>insert into users (name, email, password, created_at)<br/>values (&quot;Jay Abhani&quot;, &quot;<a href="mailto:abhani57@gmail.com">abhani57@gmail.com</a>&quot;, 12345, now());</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-9c0c-d14d0989374b" class="">insert into users (name, email, password, created_at)<br/>values (&quot;Neha Sharma&quot;, &quot;<a href="mailto:nehasharma@gmail.com">nehasharma@gmail.com</a>&quot;, 12345678, now()),<br/>(),<br/>(),<br/>();</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812e-a374-c6a7e4b612d1" class="bulleted-list"><li style="list-style-type:disc">- retriving all records of users<br/>select * from users;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8198-95ae-dd2b9625841f" class="bulleted-list"><li style="list-style-type:disc">- adding 50 records to users<br/>INSERT INTO users (name, email, password, is_active, created_at) VALUES<br/>(&#x27;Aarav Sharma&#x27;, &#x27;aarav.sharma@example.com&#x27;, &#x27;$2y$hash001&#x27;, true, &#x27;2024-01-01 10:15:00&#x27;),<br/>(&#x27;Vivaan Patel&#x27;, &#x27;vivaan.patel@example.com&#x27;, &#x27;$2y$hash002&#x27;, true, &#x27;2024-01-02 11:20:00&#x27;),<br/>(&#x27;Aditya Verma&#x27;, &#x27;aditya.verma@example.com&#x27;, &#x27;$2y$hash003&#x27;, false, &#x27;2024-01-03 09:45:00&#x27;),<br/>(&#x27;Vihaan Mehta&#x27;, &#x27;vihaan.mehta@example.com&#x27;, &#x27;$2y$hash004&#x27;, true, &#x27;2024-01-04 14:10:00&#x27;),<br/>(&#x27;Arjun Singh&#x27;, &#x27;arjun.singh@example.com&#x27;, &#x27;$2y$hash005&#x27;, true, &#x27;2024-01-05 16:30:00&#x27;),</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-a7e9-d70c84b129c1" class="">(&#x27;Sai Reddy&#x27;, &#x27;sai.reddy@example.com&#x27;, &#x27;$2y$hash006&#x27;, true, &#x27;2024-01-06 08:40:00&#x27;),<br/>(&#x27;Krishna Iyer&#x27;, &#x27;krishna.iyer@example.com&#x27;, &#x27;$2y$hash007&#x27;, false, &#x27;2024-01-07 12:00:00&#x27;),<br/>(&#x27;Rohan Das&#x27;, &#x27;rohan.das@example.com&#x27;, &#x27;$2y$hash008&#x27;, true, &#x27;2024-01-08 13:15:00&#x27;),<br/>(&#x27;Ananya Gupta&#x27;, &#x27;ananya.gupta@example.com&#x27;, &#x27;$2y$hash009&#x27;, true, &#x27;2024-01-09 17:50:00&#x27;),<br/>(&#x27;Ishita Jain&#x27;, &#x27;ishita.jain@example.com&#x27;, &#x27;$2y$hash010&#x27;, true, &#x27;2024-01-10 09:25:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-a414-ee57ae0db2fa" class="">(&#x27;Neha Kapoor&#x27;, &#x27;neha.kapoor@example.com&#x27;, &#x27;$2y$hash011&#x27;, false, &#x27;2024-01-11 11:35:00&#x27;),<br/>(&#x27;Pooja Malhotra&#x27;, &#x27;pooja.malhotra@example.com&#x27;, &#x27;$2y$hash012&#x27;, true, &#x27;2024-01-12 15:45:00&#x27;),<br/>(&#x27;Rahul Khanna&#x27;, &#x27;rahul.khanna@example.com&#x27;, &#x27;$2y$hash013&#x27;, true, &#x27;2024-01-13 18:10:00&#x27;),<br/>(&#x27;Kunal Bansal&#x27;, &#x27;kunal.bansal@example.com&#x27;, &#x27;$2y$hash014&#x27;, true, &#x27;2024-01-14 10:00:00&#x27;),<br/>(&#x27;Amit Mishra&#x27;, &#x27;amit.mishra@example.com&#x27;, &#x27;$2y$hash015&#x27;, false, &#x27;2024-01-15 12:20:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-9143-da067dfc3d84" class="">(&#x27;Suresh Yadav&#x27;, &#x27;suresh.yadav@example.com&#x27;, &#x27;$2y$hash016&#x27;, true, &#x27;2024-01-16 14:40:00&#x27;),<br/>(&#x27;Nikhil Arora&#x27;, &#x27;nikhil.arora@example.com&#x27;, &#x27;$2y$hash017&#x27;, true, &#x27;2024-01-17 16:55:00&#x27;),<br/>(&#x27;Deepak Chauhan&#x27;, &#x27;deepak.chauhan@example.com&#x27;, &#x27;$2y$hash018&#x27;, true, &#x27;2024-01-18 09:30:00&#x27;),<br/>(&#x27;Manish Pandey&#x27;, &#x27;manish.pandey@example.com&#x27;, &#x27;$2y$hash019&#x27;, false, &#x27;2024-01-19 11:10:00&#x27;),<br/>(&#x27;Sanjay Roy&#x27;, &#x27;sanjay.roy@example.com&#x27;, &#x27;$2y$hash020&#x27;, true, &#x27;2024-01-20 13:45:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-bab5-e899121354e9" class="">(&#x27;Ritika Sen&#x27;, &#x27;ritika.sen@example.com&#x27;, &#x27;$2y$hash021&#x27;, true, &#x27;2024-01-21 15:30:00&#x27;),<br/>(&#x27;Sneha Kulkarni&#x27;, &#x27;sneha.kulkarni@example.com&#x27;, &#x27;$2y$hash022&#x27;, true, &#x27;2024-01-22 17:20:00&#x27;),<br/>(&#x27;Pankaj Tiwari&#x27;, &#x27;pankaj.tiwari@example.com&#x27;, &#x27;$2y$hash023&#x27;, false, &#x27;2024-01-23 09:50:00&#x27;),<br/>(&#x27;Ashish Goyal&#x27;, &#x27;ashish.goyal@example.com&#x27;, &#x27;$2y$hash024&#x27;, true, &#x27;2024-01-24 11:40:00&#x27;),<br/>(&#x27;Vikas Saxena&#x27;, &#x27;vikas.saxena@example.com&#x27;, &#x27;$2y$hash025&#x27;, true, &#x27;2024-01-25 14:15:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-916f-d7a22acde8ca" class="">(&#x27;Mehul Shah&#x27;, &#x27;mehul.shah@example.com&#x27;, &#x27;$2y$hash026&#x27;, true, &#x27;2024-01-26 16:05:00&#x27;),<br/>(&#x27;Hardik Joshi&#x27;, &#x27;hardik.joshi@example.com&#x27;, &#x27;$2y$hash027&#x27;, false, &#x27;2024-01-27 18:00:00&#x27;),<br/>(&#x27;Pranav Kulkarni&#x27;, &#x27;pranav.kulkarni@example.com&#x27;, &#x27;$2y$hash028&#x27;, true, &#x27;2024-01-28 10:10:00&#x27;),<br/>(&#x27;Alok Tripathi&#x27;, &#x27;alok.tripathi@example.com&#x27;, &#x27;$2y$hash029&#x27;, true, &#x27;2024-01-29 12:35:00&#x27;),<br/>(&#x27;Shubham Agarwal&#x27;, &#x27;shubham.agarwal@example.com&#x27;, &#x27;$2y$hash030&#x27;, true, &#x27;2024-01-30 14:55:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-87ea-e3f7d1f27f7d" class="">(&#x27;Ravi Prakash&#x27;, &#x27;ravi.prakash@example.com&#x27;, &#x27;$2y$hash031&#x27;, false, &#x27;2024-01-31 16:40:00&#x27;),<br/>(&#x27;Karthik Nair&#x27;, &#x27;karthik.nair@example.com&#x27;, &#x27;$2y$hash032&#x27;, true, &#x27;2024-02-01 09:15:00&#x27;),<br/>(&#x27;Siddharth Rao&#x27;, &#x27;siddharth.rao@example.com&#x27;, &#x27;$2y$hash033&#x27;, true, &#x27;2024-02-02 11:25:00&#x27;),<br/>(&#x27;Varun Mallick&#x27;, &#x27;varun.mallick@example.com&#x27;, &#x27;$2y$hash034&#x27;, true, &#x27;2024-02-03 13:35:00&#x27;),<br/>(&#x27;Abhishek Soni&#x27;, &#x27;abhishek.soni@example.com&#x27;, &#x27;$2y$hash035&#x27;, false, &#x27;2024-02-04 15:45:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-87c2-fe38592d61d8" class="">(&#x27;Mohit Chawla&#x27;, &#x27;mohit.chawla@example.com&#x27;, &#x27;$2y$hash036&#x27;, true, &#x27;2024-02-05 17:30:00&#x27;),<br/>(&#x27;Tarun Bhatia&#x27;, &#x27;tarun.bhatia@example.com&#x27;, &#x27;$2y$hash037&#x27;, true, &#x27;2024-02-06 10:05:00&#x27;),<br/>(&#x27;Naveen Khatri&#x27;, &#x27;naveen.khatri@example.com&#x27;, &#x27;$2y$hash038&#x27;, true, &#x27;2024-02-07 12:15:00&#x27;),<br/>(&#x27;Harsh Vardhan&#x27;, &#x27;harsh.vardhan@example.com&#x27;, &#x27;$2y$hash039&#x27;, false, &#x27;2024-02-08 14:25:00&#x27;),<br/>(&#x27;Yogesh Solanki&#x27;, &#x27;yogesh.solanki@example.com&#x27;, &#x27;$2y$hash040&#x27;, true, &#x27;2024-02-09 16:35:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-ac84-dc25d77747d4" class="">(&#x27;Aakash Tomar&#x27;, &#x27;aakash.tomar@example.com&#x27;, &#x27;$2y$hash041&#x27;, true, &#x27;2024-02-10 18:00:00&#x27;),<br/>(&#x27;Rohit Choudhary&#x27;, &#x27;rohit.choudhary@example.com&#x27;, &#x27;$2y$hash042&#x27;, true, &#x27;2024-02-11 09:45:00&#x27;),<br/>(&#x27;Gaurav Bhatt&#x27;, &#x27;gaurav.bhatt@example.com&#x27;, &#x27;$2y$hash043&#x27;, false, &#x27;2024-02-12 11:55:00&#x27;),<br/>(&#x27;Sameer Sheikh&#x27;, &#x27;sameer.sheikh@example.com&#x27;, &#x27;$2y$hash044&#x27;, true, &#x27;2024-02-13 14:10:00&#x27;),<br/>(&#x27;Imran Khan&#x27;, &#x27;imran.khan@example.com&#x27;, &#x27;$2y$hash045&#x27;, true, &#x27;2024-02-14 16:20:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-b1cf-ccb3f34c343d" class="">(&#x27;Zaid Ansari&#x27;, &#x27;zaid.ansari@example.com&#x27;, &#x27;$2y$hash046&#x27;, true, &#x27;2024-02-15 18:30:00&#x27;),<br/>(&#x27;Faizan Ali&#x27;, &#x27;faizan.ali@example.com&#x27;, &#x27;$2y$hash047&#x27;, false, &#x27;2024-02-16 10:40:00&#x27;),<br/>(&#x27;Rehan Siddiqui&#x27;, &#x27;rehan.siddiqui@example.com&#x27;, &#x27;$2y$hash048&#x27;, true, &#x27;2024-02-17 12:50:00&#x27;),<br/>(&#x27;Ayaan Khan&#x27;, &#x27;ayaan.khan@example.com&#x27;, &#x27;$2y$hash049&#x27;, true, &#x27;2024-02-18 15:00:00&#x27;),<br/>(&#x27;Salman Farooq&#x27;, &#x27;salman.farooq@example.com&#x27;, &#x27;$2y$hash050&#x27;, true, &#x27;2024-02-19 17:10:00&#x27;);</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-ba0a-e8d41b44bc79" class="">select * from users;</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fe-b380-f44de6a1220e" class="bulleted-list"><li style="list-style-type:disc">- adding 50 records to employees<br/>INSERT INTO employees (full_name, department, salary, joining_date, is_permanent) VALUES<br/>(&#x27;Rahul Mehta&#x27;, &#x27;Engineering&#x27;, 55000, &#x27;2021-03-15&#x27;, true),<br/>(&#x27;Anjali Sharma&#x27;, &#x27;HR&#x27;, 42000, &#x27;2022-01-10&#x27;, true),<br/>(&#x27;Amit Patel&#x27;, &#x27;Engineering&#x27;, 60000, &#x27;2020-07-05&#x27;, true),<br/>(&#x27;Neha Verma&#x27;, &#x27;Marketing&#x27;, 38000, &#x27;2023-06-20&#x27;, false),<br/>(&#x27;Suresh Kumar&#x27;, &#x27;Finance&#x27;, 52000, &#x27;2019-11-12&#x27;, true),</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-a1a2-efc6b1690e86" class="">(&#x27;Pooja Nair&#x27;, &#x27;HR&#x27;, 40000, &#x27;2022-09-01&#x27;, false),<br/>(&#x27;Rohan Singh&#x27;, &#x27;Sales&#x27;, 45000, &#x27;2023-02-18&#x27;, false),<br/>(&#x27;Kunal Shah&#x27;, &#x27;Engineering&#x27;, 75000, &#x27;2018-04-25&#x27;, true),<br/>(&#x27;Ishita Gupta&#x27;, &#x27;Marketing&#x27;, 47000, &#x27;2021-08-30&#x27;, true),<br/>(&#x27;Manoj Yadav&#x27;, &#x27;Operations&#x27;, 50000, &#x27;2020-12-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-b024-d25a4c5c772e" class="">(&#x27;Sneha Kulkarni&#x27;, &#x27;Finance&#x27;, 48000, &#x27;2022-05-14&#x27;, false),<br/>(&#x27;Vikas Malhotra&#x27;, &#x27;Sales&#x27;, 53000, &#x27;2021-10-22&#x27;, true),<br/>(&#x27;Arjun Rao&#x27;, &#x27;Engineering&#x27;, 68000, &#x27;2017-06-11&#x27;, true),<br/>(&#x27;Nikita Joshi&#x27;, &#x27;HR&#x27;, 39000, &#x27;2023-04-03&#x27;, false),<br/>(&#x27;Deepak Chauhan&#x27;, &#x27;Operations&#x27;, 46000, &#x27;2022-01-19&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-9ec1-e863d6bfa9ea" class="">(&#x27;Priya Bansal&#x27;, &#x27;Marketing&#x27;, 44000, &#x27;2021-03-08&#x27;, true),<br/>(&#x27;Harsh Vardhan&#x27;, &#x27;Engineering&#x27;, 72000, &#x27;2019-09-17&#x27;, true),<br/>(&#x27;Kavita Mishra&#x27;, &#x27;Finance&#x27;, 51000, &#x27;2020-02-27&#x27;, true),<br/>(&#x27;Mohit Agarwal&#x27;, &#x27;Sales&#x27;, 48000, &#x27;2022-07-09&#x27;, false),<br/>(&#x27;Ritu Saxena&#x27;, &#x27;Operations&#x27;, 47000, &#x27;2023-08-01&#x27;, false),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-959f-d65bf12b26ff" class="">(&#x27;Nilesh Desai&#x27;, &#x27;Engineering&#x27;, 66000, &#x27;2020-01-15&#x27;, true),<br/>(&#x27;Ayesha Khan&#x27;, &#x27;HR&#x27;, 41000, &#x27;2021-06-12&#x27;, true),<br/>(&#x27;Tarun Bhatia&#x27;, &#x27;Sales&#x27;, 52000, &#x27;2019-10-10&#x27;, true),<br/>(&#x27;Simran Kaur&#x27;, &#x27;Marketing&#x27;, 46000, &#x27;2022-11-05&#x27;, false),<br/>(&#x27;Rakesh Tiwari&#x27;, &#x27;Finance&#x27;, 58000, &#x27;2018-08-19&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-9bba-dc75125a25a8" class="">(&#x27;Shubham Jain&#x27;, &#x27;Engineering&#x27;, 70000, &#x27;2020-05-23&#x27;, true),<br/>(&#x27;Pallavi Joshi&#x27;, &#x27;HR&#x27;, 39500, &#x27;2023-02-01&#x27;, false),<br/>(&#x27;Yogesh Solanki&#x27;, &#x27;Operations&#x27;, 48000, &#x27;2021-07-14&#x27;, true),<br/>(&#x27;Abhishek Soni&#x27;, &#x27;Sales&#x27;, 51000, &#x27;2022-03-30&#x27;, false),<br/>(&#x27;Meena Iyer&#x27;, &#x27;Finance&#x27;, 54000, &#x27;2019-12-11&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-ae1a-eb603760e914" class="">(&#x27;Rohit Choudhary&#x27;, &#x27;Engineering&#x27;, 69000, &#x27;2018-09-09&#x27;, true),<br/>(&#x27;Snehal Patil&#x27;, &#x27;Marketing&#x27;, 43000, &#x27;2021-04-26&#x27;, true),<br/>(&#x27;Karan Malhotra&#x27;, &#x27;Sales&#x27;, 56000, &#x27;2020-06-18&#x27;, true),<br/>(&#x27;Divya Shah&#x27;, &#x27;HR&#x27;, 40500, &#x27;2022-10-08&#x27;, false),<br/>(&#x27;Sunil Pawar&#x27;, &#x27;Operations&#x27;, 49000, &#x27;2019-01-21&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-a937-f0971789c2dd" class="">(&#x27;Alok Tripathi&#x27;, &#x27;Engineering&#x27;, 74000, &#x27;2017-11-30&#x27;, true),<br/>(&#x27;Rina Dutta&#x27;, &#x27;Finance&#x27;, 52500, &#x27;2020-08-03&#x27;, true),<br/>(&#x27;Naveen Khatri&#x27;, &#x27;Sales&#x27;, 54500, &#x27;2021-09-16&#x27;, true),<br/>(&#x27;Preeti Arora&#x27;, &#x27;Marketing&#x27;, 45500, &#x27;2022-02-12&#x27;, false),<br/>(&#x27;Gaurav Bhatt&#x27;, &#x27;Engineering&#x27;, 71000, &#x27;2018-03-27&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-a69c-ff29fc843edf" class="">(&#x27;Sonal Mehta&#x27;, &#x27;HR&#x27;, 42000, &#x27;2021-12-01&#x27;, true),<br/>(&#x27;Manish Pandey&#x27;, &#x27;Operations&#x27;, 50500, &#x27;2020-10-20&#x27;, true),<br/>(&#x27;Kriti Saxena&#x27;, &#x27;Marketing&#x27;, 46500, &#x27;2023-01-11&#x27;, false),<br/>(&#x27;Vivek Mishra&#x27;, &#x27;Finance&#x27;, 59000, &#x27;2019-05-06&#x27;, true),<br/>(&#x27;Aditya Kulkarni&#x27;, &#x27;Engineering&#x27;, 68000, &#x27;2022-06-28&#x27;, true);</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-8e59-c3a1e99e2bf2" class="bulleted-list"><li style="list-style-type:disc">- adding 50 record to products<br/>INSERT INTO products (name, price, stock_quantity, is_available, created_at) VALUES<br/>(&#x27;Wireless Mouse&#x27;, 799.00, 120, true, &#x27;2024-01-01 10:00:00&#x27;),<br/>(&#x27;Mechanical Keyboard&#x27;, 3499.00, 45, true, &#x27;2024-01-02 11:00:00&#x27;),<br/>(&#x27;USB-C Charger 65W&#x27;, 1899.00, 60, true, &#x27;2024-01-03 12:00:00&#x27;),<br/>(&#x27;Laptop Stand&#x27;, 1299.00, 80, true, &#x27;2024-01-04 13:00:00&#x27;),<br/>(&#x27;Bluetooth Headphones&#x27;, 2599.00, 35, true, &#x27;2024-01-05 14:00:00&#x27;),<br/>(&#x27;Webcam Full HD&#x27;, 2199.00, 25, true, &#x27;2024-01-06 10:30:00&#x27;),<br/>(&#x27;External HDD 1TB&#x27;, 4999.00, 15, true, &#x27;2024-01-07 11:30:00&#x27;),<br/>(&#x27;Gaming Mouse Pad&#x27;, 499.00, 150, true, &#x27;2024-01-08 12:30:00&#x27;),<br/>(&#x27;Noise Cancelling Earbuds&#x27;, 3999.00, 0, false, &#x27;2024-01-09 13:30:00&#x27;),<br/>(&#x27;Desk Lamp LED&#x27;, 1799.00, 40, true, &#x27;2024-01-10 14:30:00&#x27;),</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-9610-ec616d7c5b83" class="">(&#x27;Portable SSD 512GB&#x27;, 6899.00, 10, true, &#x27;2024-01-11 10:15:00&#x27;),<br/>(&#x27;USB Hub 7-in-1&#x27;, 1599.00, 55, true, &#x27;2024-01-12 11:15:00&#x27;),<br/>(&#x27;Wireless Presenter&#x27;, 1199.00, 20, true, &#x27;2024-01-13 12:15:00&#x27;),<br/>(&#x27;Laptop Backpack&#x27;, 2499.00, 65, true, &#x27;2024-01-14 13:15:00&#x27;),<br/>(&#x27;Monitor 24 Inch&#x27;, 12499.00, 8, true, &#x27;2024-01-15 14:15:00&#x27;),<br/>(&#x27;Desk Organizer&#x27;, 699.00, 95, true, &#x27;2024-01-16 10:45:00&#x27;),<br/>(&#x27;Office Chair&#x27;, 15999.00, 5, true, &#x27;2024-01-17 11:45:00&#x27;),<br/>(&#x27;WiFi Router&#x27;, 3299.00, 30, true, &#x27;2024-01-18 12:45:00&#x27;),<br/>(&#x27;Extension Board&#x27;, 999.00, 110, true, &#x27;2024-01-19 13:45:00&#x27;),<br/>(&#x27;Mobile Tripod&#x27;, 899.00, 0, false, &#x27;2024-01-20 14:45:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-8c4b-c135294a3373" class="">(&#x27;Smart Watch&#x27;, 5499.00, 22, true, &#x27;2024-01-21 10:00:00&#x27;),<br/>(&#x27;Fitness Band&#x27;, 2999.00, 40, true, &#x27;2024-01-22 11:00:00&#x27;),<br/>(&#x27;Power Bank 20000mAh&#x27;, 2299.00, 35, true, &#x27;2024-01-23 12:00:00&#x27;),<br/>(&#x27;HDMI Cable&#x27;, 599.00, 90, true, &#x27;2024-01-24 13:00:00&#x27;),<br/>(&#x27;Wireless Earphones&#x27;, 1999.00, 50, true, &#x27;2024-01-25 14:00:00&#x27;),<br/>(&#x27;Keyboard Cover&#x27;, 399.00, 120, true, &#x27;2024-01-26 10:30:00&#x27;),<br/>(&#x27;Laptop Cooling Pad&#x27;, 1499.00, 28, true, &#x27;2024-01-27 11:30:00&#x27;),<br/>(&#x27;Smart Plug&#x27;, 1299.00, 32, true, &#x27;2024-01-28 12:30:00&#x27;),<br/>(&#x27;Tablet Stand&#x27;, 999.00, 70, true, &#x27;2024-01-29 13:30:00&#x27;),<br/>(&#x27;Desk Clock Digital&#x27;, 1199.00, 25, true, &#x27;2024-01-30 14:30:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-be2e-fcf469aea9e5" class="">(&#x27;VR Headset&#x27;, 18999.00, 3, true, &#x27;2024-02-01 10:00:00&#x27;),<br/>(&#x27;Gaming Controller&#x27;, 3499.00, 18, true, &#x27;2024-02-02 11:00:00&#x27;),<br/>(&#x27;Graphics Tablet&#x27;, 6499.00, 12, true, &#x27;2024-02-03 12:00:00&#x27;),<br/>(&#x27;Smart Speaker&#x27;, 4599.00, 20, true, &#x27;2024-02-04 13:00:00&#x27;),<br/>(&#x27;Portable Projector&#x27;, 22999.00, 2, true, &#x27;2024-02-05 14:00:00&#x27;),<br/>(&#x27;Microphone USB&#x27;, 2999.00, 14, true, &#x27;2024-02-06 10:30:00&#x27;),<br/>(&#x27;Webcam Cover&#x27;, 299.00, 200, true, &#x27;2024-02-07 11:30:00&#x27;),<br/>(&#x27;Ethernet Cable&#x27;, 499.00, 100, true, &#x27;2024-02-08 12:30:00&#x27;),<br/>(&#x27;Smart Light Bulb&#x27;, 1599.00, 45, true, &#x27;2024-02-09 13:30:00&#x27;),<br/>(&#x27;Laptop Sleeve&#x27;, 1299.00, 60, true, &#x27;2024-02-10 14:30:00&#x27;);</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8136-9ea2-febf68380cfe" class="bulleted-list"><li style="list-style-type:disc">- users<br/>-- employees<br/>-- products</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b9-bcc7-ea711944d502" class="bulleted-list"><li style="list-style-type:disc">- select all users<br/>select * from users;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816d-82e0-dcd70ab3d63b" class="bulleted-list"><li style="list-style-type:disc">- users -&gt; id, name and email<br/>select id, name, email as user_email from users;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818c-8de7-f1ce5c38841b" class="bulleted-list"><li style="list-style-type:disc">- order by<br/>select * from users<br/>order by name desc;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-8224-e2581dd9adf7" class="bulleted-list"><li style="list-style-type:disc">- limit<br/>select * from users<br/>order by id desc<br/>limit 5;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-a734-d1cf43f6214e" class="bulleted-list"><li style="list-style-type:disc">- distinct<br/>select * from employees;<br/>select distinct department from employees;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-9c56-fe647f7a5bbf" class="bulleted-list"><li style="list-style-type:disc">- create students table<br/>CREATE TABLE students (<br/>id INT AUTO_INCREMENT PRIMARY KEY,<br/>name VARCHAR(100) NOT NULL,<br/>email VARCHAR(150) UNIQUE NOT NULL,<br/>course VARCHAR(100) NOT NULL,<br/>admission_date DATE NOT NULL,<br/>is_active BOOLEAN DEFAULT TRUE<br/>);</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-8da0-d13c7c1b5198" class="bulleted-list"><li style="list-style-type:disc">- adding 50 records to students<br/>INSERT INTO students (name, email, course, admission_date, is_active) VALUES<br/>(&#x27;Aarav Sharma&#x27;, &#x27;aarav.sharma@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-01-10&#x27;, true),<br/>(&#x27;Vivaan Patel&#x27;, &#x27;vivaan.patel@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-01-15&#x27;, true),<br/>(&#x27;Aditya Verma&#x27;, &#x27;aditya.verma@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-01-20&#x27;, false),<br/>(&#x27;Vihaan Mehta&#x27;, &#x27;vihaan.mehta@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-02-01&#x27;, true),<br/>(&#x27;Arjun Singh&#x27;, &#x27;arjun.singh@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-02-05&#x27;, true),</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-b5d3-e87b66db4acd" class="">(&#x27;Sai Reddy&#x27;, &#x27;sai.reddy@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-02-10&#x27;, true),<br/>(&#x27;Krishna Iyer&#x27;, &#x27;krishna.iyer@student.com&#x27;, &#x27;Machine Learning&#x27;, &#x27;2023-02-15&#x27;, false),<br/>(&#x27;Rohan Das&#x27;, &#x27;rohan.das@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-02-20&#x27;, true),<br/>(&#x27;Ananya Gupta&#x27;, &#x27;ananya.gupta@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-03-01&#x27;, true),<br/>(&#x27;Ishita Jain&#x27;, &#x27;ishita.jain@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-03-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-a8a2-c735b3bf9909" class="">(&#x27;Neha Kapoor&#x27;, &#x27;neha.kapoor@student.com&#x27;, &#x27;Digital Marketing&#x27;, &#x27;2023-03-10&#x27;, false),<br/>(&#x27;Pooja Malhotra&#x27;, &#x27;pooja.malhotra@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-03-15&#x27;, true),<br/>(&#x27;Rahul Khanna&#x27;, &#x27;rahul.khanna@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-03-20&#x27;, true),<br/>(&#x27;Kunal Bansal&#x27;, &#x27;kunal.bansal@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-04-01&#x27;, true),<br/>(&#x27;Amit Mishra&#x27;, &#x27;amit.mishra@student.com&#x27;, &#x27;Machine Learning&#x27;, &#x27;2023-04-05&#x27;, false),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-8577-f43eebf067fc" class="">(&#x27;Suresh Yadav&#x27;, &#x27;suresh.yadav@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-04-10&#x27;, true),<br/>(&#x27;Nikhil Arora&#x27;, &#x27;nikhil.arora@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-04-15&#x27;, true),<br/>(&#x27;Deepak Chauhan&#x27;, &#x27;deepak.chauhan@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-04-20&#x27;, true),<br/>(&#x27;Manish Pandey&#x27;, &#x27;manish.pandey@student.com&#x27;, &#x27;Digital Marketing&#x27;, &#x27;2023-05-01&#x27;, false),<br/>(&#x27;Sanjay Roy&#x27;, &#x27;sanjay.roy@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-05-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-b595-daa615ffa291" class="">(&#x27;Ritika Sen&#x27;, &#x27;ritika.sen@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-05-10&#x27;, true),<br/>(&#x27;Sneha Kulkarni&#x27;, &#x27;sneha.kulkarni@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-05-15&#x27;, true),<br/>(&#x27;Pankaj Tiwari&#x27;, &#x27;pankaj.tiwari@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-05-20&#x27;, false),<br/>(&#x27;Ashish Goyal&#x27;, &#x27;ashish.goyal@student.com&#x27;, &#x27;Machine Learning&#x27;, &#x27;2023-06-01&#x27;, true),<br/>(&#x27;Vikas Saxena&#x27;, &#x27;vikas.saxena@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-06-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-8564-d6b400d3fe27" class="">(&#x27;Mehul Shah&#x27;, &#x27;mehul.shah@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-06-10&#x27;, true),<br/>(&#x27;Hardik Joshi&#x27;, &#x27;hardik.joshi@student.com&#x27;, &#x27;Digital Marketing&#x27;, &#x27;2023-06-15&#x27;, false),<br/>(&#x27;Pranav Kulkarni&#x27;, &#x27;pranav.kulkarni@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-06-20&#x27;, true),<br/>(&#x27;Alok Tripathi&#x27;, &#x27;alok.tripathi@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-07-01&#x27;, true),<br/>(&#x27;Shubham Agarwal&#x27;, &#x27;shubham.agarwal@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-07-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-b0ae-daa2a8609fe6" class="">(&#x27;Ravi Prakash&#x27;, &#x27;ravi.prakash@student.com&#x27;, &#x27;Machine Learning&#x27;, &#x27;2023-07-10&#x27;, false),<br/>(&#x27;Karthik Nair&#x27;, &#x27;karthik.nair@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-07-15&#x27;, true),<br/>(&#x27;Siddharth Rao&#x27;, &#x27;siddharth.rao@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-07-20&#x27;, true),<br/>(&#x27;Varun Mallick&#x27;, &#x27;varun.mallick@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-08-01&#x27;, true),<br/>(&#x27;Abhishek Soni&#x27;, &#x27;abhishek.soni@student.com&#x27;, &#x27;Digital Marketing&#x27;, &#x27;2023-08-05&#x27;, false),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-aaad-f47cf5346f40" class="">(&#x27;Mohit Chawla&#x27;, &#x27;mohit.chawla@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-08-10&#x27;, true),<br/>(&#x27;Tarun Bhatia&#x27;, &#x27;tarun.bhatia@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-08-15&#x27;, true),<br/>(&#x27;Naveen Khatri&#x27;, &#x27;naveen.khatri@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-08-20&#x27;, true),<br/>(&#x27;Harsh Vardhan&#x27;, &#x27;harsh.vardhan@student.com&#x27;, &#x27;Machine Learning&#x27;, &#x27;2023-09-01&#x27;, false),<br/>(&#x27;Yogesh Solanki&#x27;, &#x27;yogesh.solanki@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-09-05&#x27;, true),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-9a4e-ca735883ee4f" class="">(&#x27;Aakash Tomar&#x27;, &#x27;aakash.tomar@student.com&#x27;, &#x27;Data Science&#x27;, &#x27;2023-09-10&#x27;, true),<br/>(&#x27;Rohit Choudhary&#x27;, &#x27;rohit.choudhary@student.com&#x27;, &#x27;Web Development&#x27;, &#x27;2023-09-15&#x27;, true),<br/>(&#x27;Gaurav Bhatt&#x27;, &#x27;gaurav.bhatt@student.com&#x27;, &#x27;Digital Marketing&#x27;, &#x27;2023-09-20&#x27;, false),<br/>(&#x27;Sameer Sheikh&#x27;, &#x27;sameer.sheikh@student.com&#x27;, &#x27;Python Programming&#x27;, &#x27;2023-10-01&#x27;, true),<br/>(&#x27;Imran Khan&#x27;, &#x27;imran.khan@student.com&#x27;, &#x27;Data Analytics&#x27;, &#x27;2023-10-05&#x27;, true);</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

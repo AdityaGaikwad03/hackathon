@@ -1,0 +1,941 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Fetch API &amp; Real APIs Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8171-a793-d7595d851c15" class="page sans"><header><h1 class="page-title" dir="auto">Fetch API &amp; Real APIs Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-bf1e-f2f584960351" class="">🧪 Assignment 1: Basic GET and Render to UI</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a2-a0a2-f8849357a6ed" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-874c-e0a82a6f23ba" class="">Fetch a list of posts from</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-9397-ee7608a9013d" class=""><code>https://jsonplaceholder.typicode.com/posts</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-8ba8-f27708a14cf1" class="">and display the first 5 posts on the page as a list with title and body.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b6-b5ba-c4e2d741b6a1" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-8150-e8ff7cb7bc5d" class="bulleted-list"><li style="list-style-type:disc">Show <code>&quot;Loading...&quot;</code> while data is being fetched.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8102-a498-df4dc3ee73d9" class="bulleted-list"><li style="list-style-type:disc">If fetch fails (offline / network), show: <code>&quot;Failed to load posts.&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8171-b0ce-f74453bedaf1" class="bulleted-list"><li style="list-style-type:disc">Don’t just <code>console.log</code>, actually update the DOM.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-b395-c95ecb8f428f" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-b233-c4943afe9c73" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;div id=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;ul id=&quot;posts&quot;&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+const statusBox = document.getElementById(&quot;status&quot;);
+const postsList = document.getElementById(&quot;posts&quot;);
+
+statusBox.textContent = &quot;Loading...&quot;;
+
+fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;)
+  .then(response =&gt; {
+    // Handle server error (404, 500, etc.)
+    if (!response.ok) {
+      throw new Error(&quot;Server error: &quot; + response.status);
+    }
+    return response.json();
+  })
+  .then(data =&gt; {
+    statusBox.textContent = &quot;&quot;; // clear loading state
+
+    const firstFive = data.slice(0, 5);
+
+    // If array is empty
+    if (firstFive.length === 0) {
+      statusBox.textContent = &quot;No posts found.&quot;;
+      return;
+    }
+
+    firstFive.forEach(post =&gt; {
+      const li = document.createElement(&quot;li&quot;);
+      li.innerHTML = `&lt;strong&gt;${post.title}&lt;/strong&gt;&lt;br&gt;${post.body}`;
+      postsList.appendChild(li);
+    });
+  })
+  .catch(error =&gt; {
+    console.error(error);
+    statusBox.textContent = &quot;Failed to load posts.&quot;;
+  });
+&lt;/script&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-8f90-c7e8e1fcb922" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-85f2-eee6cf2a876d" class="bulleted-list"><li style="list-style-type:disc"><code>fetch()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-a78b-d78bb4b9a3ff" class="bulleted-list"><li style="list-style-type:disc"><code>response.ok</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-9e5d-e764707d638f" class="bulleted-list"><li style="list-style-type:disc"><code>.json()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-b929-eb6f9dee0a31" class="bulleted-list"><li style="list-style-type:disc">loading + error UI</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-9420-e9877e9cfe1e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9547-d24f17686410" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819f-b000-fdee9fe06de3" class="">🧪 Assignment 2: Fetch User Profile by Input (GitHub API)</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8139-bbe3-f1db5ad896dd" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-8ab7-eb6d530a8a69" class="">Build a mini “GitHub User Search”:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-a52c-cafde0ac81b8" class="bulleted-list"><li style="list-style-type:disc">Input: GitHub username</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813e-9711-ce5fe7df6909" class="bulleted-list"><li style="list-style-type:disc">Button: “Search”</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-8738-cb582f1699d9" class="bulleted-list"><li style="list-style-type:disc">Show their avatar, name, followers count, and public repos.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-b2be-d47e1e340eb1" class="">Use this endpoint:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-83a7-f2bc6f6fff4e" class=""><code>https://api.github.com/users/USERNAME</code></p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-aeb7-f4b6cddd2170" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b2-a0b8-f0ce93e685f7" class="bulleted-list"><li style="list-style-type:disc">If user not found (404), show “User not found.”</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c1-a5a4-cd44db1881e7" class="bulleted-list"><li style="list-style-type:disc">During API call, show “Fetching user...”</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8112-9b36-fe672fb7d019" class="bulleted-list"><li style="list-style-type:disc">On network error, show “Network issue. Try again.”</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8171-8968-ee2d725cdb17" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813e-9a0c-fa86fd20efe8" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all"></code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-9835-ebbf3543e77c" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814b-a4af-d20271454ece" class="bulleted-list"><li style="list-style-type:disc">Dynamic endpoint <code>.../users/${user}</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8175-8449-c6afe135d0d9" class="bulleted-list"><li style="list-style-type:disc">404 handling</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-aab1-fd6faffe5d17" class="bulleted-list"><li style="list-style-type:disc">Different UI messages for different failure reasons</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-a409-f424d2a4d6de" class="bulleted-list"><li style="list-style-type:disc">Real public API</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815c-a9ea-c1cc4e3ccbf5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8179-9f37-df6c617878d4" class="">🧪 Assignment 3: Create (POST) a New Post</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8114-b8a4-f7694cb5c1ca" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-9138-fd39394755d4" class="">Create a simple form:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816a-9474-f5f215c2cff6" class="bulleted-list"><li style="list-style-type:disc">Title (text input)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-bb73-f403b2489ffc" class="bulleted-list"><li style="list-style-type:disc">Body (textarea)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c0-adf5-d87c5d2ae263" class="bulleted-list"><li style="list-style-type:disc">Submit button</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-8fb4-fa6d45c6554b" class="">When user submits, send a <strong>POST request</strong> to</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-bda2-c62d34be11cf" class=""><code>https://jsonplaceholder.typicode.com/posts</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-b49e-e144e1fbcadb" class="">You should send <code>{ title, body, userId: 1 }</code> as JSON.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-af87-c050bec68f7d" class="">Then show the response from the server on the page.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-9e35-d4d69fb9016a" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818d-a9ab-fdb873283e2b" class="bulleted-list"><li style="list-style-type:disc">Use <code>method: &quot;POST&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810c-89dc-e12d1a38c2f7" class="bulleted-list"><li style="list-style-type:disc">Send headers: <code>Content-Type: &quot;application/json&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816a-b09d-ea26a84fd660" class="bulleted-list"><li style="list-style-type:disc">Use <code>JSON.stringify(...)</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e9-afb9-d7d7a0e5e929" class="bulleted-list"><li style="list-style-type:disc">If server responds with success, show: <code>&quot;Post created with id: &lt;id&gt;&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8136-9f05-f1f49bd9b227" class="bulleted-list"><li style="list-style-type:disc">If server responds with error status, show: <code>&quot;Server error: &lt;status&gt;&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819a-9cf4-cf15796230a6" class="bulleted-list"><li style="list-style-type:disc">If network fails, show: <code>&quot;Network error&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-a13c-cf230e4ee858" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810e-b4ec-f6a4c8225fa2" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;Create Post&lt;/h2&gt;
+&lt;input id=&quot;postTitle&quot; placeholder=&quot;Title&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;textarea id=&quot;postBody&quot; placeholder=&quot;Body&quot;&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+&lt;button id=&quot;createBtn&quot;&gt;Create Post&lt;/button&gt;
+
+&lt;div id=&quot;postStatus&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    const btnCreate = document.getElementById(&quot;createBtn&quot;);
+    const statusBox = document.getElementById(&quot;postStatus&quot;);
+
+    btnCreate.addEventListener(&quot;click&quot;, () =&gt; {
+        const titleVal = document.getElementById(&quot;postTitle&quot;).value.trim();
+        const bodyVal = document.getElementById(&quot;postBody&quot;).value.trim();
+
+        if (!titleVal || !bodyVal) {
+            statusBox.textContent = &quot;Please fill all fields.&quot;;
+            return;
+        }
+
+        statusBox.textContent = &quot;Sending post...&quot;;
+
+        fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;, {
+            method: &quot;POST&quot;,
+            headers: {
+                &quot;Content-Type&quot;: &quot;application/json&quot; // telling server we send JSON
+            },
+            body: JSON.stringify({
+                title: titleVal,
+                body: bodyVal,
+                userId: 1
+            })
+        })
+            .then(res =&gt; {
+                if (!res.ok) {
+                    throw new Error(&quot;Server error: &quot; + res.status);
+                }
+                return res.json();
+            })
+            .then(data =&gt; {
+                statusBox.textContent = `Post created with id: ${data.id}`;
+            })
+            .catch(err =&gt; {
+                console.error(err);
+                if (err.message.startsWith(&quot;Server error&quot;)) {
+                    statusBox.textContent = err.message;
+                } else {
+                    statusBox.textContent = &quot;Network error&quot;;
+                }
+            });
+    });
+&lt;/script&gt;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-82fb-c7c08251284f" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8130-87d3-d2d9b20ff5e0" class="bulleted-list"><li style="list-style-type:disc">Sending data to server → POST</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-bb3f-e23db80e4889" class="bulleted-list"><li style="list-style-type:disc">Request headers</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-ba09-e0b441a2e079" class="bulleted-list"><li style="list-style-type:disc">Request body</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812d-a854-d4ea4ff4f4ce" class="bulleted-list"><li style="list-style-type:disc">Handling success and failures differently</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-b3ed-d0b14efe5c6d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-bba8-db79ab288b21" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81df-b328-f75b4b1406ea" class="">🧪 Assignment 4: Update (PUT) an Existing Post</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8164-92b9-f3128133f10b" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-876a-c6ecd438be1a" class="">You will &quot;edit&quot; a post with id <code>1</code> on JSONPlaceholder.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-a786-ec3b1ebaf9fd" class="">Create inputs:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8170-b351-e917fee8bb77" class="bulleted-list"><li style="list-style-type:disc">New title</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8127-b752-dffd91337b94" class="bulleted-list"><li style="list-style-type:disc">New body</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8117-a439-ca68b9aaaf7f" class="bulleted-list"><li style="list-style-type:disc">A button: “Update Post 1”</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-98f6-e527b79078eb" class="">When clicked:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813f-96bc-e314fa2a9019" class="bulleted-list"><li style="list-style-type:disc">Send a <strong>PUT</strong> request to<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-9c60-c40aa9dbb650" class=""><code>https://jsonplaceholder.typicode.com/posts/1</code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e1-be76-c003ff35f8e8" class="bulleted-list"><li style="list-style-type:disc">Body should be a full updated object:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8138-95ce-d43277ea91c7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">{
+  id: 1,
+  title: &quot;NEW_TITLE&quot;,
+  body: &quot;NEW_BODY&quot;,
+  userId: 1
+}
+</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-afc8-e03ac19452b5" class="">Show the updated result in the UI.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a3-8dd0-d1168597ca5c" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ef-81e2-dcfc4c5d2482" class="bulleted-list"><li style="list-style-type:disc">Use <code>method: &quot;PUT&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8169-8bd7-f042e71e03e5" class="bulleted-list"><li style="list-style-type:disc">Include headers, <code>Content-Type: &quot;application/json&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812d-9395-ec5aaccbf9bd" class="bulleted-list"><li style="list-style-type:disc">Handle server error codes and network errors like before.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-b92d-c0dfecd24607" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-8fd6-fc2f881fa703" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;Edit Post #1&lt;/h2&gt;
+&lt;input id=&quot;editTitle&quot; placeholder=&quot;New title&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;textarea id=&quot;editBody&quot; placeholder=&quot;New body&quot;&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+&lt;button id=&quot;updateBtn&quot;&gt;Update Post 1&lt;/button&gt;
+
+&lt;div id=&quot;updateStatus&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    const updateBtn = document.getElementById(&quot;updateBtn&quot;);
+    const updateStatus = document.getElementById(&quot;updateStatus&quot;);
+
+    updateBtn.addEventListener(&quot;click&quot;, () =&gt; {
+        const newTitle = document.getElementById(&quot;editTitle&quot;).value.trim();
+        const newBody = document.getElementById(&quot;editBody&quot;).value.trim();
+
+        if (!newTitle || !newBody) {
+            updateStatus.textContent = &quot;Please fill both fields.&quot;;
+            return;
+        }
+
+        updateStatus.textContent = &quot;Updating post...&quot;;
+
+        fetch(&quot;https://jsonplaceholder.typicode.com/posts/1&quot;, {
+            method: &quot;PUT&quot;,
+            headers: {
+                &quot;Content-Type&quot;: &quot;application/json&quot;
+            },
+            body: JSON.stringify({
+                id: 1,
+                title: newTitle,
+                body: newBody,
+                userId: 1
+            })
+        })
+            .then(res =&gt; {
+                if (!res.ok) {
+                    throw new Error(&quot;Server error: &quot; + res.status);
+                }
+                return res.json();
+            })
+            .then(data =&gt; {
+                updateStatus.textContent =
+                    `Updated!\nTitle: ${data.title}\nBody: ${data.body}`;
+            })
+            .catch(err =&gt; {
+                console.error(err);
+                if (err.message.startsWith(&quot;Server error&quot;)) {
+                    updateStatus.textContent = err.message;
+                } else {
+                    updateStatus.textContent = &quot;Network error.&quot;;
+                }
+            });
+    });
+&lt;/script&gt;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-813b-d053c4207304" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-968b-d1d92fd8489f" class="bulleted-list"><li style="list-style-type:disc">PUT request</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-9731-eef04087bc93" class="bulleted-list"><li style="list-style-type:disc">Full object update pattern (id, title, body, userId)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8162-966f-f266966bb933" class="bulleted-list"><li style="list-style-type:disc">Reusing same error handling structure</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-89c7-c05ce5d294a2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-854f-d226d572bec1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-8512-f196e92c99bb" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8116-ae35-c2434e549b3f" class="">🧪 Assignment 5: Delete (DELETE) a Post</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817e-9446-fb8ff0d5b768" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-ac47-fa51c3d97e1d" class="">Add a button: “Delete Post 1”.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-bad7-c8e6b58270e1" class="">When clicked:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-8beb-e488e5095fd1" class="bulleted-list"><li style="list-style-type:disc">Send a DELETE request to<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-9593-d81ed88fe098" class=""><code>https://jsonplaceholder.typicode.com/posts/1</code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8140-8d6f-ce9985b9a96b" class="bulleted-list"><li style="list-style-type:disc">If <code>response.ok</code> is true, show <code>&quot;Post deleted ✅&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e4-84fb-f68de487ecc6" class="bulleted-list"><li style="list-style-type:disc">Otherwise show <code>&quot;Delete failed (status: X)&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8120-ba13-c56781c56046" class="bulleted-list"><li style="list-style-type:disc">If network error, show <code>&quot;Network issue.&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8164-9413-c13b4694efcf" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8101-9c94-d984cf1829b1" class="bulleted-list"><li style="list-style-type:disc">Use <code>method: &quot;DELETE&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8179-b425-e4398bad6467" class="bulleted-list"><li style="list-style-type:disc">No body is required.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-90a3-cd064acba44e" class="bulleted-list"><li style="list-style-type:disc">Show result in the UI, not only console.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815f-9fbf-e37142168393" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e1-bc36-c21f8d7397c1" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;button id=&quot;delBtn&quot;&gt;Delete post 1&lt;/button&gt;
+    &lt;div id=&quot;statusDiv&quot;&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+        let delBtn = document.getElementById(&quot;delBtn&quot;);
+        let statusDiv = document.getElementById(&quot;statusDiv&quot;);
+
+        delBtn.addEventListener(&quot;click&quot;, () =&gt; {
+            status.textContent = &quot;Deleting a post...&quot;;
+
+            fetch(&quot;https://jsonplaceholder.typicode.com/posts/1&quot;, {
+                method: &quot;DELETE&quot;
+            })
+                .then((res) =&gt; {
+                    console.log(res.ok);
+                    if (!res.ok) {
+                        statusDiv.textContent = &quot;Post deleted ✅&quot;;
+                    } else {
+                        // throw new Error(&quot;error occured&quot;)
+                        statusDiv.textContent = &quot;Delete failed (status: X)&quot;
+                    }
+                })
+                .catch((err) =&gt; {
+                    statusDiv.textContent = &quot;Network issue.&quot;
+                })
+        })
+    &lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8afe-ebf2a08cd95a" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8191-98c6-d0e00f492c8f" class="bulleted-list"><li style="list-style-type:disc">DELETE request</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-81f8-d7a4f217a341" class="bulleted-list"><li style="list-style-type:disc"><code>res.ok</code> check again</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e1-bc25-cb60cbf394d7" class="bulleted-list"><li style="list-style-type:disc">Separating server failure vs network failure</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-9e53-c6fa41ea499e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-9920-eff43b3e3410" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-9d9d-dbc9b34f42d8" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817a-bef8-e75c2a9a794a" class="">🧪 Assignment 6: Show Loading State (Spinner / Message) Until Data Arrives</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d8-b6a8-da32027e32ab" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-aecd-edfaa4731aea" class="">You’re building a “Random Quote” widget using this API:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-ba13-cfbaa3f5723a" class=""><code>https://api.quotable.io/random</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-9465-c9d33effc1bd" class="">Show:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-8993-efc311531a0c" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;Loading quote...&quot;</code> while <code>fetch()</code> is in progress</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816a-9925-da3d96b88302" class="bulleted-list"><li style="list-style-type:disc">When data is received, show the quote and author</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814c-b8fa-fffba21200ee" class="bulleted-list"><li style="list-style-type:disc">If there’s any error (server or network), show <code>&quot;Could not load quote.&quot;</code></li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81dc-a5ae-fbddb8053c68" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8146-b5a5-c069f3cea7c2" class="bulleted-list"><li style="list-style-type:disc">Use DOM updates (no console-only solutions)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b0-9b3e-e3867aca5e5e" class="bulleted-list"><li style="list-style-type:disc">Use <code>response.ok</code> check</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818e-b828-e8df5d099d77" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ad-919c-ea517cabbced" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id=&quot;quoteDiv&quot;&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+        let quoteDiv = document.getElementById(&quot;quoteDiv&quot;);
+
+        fetch(&quot;https://api.quotable.io/random&quot;)
+        .then((res) =&gt; {
+            if(!res.ok) {
+                throw new Error(&quot;server error&quot;);
+            }
+            return res.json();
+        })
+        .then((data) =&gt; {
+            quoteDiv.innerHTML = `&lt;p&gt;${data.content}&lt;/p&gt;&lt;br&gt;-&lt;strong&gt;${data.author}&lt;/strong&gt;`;
+        })
+        .catch((err) =&gt; {
+            quoteDiv.textContent = &quot;Could not load quote.&quot;;
+        })
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-8437-ca74f2d414c4" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815d-b54c-c60e0fef8ec1" class="bulleted-list"><li style="list-style-type:disc">Loading state before data</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c5-ad55-c577abba8fd0" class="bulleted-list"><li style="list-style-type:disc">Clearing loading after success</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ba-8267-f4b204c37fa9" class="bulleted-list"><li style="list-style-type:disc">Fallback message on error</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-8c98-dbaa1e37c6df" class="">This is exactly what you do in dashboards / widgets / cards.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-8a26-cd4486cdbafe" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-b849-f678ffe843cc" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-9270-c541c38f66d3" class="">🧪 Assignment 7: &quot;No Results Found&quot; State</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f2-9a39-ff9e513b8cdf" class="">1. Problem</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-9a3c-e3054d0e5511" class="">Build a mini search that filters posts locally after fetching.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-9eb3-e554066233d5" class="">Steps:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-810c-b28f-cde25dfa7c5f" class="numbered-list" start="1"><li>Fetch posts from<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-920e-e2d477ffab35" class=""><code>https://jsonplaceholder.typicode.com/posts</code></p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a9-b450-e8ba1222c3e0" class="numbered-list" start="2"><li>User types a keyword in an <code>&lt;input&gt;</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c2-ba36-d208e72e4699" class="numbered-list" start="3"><li>Show only posts whose title includes that keyword.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815c-b0ef-ced2a62f5a2d" class="numbered-list" start="4"><li>If no posts match, show <code>&quot;No matching results.&quot;</code></li></ol></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8118-a887-eaaff1a845d8" class="">2. Requirements</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8144-9900-d7e444eab65c" class="bulleted-list"><li style="list-style-type:disc">Show <code>&quot;Type something to search...&quot;</code> when input is empty</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81da-8fa5-d53f72c1cb62" class="bulleted-list"><li style="list-style-type:disc">Case-insensitive match (so &quot;Test&quot; matches &quot;test&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-910b-c01743c25e40" class="bulleted-list"><li style="list-style-type:disc">Only work in the front-end (no new fetch per keypress)</li></ul></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8123-b80e-f927d5ba2ed4" class="">3. Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816d-9313-db0edf5f74df" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all"></code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-bc4f-c89400beab1a" class="">What you practiced:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-a488-fd5451445537" class="bulleted-list"><li style="list-style-type:disc">Searching/filtering already-fetched data</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814c-8a99-e043732d0ef2" class="bulleted-list"><li style="list-style-type:disc">Showing “no match” UI</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818a-8edc-d5225fe1c002" class="bulleted-list"><li style="list-style-type:disc">UX hints (“Type something…”)</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-ae33-e9b368201f80" class="">This is real-world for search bars, dropdown filters, etc.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

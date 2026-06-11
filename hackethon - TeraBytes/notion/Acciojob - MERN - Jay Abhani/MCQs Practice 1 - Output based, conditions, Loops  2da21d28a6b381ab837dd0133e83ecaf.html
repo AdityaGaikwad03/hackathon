@@ -1,0 +1,971 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>MCQs Practice 1 - Output based, conditions, Loops and Arrays</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81ab-837d-d0133e83ecaf" class="page sans"><header><h1 class="page-title" dir="auto">MCQs Practice 1 - Output based, conditions, Loops and Arrays</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8133-8c86-f0298cf62306" class="">✅ <strong>1. What will be the output of the following code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8136-b8b0-fb3f443e2d81" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(5 + &quot;5&quot;);</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-bba2-e2c7847d7a98" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-85ef-df008a2387a5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-af65-f90c24fd6421" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-897b-f4a815551464" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-b6dc-f9a9f8b9c88a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-941c-e1efe6b285fb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-83b9-ffdc707e29db" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-9e5c-f05b33e8dcc7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-b255-ffc82d35b19f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-8d20-f438ed687d71" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-970a-e884f1d19f8c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-a84d-e1a6bf0d00a6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-b9ac-f88deaa84fd9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-8fe8-efffdfe31a57" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-9c31-dbd0d7aab43b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-b6a7-dd72a7fcb86f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-9957-e0669c996a97" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-9a47-fc707be504eb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-92e1-e41b287090d0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-8cc9-db58660fa5a5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-9e73-cc4353becc91" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-8f97-d0e7a78441b9" class=""><strong>A.</strong> <code>10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-a213-f45463a021dc" class=""><strong>B.</strong> <code>55</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-bbef-f0c49db5aab8" class=""><strong>C.</strong> <code>&quot;10&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-99c1-c0e0eb9d9728" class=""><strong>D.</strong> <code>&quot;55&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-a90b-e06b68b8d2bb" class="">✅ <strong>Correct Answer:</strong> D</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-b51b-df23244170c3" class=""><strong>Explanation:</strong> <code>5 + &quot;5&quot;</code> performs string concatenation → <code>&quot;55&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818a-b538-ce12af8b116a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8111-9459-d5aa58433b44" class="">✅ <strong>2. What is the output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8161-a713-d4340073636c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;5&quot; - 2);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-a363-dfae4156264c" class=""><strong>A.</strong> <code>&quot;3&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-b165-db64b3c928bd" class=""><strong>B.</strong> <code>3</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-93dc-fc24484c38d9" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-a659-d19a1d5b2cd3" class=""><strong>D.</strong> <code>&quot;52&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-9764-eb3c87daa1de" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-8c99-fc25912f20e8" class=""><strong>Explanation:</strong> <code>&quot;5&quot;</code> is coerced to number → <code>5 - 2 = 3</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f1-8102-c7031a21dab5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8118-8509-e80adf6b74ca" class="">✅ <strong>3. What does this output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8140-90ee-c619ae5cd146" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(true + false);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-be94-e207abe3fa99" class=""><strong>A.</strong> <code>truefalse</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-9b63-dbba4cd3fbbf" class=""><strong>B.</strong> <code>1</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-bbd8-f28357149de2" class=""><strong>C.</strong> <code>0</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-a160-fa8c535fb7aa" class=""><strong>D.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-8678-c6281b13189d" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-921c-c890e6a07974" class=""><strong>Explanation:</strong> <code>true → 1</code>, <code>false → 0</code>, so <code>1 + 0 = 1</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818f-9e9f-d8853e6c0709"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-9787-f91649db7b31" class="">✅ <strong>4. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8149-a6a0-cb118acd79b5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;10&quot; * &quot;2&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-a9ff-e3e94f464643" class=""><strong>A.</strong> <code>&quot;102&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-93f3-c8509db9e5d5" class=""><strong>B.</strong> <code>20</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-97e7-d2b29072e556" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-9a14-f9bda7d3d601" class=""><strong>D.</strong> <code>10</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-b903-c30b517bc887" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a035-d957d18b35f2" class=""><strong>Explanation:</strong> <code>&quot;10&quot;</code> and <code>&quot;2&quot;</code> are both converted to numbers → <code>10 * 2 = 20</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810a-9c62-df20e9546937"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819b-87ed-d34abf7dbb9b" class="">✅ <strong>5. What will this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a4-907b-fffaebe8d295" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(null + 5);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-86c5-c7b2aa9d78ca" class=""><strong>A.</strong> <code>null5</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-88ea-e5e89f33bd88" class=""><strong>B.</strong> <code>5</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-8c40-ecde90197ef4" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-ab37-cd9f13fe8118" class=""><strong>D.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-8fd8-d5887a76c3b5" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-8c78-c4f2a817f311" class=""><strong>Explanation:</strong> <code>null</code> is treated as <code>0</code>, so <code>0 + 5 = 5</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-9b4b-dbdd62e61bb2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8134-a8e4-d4afa5e7ff66" class="">✅ <strong>6. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814c-b808-c72444435577" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(undefined + 1);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-8282-e0e0bb28c1f5" class=""><strong>A.</strong> <code>1</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-86a7-c9b6c413aa28" class=""><strong>B.</strong> <code>undefined1</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-a4d5-d068f0c2030c" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-802a-da3900dbb764" class=""><strong>D.</strong> <code>null</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-a670-f45462eb2328" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-9075-e415c143baf6" class=""><strong>Explanation:</strong> <code>undefined + 1</code> results in <code>NaN</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810c-83a0-e06a8114bcd7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812a-92dc-e0eba533fb75" class="">✅ <strong>7. What will this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cd-8d9d-de68d1028a16" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;2&quot; + 3 + 4);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-bd8a-c85e74117b9a" class=""><strong>A.</strong> <code>234</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-86dc-c193ba95f184" class=""><strong>B.</strong> <code>9</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-a42d-f5ff4e586cef" class=""><strong>C.</strong> <code>7</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-9f46-ef080d206602" class=""><strong>D.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-837e-d85d93b5c2d5" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-8a87-e787284185e5" class=""><strong>Explanation:</strong> <code>&quot;2&quot; + 3 → &quot;23&quot;</code>, then <code>&quot;23&quot; + 4 → &quot;234&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813e-9e28-fcbd6733fb71"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8117-ae03-da41d03a9170" class="">✅ <strong>8. What is the result of this?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814e-b6e7-d366941c3903" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(3 + 4 + &quot;5&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-ad42-dd68b1f63ba5" class=""><strong>A.</strong> <code>&quot;345&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-a9b4-f57aa4ac1b7f" class=""><strong>B.</strong> <code>&quot;75&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-ac95-cf64162fb6a0" class=""><strong>C.</strong> <code>75</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-8478-eb01903931b0" class=""><strong>D.</strong> <code>&quot;7 + 5&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-b127-faf2c97e7672" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-9463-c76ec2d552bc" class=""><strong>Explanation:</strong> <code>3 + 4 = 7</code>, then <code>7 + &quot;5&quot; → &quot;75&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813b-a912-f830b5582ef3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812c-8672-de1032798a89" class="">✅ <strong>9. What does this return?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815c-a9d1-fd842fa2524d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log([] + []);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-8bb1-dfc783a16d21" class=""><strong>A.</strong> <code>[]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-92c5-df4b499ead46" class=""><strong>B.</strong> <code>&quot;&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-8965-d3af1bd94403" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-981f-ec96880c57ce" class=""><strong>D.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-b37c-d9d50051958b" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-9601-cdb20eaa0294" class=""><strong>Explanation:</strong> Empty arrays are converted to empty strings → <code>&quot;&quot; + &quot;&quot; = &quot;&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8171-af66-e40e0d0fd5ee"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ab-9c2c-cbab2725413c" class="">✅ <strong>10. What is the result?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b7-9931-e7c2e7636b7e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(typeof NaN);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8726-d93959e58598" class=""><strong>A.</strong> <code>number</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-9f63-ce419e403e17" class=""><strong>B.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-a40a-e595e39a5a61" class=""><strong>C.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-9dc2-e7d3e3d65808" class=""><strong>D.</strong> <code>object</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-93d4-fcb146c44113" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-beab-fa9417b8a98e" class=""><strong>Explanation:</strong> In JavaScript, <code>NaN</code> is of type <code>&quot;number&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-8f4f-f65a9d1577b2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-b509-c2943415b438" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b6-ab4d-ce3f8659bcb0" class="">✅ <strong>11. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8153-b28c-f44e2a1ac07e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;5&quot; - &quot;2&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-b10b-ff70e3eecad1" class=""><strong>A.</strong> <code>&quot;3&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-9bea-e9e15a262468" class=""><strong>B.</strong> <code>3</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-918a-df55e037d4c3" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-8de4-d2db44a3acfd" class=""><strong>D.</strong> <code>52</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-b618-df2ec1291e32" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-a7cd-c869b686a8d0" class=""><strong>Explanation:</strong> Both strings are converted to numbers → <code>5 - 2 = 3</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8112-bdbf-d377e4c3a87c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8180-926c-f230481bac82" class="">✅ <strong>12. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81dc-afed-f28601bdc52b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;10&quot; / 2);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-b580-cdedc84dc61f" class=""><strong>A.</strong> <code>5</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-aed4-ca8d50730130" class=""><strong>B.</strong> <code>&quot;102&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-93c0-fd83c69d1246" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-bc3f-e545f981a85c" class=""><strong>D.</strong> <code>&quot;5&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8ce6-cc0fc7ca3a08" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-868e-fe081ba99b98" class=""><strong>Explanation:</strong> <code>&quot;10&quot;</code> is coerced to number → <code>10 / 2 = 5</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-9618-e9ea41359265"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e8-b17f-d736ca3adcc4" class="">✅ <strong>13. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8118-b6ba-fccfcf795a8b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;hello&quot; * 2);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-90a8-ec8a1a95ba0c" class=""><strong>A.</strong> <code>hellohello</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-a72d-f4d2c56098e1" class=""><strong>B.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9e81-f826cbb6f69f" class=""><strong>C.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-bd88-c7f6245e1ead" class=""><strong>D.</strong> <code>hello2</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-944a-ebbab1ab75b6" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-a21a-cb3bd9ef3261" class=""><strong>Explanation:</strong> <code>&quot;hello&quot;</code> cannot be coerced to number → <code>NaN</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8134-b82c-dcf6c3821b1d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c7-8801-ec5d1f2f13d0" class="">✅ <strong>14. What will be logged?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a3-86e6-ee9eb4521c1d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log([] + {});
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-8386-fd594e64e8c2" class=""><strong>A.</strong> <code>[object Object]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-bb75-d87e314cb430" class=""><strong>B.</strong> <code>{}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-9820-f851df3b2d73" class=""><strong>C.</strong> <code>[]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-a043-d81ec0c7df26" class=""><strong>D.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-8c04-d58257ed6865" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-b9c8-efd4550dfe3c" class=""><strong>Explanation:</strong> <code>[] → &quot;&quot;</code>, <code>{}</code> → <code>&quot;[object Object]&quot;</code> → <code>&quot;&quot; + &quot;[object Object]&quot; = &quot;[object Object]&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8192-80b6-cc41486af030"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8195-8a62-ce4b0ac2e04c" class="">✅ <strong>15. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-8e5d-dd27b8a6b222" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log({} + []);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-8687-cdcc248e7dec" class=""><strong>A.</strong> <code>&quot;[object Object]&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-8074-f1029783b189" class=""><strong>B.</strong> <code>{}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-ae4b-f18e2c272b99" class=""><strong>C.</strong> <code>0</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-bb2a-f4c933f7439f" class=""><strong>D.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-964f-c3108dc07e22" class="">✅ <strong>Correct Answer:</strong> D</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-ad9d-dfff4dfc19a6" class=""><strong>Explanation:</strong> When <code>{}</code> is parsed as a block and not an object, it leads to <code>NaN</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8121-81b0-cdc60158ad4f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-bb4a-c57c2fe42039" class="">✅ <strong>16. What does this return?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ba-a3ef-cde77c830d0a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(typeof null);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-bfd2-c101c1d1ca7a" class=""><strong>A.</strong> <code>object</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-8b7d-ffc0ef27a4c8" class=""><strong>B.</strong> <code>null</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-b35e-c5b158abb9b0" class=""><strong>C.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-b55b-e71c74ad6aff" class=""><strong>D.</strong> <code>boolean</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-800f-dedfd28ed298" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-a8c8-debf7db4bc7f" class=""><strong>Explanation:</strong> It&#x27;s a known JavaScript quirk — <code>typeof null === &quot;object&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812b-9a91-fb1c828726e6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-9ee5-c8f6717876e9" class="">✅ <strong>17. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814f-a962-e46cf9ae91d6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(&quot;5&quot; + 2 - 1);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-801d-c3240a34e155" class=""><strong>A.</strong> <code>521</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-9034-ec35990f244b" class=""><strong>B.</strong> <code>51</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-99ed-f75c96e260a8" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-a853-f4eba90a70aa" class=""><strong>D.</strong> <code>None of the above</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-a4d7-ced8b072152f" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-93ab-d4dff7c932fb" class=""><strong>Explanation:</strong> <code>&quot;5&quot; + 2 → &quot;52&quot;</code> → <code>&quot;52&quot; - 1 = 51&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8178-87e7-ce2c5aeb02ca"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-852b-fc2f2a920e7a" class="">✅ <strong>18. What is printed here?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8130-ad7b-ef42af161c1c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(typeof typeof 1);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-9feb-f6e1e9dde78e" class=""><strong>A.</strong> <code>number</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-b792-d3acd43e4089" class=""><strong>B.</strong> <code>typeof</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-84e6-db2d648bd949" class=""><strong>C.</strong> <code>string</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-9b78-f7d60a928e13" class=""><strong>D.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-8bfb-e8613b4b013e" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-a231-d2f92ada991b" class=""><strong>Explanation:</strong> <code>typeof 1 → &quot;number&quot;</code>, then <code>typeof &quot;number&quot; → &quot;string&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819f-9467-cd621a2662be"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8178-8c78-f9af1679f2c6" class="">✅ <strong>19. Output of this?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812b-9e5f-fbb85ea8ee2f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(1 + true + &quot;2&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-a863-d3aeb5c76058" class=""><strong>A.</strong> <code>12</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-8acb-d281af217cce" class=""><strong>B.</strong> <code>22</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-bcca-fd2cd9e7771a" class=""><strong>C.</strong> <code>&quot;22&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a1ee-ed951c14d60c" class=""><strong>D.</strong> <code>3</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-9229-f755c4ccbbba" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-b133-e43e6a0c2ccf" class=""><strong>Explanation:</strong> <code>1 + true → 2</code>, then <code>2 + &quot;2&quot; = &quot;22&quot;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8196-ba55-e0b65eecd5b8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8189-b96a-f3ad45001fc4" class="">✅ <strong>20. What is the result?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a0-b81d-c6816cab5f7f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">console.log(false == 0);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-b31a-e910fea3b16b" class=""><strong>A.</strong> <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-9674-da12c1d9bb00" class=""><strong>B.</strong> <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b9b8-ca2fe939b09b" class=""><strong>C.</strong> <code>NaN</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-96ae-f0fdc2f481bb" class=""><strong>D.</strong> <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-bb03-cd2921ce2936" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-9ef1-d440966cfba9" class=""><strong>Explanation:</strong> Loose equality (<code>==</code>) coerces types → <code>false == 0</code> is <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-823e-f0b63c078e9e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811e-b50d-f461d6ea1ad6" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8191-a015-e24478aad2dd" class="">✅ <strong>21. What will be the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ee-a9b5-f3648227ef14" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (&quot;0&quot;) {
+  console.log(&quot;Yes&quot;);
+} else {
+  console.log(&quot;No&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-8637-eb2c0de6271e" class=""><strong>A.</strong> Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8ba6-c0f7917cf7b0" class=""><strong>B.</strong> No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-834f-efb3eca42b22" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-8499-e5ba354b03ff" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-ae2e-f100314a55ce" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-b51b-e9080e8e9d08" class=""><strong>Explanation:</strong> Non-empty strings (even <code>&quot;0&quot;</code>) are truthy → <code>if</code> block runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8162-a768-d17a6fe3bef0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816c-b525-da463323fa2c" class="">✅ <strong>22. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8114-a4a3-d82559b98754" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (null || undefined) {
+  console.log(&quot;One is true&quot;);
+} else {
+  console.log(&quot;Both false&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-9a57-c286aefb8a9a" class=""><strong>A.</strong> One is true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-8960-e3d7569f0704" class=""><strong>B.</strong> Both false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-ac97-cba0dcf3e229" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-8667-fa8ad294d0e1" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-80a4-c2d65e652cbd" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-81d4-e537037ec6b0" class=""><strong>Explanation:</strong> Both <code>null</code> and <code>undefined</code> are falsy → <code>else</code> block runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816b-9273-d4982d51814b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c4-8739-c7ee5e60e43c" class="">✅ <strong>23. What will this log?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8101-819b-f60f259b412d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = &quot;&quot;;
+if (x == false) {
+  console.log(&quot;Loose true&quot;);
+} else {
+  console.log(&quot;Loose false&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-9815-fc0b23f279d6" class=""><strong>A.</strong> Loose true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-acf3-ebcda33dc1f1" class=""><strong>B.</strong> Loose false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-ac17-cfbe5983ab89" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-ac51-eee2eab30b4d" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-a3f2-ed29afab880e" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-9eda-d54c0a5771f8" class=""><strong>Explanation:</strong> <code>&quot;&quot; == false</code> is <code>true</code> due to coercion.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-9cc1-e3837cad5cd5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a0-924f-d3e0b08ca441" class="">✅ <strong>24. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a3-8e35-f2892ebf6157" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (NaN) {
+  console.log(&quot;NaN is true&quot;);
+} else {
+  console.log(&quot;NaN is false&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-b41c-ea176128c938" class=""><strong>A.</strong> NaN is true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-baa5-d1be5bc81c32" class=""><strong>B.</strong> NaN is false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-a879-ddac88d35f65" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-9053-fe86b6b997ff" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-9367-e346a3a5c375" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-bee0-d4104ffc640f" class=""><strong>Explanation:</strong> <code>NaN</code> is falsy → <code>else</code> block runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8107-9999-eb75e656130e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8130-bf84-f7be4ffc6622" class="">✅ <strong>25. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e4-b03a-d01f22dc3f47" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let value = &quot;false&quot;;
+if (value) {
+  console.log(&quot;It’s true&quot;);
+} else {
+  console.log(&quot;It’s false&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-81ca-dad21dd2a960" class=""><strong>A.</strong> It’s true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-8a23-e75c4b123157" class=""><strong>B.</strong> It’s false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-a8f4-ed0c7243e7f4" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-9286-ccf2a1edb413" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-b3d6-d3bdadebcf19" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-9959-c13f87b5f8a3" class=""><strong>Explanation:</strong> <code>&quot;false&quot;</code> is a non-empty string → truthy.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8135-ba9d-ca50aab03c3d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8199-be4d-d696802d9245" class="">✅ <strong>26. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815b-82d2-e13ab83b3428" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if ([] == false) {
+  console.log(&quot;Equal&quot;);
+} else {
+  console.log(&quot;Not Equal&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-a3d4-f472874cd3d2" class=""><strong>A.</strong> Equal</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-97ad-d603960c7f47" class=""><strong>B.</strong> Not Equal</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-bdfa-c5b61f311ff6" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-925c-e12de782371d" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-962a-d48e113eefda" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-a2a8-e2a555212aa9" class=""><strong>Explanation:</strong> <code>[] == false</code> → <code>[] → &quot;&quot; → 0</code>, <code>false → 0</code> → <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8146-8ccc-cdc40167da65"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812e-87f2-cde1e189981f" class="">✅ <strong>27. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81df-b28c-ceb823269423" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if ({} == false) {
+  console.log(&quot;Yes&quot;);
+} else {
+  console.log(&quot;No&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-93cc-e90ff8b0a12a" class=""><strong>A.</strong> Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-9ea9-eee8787393ac" class=""><strong>B.</strong> No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-906d-f21b9876e87b" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-acab-eab462c12eb6" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-aa75-d71af62102e5" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-a713-faad05054b15" class=""><strong>Explanation:</strong> <code>{}</code> is not loosely equal to <code>false</code> → comparison fails.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dd-8321-dcd017332aaa"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ec-84a7-dafc9be2bc90" class="">✅ <strong>28. Output of this block?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f3-b9b6-fb0eef8a22ed" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = &quot;5&quot;;
+if (a === 5) {
+  console.log(&quot;Strict Match&quot;);
+} else {
+  console.log(&quot;No Match&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-a22f-fd728ad74ee6" class=""><strong>A.</strong> Strict Match</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-8614-f7f53e432b04" class=""><strong>B.</strong> No Match</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-be19-d3190e38e537" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-8a95-f4e522161aa7" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-a6a9-d0ad815709b1" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-b5bd-f2da4d8870d7" class=""><strong>Explanation:</strong> <code>&quot;5&quot;</code> is string, <code>5</code> is number → strict equality fails.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8153-a61d-ffb8563b4245"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8158-8852-d12d78e762ac" class="">✅ <strong>29. What does this show?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8126-bdd8-dc0aba5131ee" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 0;
+if (x || &quot;hello&quot;) {
+  console.log(&quot;Entered&quot;);
+} else {
+  console.log(&quot;Skipped&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-996f-e8b00ece68aa" class=""><strong>A.</strong> Entered</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-acf0-ec3a4c4407d8" class=""><strong>B.</strong> Skipped</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-b0a9-f4cb8a56bcbc" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-b5fb-e7a3425e6fb4" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-998c-f527f65159a3" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-a65d-d15fcfe86027" class=""><strong>Explanation:</strong> <code>0 || &quot;hello&quot;</code> → <code>&quot;hello&quot;</code> → truthy → <code>if</code> runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8173-b199-c812955d513d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cb-bbe1-feb10bfc22ba" class="">✅ <strong>30. What is the output here?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ff-9538-db314fae2230" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let val = !!&quot;&quot;;
+if (val) {
+  console.log(&quot;Truthy&quot;);
+} else {
+  console.log(&quot;Falsy&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-8a66-fc09df1ee126" class=""><strong>A.</strong> Truthy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-bb55-d337472a5fb3" class=""><strong>B.</strong> Falsy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-980c-ce8afe974ab2" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-b754-fd76524d0fc2" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-9c30-c158e6eee593" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-84e4-e01a2573081b" class=""><strong>Explanation:</strong> <code>!!&quot;&quot;</code> → <code>false</code>, since empty string is falsy.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-83ad-ce4346868b3e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-9028-fe16f598fda6" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-9542-ccd70f0fccbe" class="">✅ <strong>31. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f7-8daa-cf91b46c0fdd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (0 &amp;&amp; 1) {
+  console.log(&quot;Yes&quot;);
+} else {
+  console.log(&quot;No&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-907d-e65a16e9e7da" class=""><strong>A.</strong> Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-a82f-e8d5fa1349ae" class=""><strong>B.</strong> No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-9dc1-e982cd9ef850" class=""><strong>C.</strong> 1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-aec8-dd77a4bd36f3" class=""><strong>D.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-b349-f114e826fb4d" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-ade5-c71ab72de3be" class=""><strong>Explanation:</strong> <code>0 &amp;&amp; 1 → 0</code> (falsy) → <code>else</code> block runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8175-9de4-e204fa43bc97"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d9-b5aa-f23255892b1d" class="">✅ <strong>32. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8148-8874-dae815c5abb7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (1 &amp;&amp; &quot;hello&quot;) {
+  console.log(&quot;Go&quot;);
+} else {
+  console.log(&quot;Stop&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-8d72-c754b881281a" class=""><strong>A.</strong> Go</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-be60-f1dceb2fb2c0" class=""><strong>B.</strong> Stop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-a4a7-ec43fe24b627" class=""><strong>C.</strong> 1hello</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-b89c-d6b6c5634337" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-8ac5-c2567b8a051d" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-8b4a-c03f1d6411b9" class=""><strong>Explanation:</strong> Both <code>1</code> and <code>&quot;hello&quot;</code> are truthy → <code>if</code> condition is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811c-9008-d1a470ffc9f4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-8d08-cab0f4053af9" class="">✅ <strong>33. What is the output here?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e8-8033-d47c7c420e8e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 5;
+if (x &gt; 2 &amp;&amp; x &lt; 10) {
+  console.log(&quot;In range&quot;);
+} else {
+  console.log(&quot;Out of range&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-8f61-e27bb4f872d5" class=""><strong>A.</strong> In range</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-94cc-d8ff153917ee" class=""><strong>B.</strong> Out of range</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-92f3-e81b2eef138b" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-a543-ef1b7884e642" class=""><strong>D.</strong> false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-bc10-e8822533e6c4" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-84f7-e1bb1f64edd9" class=""><strong>Explanation:</strong> <code>5 &gt; 2 &amp;&amp; 5 &lt; 10</code> → <code>true</code> → enters <code>if</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814e-9a85-e3b26f5357dc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d7-9d70-dd0cfa698489" class="">✅ <strong>34. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8141-8f37-df995e233473" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = false;
+if (!x) {
+  console.log(&quot;Not false&quot;);
+} else {
+  console.log(&quot;Still false&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-8b1f-d5a955444640" class=""><strong>A.</strong> Not false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-bf2e-e40159d4b59a" class=""><strong>B.</strong> Still false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-a8d9-c5f15877d04f" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-83b5-dee67c04d557" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-8668-f12770fab9e9" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-b363-d1fc1c5ae878" class=""><strong>Explanation:</strong> <code>!false → true</code> → <code>if</code> runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8177-87a3-ef39a634f2b6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8125-b23e-eb4d167d7d76" class="">✅ <strong>35. Output of this?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8126-ad7a-f8f00fbf997e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (&quot;&quot; || 0 || null) {
+  console.log(&quot;Truthy&quot;);
+} else {
+  console.log(&quot;Falsy&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-b80a-dc9be55c2e36" class=""><strong>A.</strong> Truthy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-bd10-df77e268ce4d" class=""><strong>B.</strong> Falsy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-b2f7-ed1e2a684bb4" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-b47f-dde627d7d54a" class=""><strong>D.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-80be-e2f1aa6c3e91" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-b44e-d25bfec48708" class=""><strong>Explanation:</strong> All are falsy → <code>else</code> block runs.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f2-bf55-e6217fe8b8af"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-93cd-f2596f12bf0a" class="">✅ <strong>36. What is the result?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a0-89da-eab60e9db104" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = false;
+if (a == &quot;false&quot;) {
+  console.log(&quot;Equal&quot;);
+} else {
+  console.log(&quot;Not Equal&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-962e-c8f98be3ea04" class=""><strong>A.</strong> Equal</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-93db-fb4a29b56770" class=""><strong>B.</strong> Not Equal</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-a697-c8f2146a5d84" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-afb9-d299c0975f62" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-b15b-d7b4a147b95a" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-8de4-d3a5f6ce04ca" class=""><strong>Explanation:</strong> <code>false == &quot;false&quot;</code> → <code>false</code> (no coercion match)</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-86e7-e1d2befd5d4e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-9ed5-f134bb3846ac" class="">✅ <strong>37. What does this return?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8141-9dd0-e8940f887688" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (Infinity) {
+  console.log(&quot;Endless&quot;);
+} else {
+  console.log(&quot;Finite&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-a3b4-cec0e20912a9" class=""><strong>A.</strong> Endless</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-84f0-f9ce40b0caf3" class=""><strong>B.</strong> Finite</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-9283-c8a1c5d3d8a6" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-b6c2-dd027a0b1a43" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-add1-e060d9757c3c" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-917d-ff11e5a347ac" class=""><strong>Explanation:</strong> <code>Infinity</code> is a truthy value.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-94b6-eef1e2698f21"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a0-81b9-e49e0e7c379a" class="">✅ <strong>38. What will be the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-b2d7-f03c5d8ad3e9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = &quot; &quot;;
+if (x) {
+  console.log(&quot;Space is truthy&quot;);
+} else {
+  console.log(&quot;Space is falsy&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-b2d0-e8492b6b80cb" class=""><strong>A.</strong> Space is truthy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-9b4a-c93c09069c85" class=""><strong>B.</strong> Space is falsy</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-9bc4-df682fb5efb7" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-85b9-ff0f86769896" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a267-e79f9f47d7f8" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-ac5f-df17c5fe9101" class=""><strong>Explanation:</strong> <code>&quot; &quot;</code> (space character) is a non-empty string → truthy.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-874b-ddf8a8cdda69"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815e-9751-ed9d023b4e6e" class="">✅ <strong>39. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811c-9d16-e2878f90148c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">if (false || true &amp;&amp; false) {
+  console.log(&quot;Yes&quot;);
+} else {
+  console.log(&quot;No&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-8984-cfdc01cf12fa" class=""><strong>A.</strong> Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-beec-e6322b5d9f7e" class=""><strong>B.</strong> No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-a53f-d34c89777c60" class=""><strong>C.</strong> true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-8fe2-ded6ec2a944b" class=""><strong>D.</strong> false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-bb68-eefa66eba2f0" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-a42b-c4a1bcdce21a" class=""><strong>Explanation:</strong> <code>true &amp;&amp; false → false</code>, then <code>false || false → false</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812d-a445-fadd34f050cf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e0-89e5-f7742c41b458" class="">✅ <strong>40. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8121-8988-dd756b29887d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let x = 0;
+if (!!x) {
+  console.log(&quot;True&quot;);
+} else {
+  console.log(&quot;False&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-a456-fc5cb8c6084d" class=""><strong>A.</strong> True</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-a002-f3b73067863f" class=""><strong>B.</strong> False</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-90ae-c92b6736a61f" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-8389-e4a80e7dd7a0" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-b266-efcc58c2496f" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-8dbc-eec247f62c28" class=""><strong>Explanation:</strong> <code>!!0 → false</code> → <code>else</code> block runs.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-87c2-cf3a7c9d6519" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-bf45-dffe1082fd7a" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-996e-fdc6dd8061f2" class="">✅ <strong>41. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8101-9d44-ff99625a4cf2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 100);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-b4ed-d55f91cdbb09" class=""><strong>A.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-848a-de3f0f503860" class=""><strong>B.</strong> 3 3 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-97c5-cd27c669c1c9" class=""><strong>C.</strong> 0 0 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-8599-e6c5b91b210d" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-a4f2-cc9954731d09" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-b023-d058c56d02e7" class=""><strong>Explanation:</strong> <code>let</code> has block scope, so each <code>i</code> is preserved in <code>setTimeout</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819b-9698-ce16f4f15768"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812d-a856-fa4484706de9" class="">✅ <strong>42. What will this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cc-9f4b-c54895c34170" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 100);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-b1dd-c6f0795b57e7" class=""><strong>A.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-9a19-cb3d2b421ea7" class=""><strong>B.</strong> 2 2 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-a01a-f779c945f23a" class=""><strong>C.</strong> 3 3 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-81df-cf9f28fc29fd" class=""><strong>D.</strong> 0 0 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-9b2a-e3af2af9848c" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-9ad1-d608cf72672d" class=""><strong>Explanation:</strong> <code>var</code> is function-scoped, so all <code>console.log(i)</code> run after loop ends → <code>i = 3</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ea-92f3-d653324c763b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-9869-d1268440900c" class="">✅ <strong>43. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ca-8271-d75d74ae7779" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let count = 0;
+while (count &lt; 3) {
+  console.log(count++);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-8257-dda88a1ed3c5" class=""><strong>A.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-97a8-d8c25cc96354" class=""><strong>B.</strong> 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-b7b3-f053898968c4" class=""><strong>C.</strong> 0 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-92a5-c7299ed9e87d" class=""><strong>D.</strong> Infinite loop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-a95b-c69c8a506afc" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-8a0d-cf7632177f56" class=""><strong>Explanation:</strong> <code>count++</code> prints first, then increments → logs 0, 1, 2</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ff-bc2c-e1ac0f85c343"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b1-8729-c0f804803470" class="">✅ <strong>44. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811d-a298-df9677c04af7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; 5; i++) {
+  if (i === 3) break;
+  console.log(i);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-96a3-e0e1dedc9df6" class=""><strong>A.</strong> 0 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-8127-d9e760b3738d" class=""><strong>B.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-a388-d9fb515b1ef3" class=""><strong>C.</strong> 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-9293-ea19ae9bc83c" class=""><strong>D.</strong> 0 1 2 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-ab43-c3b5cea432b4" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a9f7-d09fd0cd0e7b" class=""><strong>Explanation:</strong> Loop breaks when <code>i === 3</code> → doesn’t print 3</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811a-927a-c45c40141e9b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8194-a971-ce92c1d20ac8" class="">✅ <strong>45. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810f-bafb-f5020cc21ce0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; 5; i++) {
+  if (i % 2 === 0) continue;
+  console.log(i);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-9cec-ffccbac662da" class=""><strong>A.</strong> 1 2 3 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-8b4c-e229128cc892" class=""><strong>B.</strong> 0 2 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b76b-fdd52e97b28a" class=""><strong>C.</strong> 1 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9371-f22174813114" class=""><strong>D.</strong> 0 1 2 3 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-81f5-d15224cbe49c" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-9e83-dc823be6a9b5" class=""><strong>Explanation:</strong> <code>continue</code> skips even numbers → logs only 1 and 3</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-a205-f652b934bd6e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-abc4-d079f72cb6fa" class="">✅ <strong>46. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8179-afcc-d592c3feceef" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let i = 0;
+do {
+  console.log(i);
+  i++;
+} while (i &lt; 3);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-b3fd-d020c7123fad" class=""><strong>A.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-91bb-e34e98417787" class=""><strong>B.</strong> 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-b11e-eeb09abc037f" class=""><strong>C.</strong> 0 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-90ea-d4f40d0a3695" class=""><strong>D.</strong> Infinite loop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-ac07-da02d354f602" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-8085-c4a858a34353" class=""><strong>Explanation:</strong> <code>do...while</code> runs first then checks → logs 0, 1, 2</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ac-b4fd-fb2e06babb38"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8196-a2e4-c279138e3500" class="">✅ <strong>47. What will be printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a9-83d0-e61619f099ba" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let sum = 0;
+for (let i = 1; i &lt;= 5; i++) {
+  if (i === 3) continue;
+  sum += i;
+}
+console.log(sum);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-8479-e53b0b3b7bcb" class=""><strong>A.</strong> 15</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-bdc1-f581ad250d93" class=""><strong>B.</strong> 12</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-81ac-ff89382e784c" class=""><strong>C.</strong> 10</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-b8e0-dd1f3b4c2c28" class=""><strong>D.</strong> 9</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-93e1-f511df309ea8" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-9f22-d965ff3c77d3" class=""><strong>Explanation:</strong> Skips 3 → sum = 1 + 2 + 4 + 5 = <strong>12</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-8ac3-f8ec61b2084c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8108-8fce-cfc23fcabdfd" class="">✅ <strong>48. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ac-8552-dae85b674d04" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; 2; i++) {
+  for (let j = 0; j &lt; 2; j++) {
+    console.log(i + &quot;,&quot; + j);
+  }
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-8fb9-db8c21f69c53" class=""><strong>A.</strong> 0,0 1,1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-a553-d659f36f6631" class=""><strong>B.</strong> 0,0 0,1 1,0 1,1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-9248-d6d67c2166a1" class=""><strong>C.</strong> 1,0 1,1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-bd1c-ffeec6a9d1f9" class=""><strong>D.</strong> 0,1 1,0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-b914-e7e33a114a7b" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-b5f9-f855a5d9e3f7" class=""><strong>Explanation:</strong> Nested loop runs 4 times → all (i, j) combinations</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a2-9207-fecf57b6e63a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e1-a41d-dc08a1a253aa" class="">✅ <strong>49. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b0-ada3-ccb2c8188387" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for (let i = 5; i &gt; 0; i -= 2) {
+  console.log(i);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-95f3-eea490e58e3e" class=""><strong>A.</strong> 5 4 3 2 1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-8f68-de4c42e3274f" class=""><strong>B.</strong> 5 3 1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-a9a1-c147c9546450" class=""><strong>C.</strong> 4 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-bc1f-db58a3ed392c" class=""><strong>D.</strong> 5 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-bd03-f71987bf4528" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-927a-fc66715d5f2f" class=""><strong>Explanation:</strong> Decrements by 2 → logs 5, 3, 1</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814c-abeb-c400e0e9e70c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8185-8e92-ea1bd2b0f7ac" class="">✅ <strong>50. What will this code print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-a1fc-c5ec809a1dd1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let i = 0;
+while (i++ &lt; 3) {
+  console.log(i);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-b031-fa5a0004e3c3" class=""><strong>A.</strong> 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-addb-e32313c4b75d" class=""><strong>B.</strong> 0 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-9978-c7c091a1ca1a" class=""><strong>C.</strong> 1 2 3 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-9510-e3e030ed62ad" class=""><strong>D.</strong> 0 1 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-ad49-f5bb83c5e9f7" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-9963-c07064335425" class=""><strong>Explanation:</strong> <code>i++ &lt; 3</code> → compare before increment, but log after → prints 1, 2, 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-b48e-f91cc57bb7fa" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-b6de-ff09fa4ea5aa" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8138-8e32-d66b424fc103" class="">✅ <strong>51. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817a-b2f8-deb777775a00" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr[5] = 6;
+console.log(arr.length);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-abdd-f6394a701c88" class=""><strong>A.</strong> 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-83dc-f09d68704570" class=""><strong>B.</strong> 5</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-9eec-e0d0aeec357c" class=""><strong>C.</strong> 6</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-bafc-ee052321aeee" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-a7cf-d34d171c9082" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-b722-df84babc6f51" class=""><strong>Explanation:</strong> JavaScript arrays are dynamic. <code>arr[5] = 6</code> creates undefined holes → length becomes 6.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a0-87cf-d58d118037bc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cc-93dc-fc3fcd773fd2" class="">✅ <strong>52. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b5-94e2-d959ce51f592" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [10, 20, 30];
+console.log(arr[3]);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-9b64-c63821670152" class=""><strong>A.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-a489-e3dbbe814b63" class=""><strong>B.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-94b7-d1fc5ece7f24" class=""><strong>C.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b789-c52063c8ff45" class=""><strong>D.</strong> null</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-b323-e02b16cbfa32" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-a3f1-ecdfda48664f" class=""><strong>Explanation:</strong> Accessing out-of-bounds index gives <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811c-8ab3-ee599b3e0b62"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ec-a37f-dcdd6d557085" class="">✅ <strong>53. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8110-ad54-c89f7b7ce58d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr.length = 0;
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-9609-e8fd1ba28f86" class=""><strong>A.</strong> [1, 2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-93fa-e74e0442039d" class=""><strong>B.</strong> []</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-85e4-f0d07ea3f4e1" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-9039-e317adf9ec9a" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-a15d-f5f65645b07c" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-8ffb-fdfe8349cda1" class=""><strong>Explanation:</strong> Setting length to 0 clears the array.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-b9d3-ed13c4308525"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ae-b26a-c869ce7ce879" class="">✅ <strong>54. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-a04f-fcc501fcd5ae" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+console.log(arr.splice(1, 1));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-ad7c-cdafdb456e87" class=""><strong>A.</strong> [1]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-bdfa-ef4303bd8b84" class=""><strong>B.</strong> [2]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-83cf-e799b0418af2" class=""><strong>C.</strong> [3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-902c-e459047bda13" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-9114-cd16c749dbfd" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-8f2d-deff62ead062" class=""><strong>Explanation:</strong> <code>splice(1, 1)</code> removes 1 element at index 1 → [2]</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-a322-d726bc7886e3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8111-bd42-deac340b31a7" class="">✅ <strong>55. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81de-806e-e477d03cb431" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2];
+arr.push(arr);
+console.log(arr.length);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-b7a4-f4eeef8a623d" class=""><strong>A.</strong> 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-ad30-d97431d4d9c2" class=""><strong>B.</strong> 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-b60d-fba9d0fcd836" class=""><strong>C.</strong> 4</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-8123-d63f9bb3cb1d" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-96c3-efcb9eee3ef4" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-a49d-c60664bd4d45" class=""><strong>Explanation:</strong> Pushing <code>arr</code> into itself makes it self-referencing → still counts as 1 element.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8139-b7bd-ead7b9bc982d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816a-bbff-feeb61c84e45" class="">✅ <strong>56. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8104-9e44-f771d6799a81" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+let result = arr.map(x =&gt; {
+  if (x % 2 === 0) return;
+  else return x * 2;
+});
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-ad65-d508fc5a6fbf" class=""><strong>A.</strong> [2, undefined, 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-9d79-ce762a38db36" class=""><strong>B.</strong> [2, null, 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-ba23-ed9cf139aff1" class=""><strong>C.</strong> [2, 0, 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-b026-f1fb3e713f45" class=""><strong>D.</strong> [2, , 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-ad3d-c8e4499bb5bd" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-961e-f82ead7ebdac" class=""><strong>Explanation:</strong> <code>.map()</code> returns <code>undefined</code> if <code>return</code> is empty → for even number 2.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c8-af6a-eca6c3857407"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8111-8abd-d5825cb30455" class="">✅ <strong>57. Output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8168-af17-f1448b66b809" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr[10] = 99;
+console.log(arr[6]);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-8ef8-f5e059de02fa" class=""><strong>A.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9199-d6f8676b5731" class=""><strong>B.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-87aa-e2ec363979c9" class=""><strong>C.</strong> null</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b318-fb29b1aa6995" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-9f1b-c616e65985db" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-ba33-e2e81b62208f" class=""><strong>Explanation:</strong> Intermediate values (index 3 to 9) are <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c4-b462-d8c030f64082"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8194-93e1-cd9995dab76d" class="">✅ <strong>58. What will this log?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819f-be4f-c8e9c5527f98" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [4, 5, 6];
+console.log(arr.pop(), arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-b62c-d5ee51b69fb6" class=""><strong>A.</strong> 6 [4, 5]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-aae6-f5df3e0857bb" class=""><strong>B.</strong> 4 [5, 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-b812-c32d27265323" class=""><strong>C.</strong> 5 [4, 6]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-b755-d32546f4908d" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-8c7b-f79aad4911cb" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-ac11-cd0362979036" class=""><strong>Explanation:</strong> <code>.pop()</code> removes and returns the last element (6).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fc-b530-d7a27e2c08d9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ed-b106-ed077ca48df9" class="">✅ <strong>59. What is printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8144-8b74-f7f780154b4b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = new Array(3);
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-9239-ec8d09b47b1f" class=""><strong>A.</strong> [undefined, undefined, undefined]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-8c60-f97b4350f628" class=""><strong>B.</strong> [null, null, null]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a4d0-da8324d536ef" class=""><strong>C.</strong> [empty × 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-b01f-dab8f26d45cd" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-8273-fb5fa10483b1" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-9f4c-c59dc17c8317" class=""><strong>Explanation:</strong> <code>new Array(3)</code> creates an empty array of length 3 (with empty slots).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-803c-e71df27dd6ca"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817c-bbeb-e6ca91a11f92" class="">✅ <strong>60. Output of this code?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816c-aa6f-c874e93e021b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr.length = 5;
+console.log(arr[4]);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-94c8-cd42d11895be" class=""><strong>A.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-9bbe-c0fe0504379f" class=""><strong>B.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-b489-c75a75449afb" class=""><strong>C.</strong> null</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-aa99-c59c8f89ff9b" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-93a1-c3ac2bb714aa" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-b657-ed27dfad3e64" class=""><strong>Explanation:</strong> Length increased, new slots are <code>undefined</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-b902-c931cbd9a3e1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-a2ba-fca87e16a93e" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81dc-b7f0-e987f0a98765" class="">✅ <strong>61. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819e-81fa-e18193e3d6c9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+let copy = arr;
+copy.push(4);
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-9d8a-eb400a6ee34c" class=""><strong>A.</strong> [1, 2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-9195-dcafec0eb002" class=""><strong>B.</strong> [1, 2, 3, 4]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-a9a5-d0445df319c6" class=""><strong>C.</strong> [4]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-9e18-d8b54030a649" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-8483-c4cde4a3bf24" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-ba43-c53cde7470f4" class=""><strong>Explanation:</strong> <code>copy</code> and <code>arr</code> point to the same reference → both updated.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8177-8628-f260300be8dc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8125-a167-e7fd8ea47c89" class="">✅ <strong>62. What will be printed?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c9-bd0f-ec9dc54d7c97" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+console.log(typeof arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-9cf4-c982750e7f87" class=""><strong>A.</strong> array</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-a7da-ee056b932bc7" class=""><strong>B.</strong> object</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-b4da-f0b8104ddc7c" class=""><strong>C.</strong> string</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-b120-c614656b9747" class=""><strong>D.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-8ad5-c3518563f2ca" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-a8a5-cee2fc45a659" class=""><strong>Explanation:</strong> In JavaScript, arrays are objects (<code>typeof [] === &quot;object&quot;</code>).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8117-93b1-e0943694ea74"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-8680-c1c6e4337d91" class="">✅ <strong>63. Output of this?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b2-9a06-c1d263bf1a2f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+console.log(arr.includes(2));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-99d0-f729580c367f" class=""><strong>A.</strong> true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-b255-ef2ded11c71a" class=""><strong>B.</strong> false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9c45-c09b871ded06" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-85ca-e2a1302158b8" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-9735-c27ecdef9dbc" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-a1fa-edda30dcd13c" class=""><strong>Explanation:</strong> <code>includes(2)</code> returns <code>true</code> as 2 exists in the array.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ae-b22c-ea31ab675452"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816d-b910-f04d885f397b" class="">✅ <strong>64. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8113-af7c-f2b68cac7d52" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+console.log(arr.indexOf(4));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-9c31-eeba92ec0df8" class=""><strong>A.</strong> -1</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-a251-fd8505ed2499" class=""><strong>B.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-a5ae-dc0b3351be7b" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8919-c15c7c4c4936" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-9cb7-eeb52bdfad1a" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-b2f6-e9ce7cb90f5f" class=""><strong>Explanation:</strong> <code>indexOf</code> returns -1 if the element is not found.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815f-8709-daf15f44ab62"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812c-9244-fa5b6110d4d9" class="">✅ <strong>65. What does this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-b11a-f0058123dc7e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr.shift();
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-baff-f50b55f0fa7f" class=""><strong>A.</strong> [2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-a6c5-ebf2f9447281" class=""><strong>B.</strong> [1, 2]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-9d5b-f753275c6f7e" class=""><strong>C.</strong> [3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-8aee-e22e112df700" class=""><strong>D.</strong> [1, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-8ff3-fe8113f2797a" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-ba67-f7556a0af96f" class=""><strong>Explanation:</strong> <code>.shift()</code> removes the first element.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bf-a7d6-f222c508d5ba"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816f-8cae-f15080569bb2" class="">✅ <strong>66. Output of this?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811a-a494-cb6defbb608b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3, 4, 5];
+console.log(arr.slice(1, 3));
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-85b8-ef3aade1f32d" class=""><strong>A.</strong> [2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-b95f-d5094878e412" class=""><strong>B.</strong> [1, 2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-83dd-d64047c04b18" class=""><strong>C.</strong> [3, 4]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-bb09-cd1475ee4c54" class=""><strong>D.</strong> [2, 3, 4]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-8ebd-fbbbe5a7dadf" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-b5ec-c71223dad5f8" class=""><strong>Explanation:</strong> <code>slice(1, 3)</code> returns elements from index 1 to 2.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b0-be81-d46d86f6be8f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f1-980a-d25e7a59b31e" class="">✅ <strong>67. What does this log?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814c-b737-cd8f9902c72b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr = [];
+console.log(arr.length);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-9c88-e239fb4f0a70" class=""><strong>A.</strong> 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-9b95-f1cc135311e9" class=""><strong>B.</strong> 0</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-8e27-d2cde2bf591f" class=""><strong>C.</strong> undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-abca-cce7a0e7f37d" class=""><strong>D.</strong> Error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-b6c2-dbcecfe1bd96" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-af19-e58d5f707138" class=""><strong>Explanation:</strong> Reassigning to an empty array → length becomes 0.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-9c5b-e84ac5a34204"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cf-8616-c6196b468684" class="">✅ <strong>68. What is the output?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815a-a887-efe1b092e001" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let [a, , b] = [1, 2, 3];
+console.log(a, b);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-b879-ea234b158a58" class=""><strong>A.</strong> 1 2</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-932d-dd870d93c963" class=""><strong>B.</strong> 1 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-84cd-c9be9856fa97" class=""><strong>C.</strong> 2 3</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-ba17-ef8c95659879" class=""><strong>D.</strong> 1 undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-9e39-cfddeb47b14b" class="">✅ <strong>Correct Answer:</strong> B</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-914a-e674b778d5d3" class=""><strong>Explanation:</strong> Skips middle element → a = 1, b = 3.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8172-a878-de3e79e628b0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-ae06-e6bf1ed63565" class="">✅ <strong>69. What will this print?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8152-a0ab-d2086605afdd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [10];
+arr.length = 5;
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-b09c-f14217a0d81b" class=""><strong>A.</strong> [10, 0, 0, 0, 0]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-924d-de1342cecde6" class=""><strong>B.</strong> [10, undefined, undefined, undefined, undefined]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-914f-f90fc14300ef" class=""><strong>C.</strong> [10, empty × 4]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-9a92-c0f4faa6c5f8" class=""><strong>D.</strong> [undefined × 5]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-828f-c8478a92ef0f" class="">✅ <strong>Correct Answer:</strong> C</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-a020-f3c4cb137bc5" class=""><strong>Explanation:</strong> Expanding array length creates empty slots (not <code>undefined</code> values directly).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-84c1-f7042acbd869"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a7-9b43-f25b0fa96123" class="">✅ <strong>70. What is the result?</strong></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e2-a29d-ff61f194019a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let arr = [1, 2, 3];
+arr.length = 1;
+console.log(arr);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-8f0e-cec8a2509283" class=""><strong>A.</strong> [1]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-9d71-c657b2ce078d" class=""><strong>B.</strong> [1, 2, 3]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-800d-c6bd99709964" class=""><strong>C.</strong> []</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-9856-d3af7e26cb01" class=""><strong>D.</strong> [1, undefined, undefined]</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-9f07-e2ae793cb75b" class="">✅ <strong>Correct Answer:</strong> A</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-b874-ca2264c9fb18" class=""><strong>Explanation:</strong> Reducing <code>length</code> truncates the array → only index 0 remains.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

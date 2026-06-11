@@ -1,0 +1,732 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ReactJS Interview Questions</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81c7-bfba-f7121c68c8d2" class="page sans"><header><h1 class="page-title" dir="auto">ReactJS Interview Questions</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8160-b82d-f135ab76a4ac" class="">✅ ReactJS Interview Questions – Part 1 (Basics)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-8891-c5ac2d7e62cf" class=""><strong>1. What is React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-b573-cf85490d7a89" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-817e-e6fd76fd8f6b" class="">React is a JavaScript library used to build user interfaces, especially single-page applications. It focuses on building reusable UI components and efficiently updating the UI using a virtual DOM.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-a8ff-c0d57b2e1a27"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b0-b4cb-fb28e5fe4bfd" class=""><strong>2. Why is React called a library and not a framework?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-accd-f7e5cf4a9f06" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a6da-fed830563e8c" class="">React only handles the UI layer of an application. It doesn’t enforce routing, state management, or data handling patterns. Developers choose additional libraries as needed, which makes React flexible.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8171-af9d-c44edde95550"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8167-aacd-f621476461a8" class=""><strong>3. What are the main features of React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-9abe-dc4e3fccf5e8" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81de-af90-f711a19a4836" class="bulleted-list"><li style="list-style-type:disc">Component-based architecture</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819a-8c19-ef32fdee7837" class="bulleted-list"><li style="list-style-type:disc">Virtual DOM</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a0-a536-f34bd2bbb1af" class="bulleted-list"><li style="list-style-type:disc">Declarative UI</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-9ae4-f6ddcf747359" class="bulleted-list"><li style="list-style-type:disc">One-way data flow</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-8cf1-d58d65fcdef5" class="bulleted-list"><li style="list-style-type:disc">Hooks for state and lifecycle management</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f1-9b4d-eb5906291961"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8135-93d2-f3d9e5029784" class=""><strong>4. What is JSX?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-8d43-f2478e8e6a14" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-b42e-d17f4fd3bf10" class="">JSX is a syntax extension for JavaScript that allows writing HTML-like code inside JavaScript. It gets transpiled into <code>React.createElement()</code> calls by tools like Babel.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8170-a7a8-c40680481dc5"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-b957-ef6f7e13125a" class=""><strong>5. Can React work without JSX?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-9c19-e29a28590a54" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-a739-d8c4b6cba199" class="">Yes. JSX is optional. React can be written using <code>React.createElement()</code>, but JSX improves readability and developer experience.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813e-8b15-cacb83e2af1d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8124-9585-f157b876f06e" class=""><strong>6. What is a component in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-9766-ee9325b5e3ba" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-b0b7-f98172b0c2da" class="">A component is a reusable piece of UI. It can be a function or a class that returns JSX and optionally manages its own state and logic.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818e-a7f6-f4dd1154fede"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d4-86a5-f1de5ee9f783" class=""><strong>7. What are the types of components in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-8ed8-d85838cac548" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-b213-da248d7c985d" class="bulleted-list"><li style="list-style-type:disc">Functional Components</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-bbb7-d91d6a6ec25a" class="bulleted-list"><li style="list-style-type:disc">Class Components</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-be2a-fc8bdb0d8819" class="">Modern React primarily uses functional components with hooks.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a8-aea6-e29df7648d6e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815b-a746-fc301a96e09c" class=""><strong>8. What is the difference between functional and class components?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-b395-d30639075104" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-b8ea-ee751bec788d" class="">Functional components are simple JavaScript functions and use hooks for state and lifecycle.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-b7f6-e29d1b9785ff" class="">Class components use ES6 classes and lifecycle methods. Functional components are preferred today.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-84d6-d779e75b2ab6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813b-8f25-c1c9ce3e9495" class=""><strong>9. What is props in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-b992-f4f77c4477cd" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-aacd-d8c4f77560da" class="">Props (properties) are read-only inputs passed from a parent component to a child component. They help make components reusable and dynamic.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f3-a0a2-ed7eb0d9af97"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b8-b053-ea6b3d2ce7d3" class=""><strong>10. What is state in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-bf55-d9b89d76344a" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-ab25-cbf06744ee10" class="">State is a built-in object used to store data that can change over time. When state changes, the component re-renders to reflect the updated data.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815a-8a7e-f9bff2814cfc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8116-8de1-dbaf82a6a265" class="">📌 Part 1 Coverage</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-979c-d9dc0bf63340" class="bulleted-list"><li style="list-style-type:disc">React basics</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8132-bb4a-f00908201a82" class="bulleted-list"><li style="list-style-type:disc">JSX</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8135-9756-c4e1e1d8e95c" class="bulleted-list"><li style="list-style-type:disc">Components</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810f-be10-d2a6efe58163" class="bulleted-list"><li style="list-style-type:disc">Props vs State</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d2-b335-f711fe6b4f41" class="bulleted-list"><li style="list-style-type:disc">Core concepts interviewers expect first</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-b990-ee74c86e55e1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-a8ca-f33a456510ed" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-8de9-d3becf9d9a52" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-9f8d-c5a8912099f8" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ff-9320-eaa0efc5b6af" class="">✅ ReactJS Interview Questions – Part 2</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-a3be-f10318633f37" class=""><em>(Virtual DOM, Rendering &amp; Reconciliation)</em></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8181-836b-ee38bde1c202"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d4-9ce9-e6e7d6a8344e" class=""><strong>11. What is the Virtual DOM?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-aacb-dc23d242643f" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-bd5b-d75507e019b5" class="">The Virtual DOM is a lightweight JavaScript object that represents the real DOM. React uses it to track UI changes and update only the necessary parts of the real DOM efficiently.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81eb-b572-fbdaea5f375d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-b7c8-f485f1ec5e96" class=""><strong>12. Why does React use the Virtual DOM instead of the real DOM?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-8ac6-df7250118bed" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-bb2f-ec515ff73538" class="">Direct DOM manipulation is slow. React compares the Virtual DOM with the previous version (diffing) and updates only the changed nodes in the real DOM, improving performance.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81af-a2bd-d14b3fc51a81"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8184-b2e3-e3cfed782e8a" class=""><strong>13. What is reconciliation in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-86f3-c36a9bdae883" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-a7ec-f670940c71ac" class="">Reconciliation is the process where React compares the previous Virtual DOM with the new one to determine the minimum number of changes required to update the real DOM.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8170-b7e1-e157f2d97813"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cd-b4ef-ee9544571f1c" class=""><strong>14. What is diffing in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-ac61-e02c3af725cb" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-8cc8-d7d1571a7323" class="">Diffing is the algorithm React uses during reconciliation to compare two Virtual DOM trees and identify what has changed.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a0-ab10-d61a08c29f88"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8166-b255-e9bd10e96a35" class=""><strong>15. How does React identify which elements need to be updated?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-9f13-ef3c03547bb1" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-b36f-f8627b018619" class="">React compares elements by type and key. If the type or key changes, React recreates the component; otherwise, it updates only the changed properties.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e8-a75f-c8bd5386a8b0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8194-bd75-d4024c48f0f5" class=""><strong>16. What are keys in React and why are they important?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-8a41-f50bfe552f80" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-8dff-db9573f489bf" class="">Keys are unique identifiers used when rendering lists. They help React efficiently track and update individual items when the list changes.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f4-bae9-cae64e90f69d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-bfbc-f2e8d0146517" class=""><strong>17. What happens if keys are not used in lists?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-80d6-cf425c2349b3" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-824c-dff1a2e1a211" class="">Without keys, React may re-render unnecessary components, leading to performance issues and unexpected UI behavior.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819b-a010-d234d54f0afe"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815a-af16-eb91ee386d1e" class=""><strong>18. Can we use array index as key?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-a39c-e8e0eeace996" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-9d66-f42989d8034c" class="">Yes, but it’s not recommended when the list can change. Using index as a key can cause incorrect re-renders when items are added, removed, or reordered.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810e-a4a4-c87ab1a7d020"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b8-9c0a-f75802f00314" class=""><strong>19. What triggers a re-render in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-ab88-e781561ef792" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813c-840e-d8b990602764" class="bulleted-list"><li style="list-style-type:disc">State change</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8159-8d7b-eecfdcbce6b9" class="bulleted-list"><li style="list-style-type:disc">Props change</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-958d-d30b5938cfd2" class="bulleted-list"><li style="list-style-type:disc">Parent component re-render</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-9d1d-ff649a340b21" class="bulleted-list"><li style="list-style-type:disc">Context value change</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fc-9f68-e2dd35fcb836"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a8-9aa4-c758c196b6a6" class=""><strong>20. Does React re-render the entire page on state change?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-a557-f50148d31920" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-b256-f58467e4ced5" class="">No. React re-renders the component and its children in the Virtual DOM, then updates only the changed parts in the real DOM.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c1-9aed-eb98f5ed060d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-bf60-d64e4250bb24" class="">📌 Part 2 Coverage</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817f-880f-f60210b656b4" class="bulleted-list"><li style="list-style-type:disc">Virtual DOM</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-ab33-f7195fc273d3" class="bulleted-list"><li style="list-style-type:disc">Reconciliation &amp; diffing</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c7-8463-fc30e9e4646c" class="bulleted-list"><li style="list-style-type:disc">Keys and list rendering</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-bd02-c5bcd53b0505" class="bulleted-list"><li style="list-style-type:disc">Re-render triggers</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-99e9-d50eacb79ab6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-ba63-d9f4b31d70b4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-b425-c8c88d64b205" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8143-a569-d5638256d3b5" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814c-902e-c96cdd822203" class="">✅ ReactJS Interview Questions – Part 3</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8106-97c5-fa1cb1d77419" class=""><em>(Hooks Introduction &amp; Rules of Hooks)</em></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-846d-e0c916a1378f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a1-822b-cc85310df8fe" class=""><strong>21. What are React Hooks?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-9b79-fab7c563252d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-9ff4-cca32a9ad356" class="">Hooks are functions that allow functional components to use React features like state, lifecycle methods, and context without writing class components.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-866d-ec23f0ceada1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8198-a98a-c214d3b4ee9a" class=""><strong>22. Why were Hooks introduced in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-8878-c53039b7801a" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-9752-cb1dea61523a" class="">Hooks were introduced to solve problems like complex class components, duplicated logic, and confusion around <code>this</code>. They make code cleaner, reusable, and easier to understand.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815a-9cf9-f153bf5e144a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8193-9532-ce0c13d55a1f" class=""><strong>23. Name some commonly used React Hooks.</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-85e9-ce36988c9faf" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814e-911d-d1c29a63c4c9" class="bulleted-list"><li style="list-style-type:disc"><code>useState</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c5-9067-c27c06346534" class="bulleted-list"><li style="list-style-type:disc"><code>useEffect</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-8f6e-e2b62612d22c" class="bulleted-list"><li style="list-style-type:disc"><code>useContext</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ce-946c-ff2aa4255bfd" class="bulleted-list"><li style="list-style-type:disc"><code>useRef</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8103-87cd-e58891d989dc" class="bulleted-list"><li style="list-style-type:disc"><code>useMemo</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fa-bce9-d7e7312c388f" class="bulleted-list"><li style="list-style-type:disc"><code>useCallback</code></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bc-aaf4-e4a4f2a1fb7f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-9381-ca6bec24bb8f" class=""><strong>24. Can Hooks be used in class components?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-a8b5-c220d7908599" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-945e-dc8036c88e15" class="">No. Hooks can only be used inside functional components or custom hooks, not in class components.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8106-ae5b-fc6307a13c71"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8120-957d-c403a48f7b10" class=""><strong>25. What are the Rules of Hooks?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-8153-d07408c0b53b" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813f-b51b-e637a4383499" class="numbered-list" start="1"><li>Call hooks only at the top level</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818d-ad14-e1583960cfed" class="numbered-list" start="2"><li>Call hooks only inside React functional components or custom hooks</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-862c-fdf0ecb1bf48" class="">These rules ensure hooks work correctly across renders.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812c-a0ff-ce8ed9345d6d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8193-ac91-ee718d295301" class=""><strong>26. Why should Hooks not be called inside loops or conditions?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-a37c-c98f78a42ee5" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-818b-fe3326ffffc7" class="">Hooks rely on the order in which they are called. Calling them conditionally can change this order, causing React to associate incorrect state with hooks.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-a2e1-d315021f058f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-aaa9-e705469ecbdd" class=""><strong>27. What is </strong><code><strong>useState</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-8f4e-ee5b71f59d96" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-8750-e188b3349769" class=""><code>useState</code> is a hook that allows functional components to store and update state values.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-9744-faa0d21f30b2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-b04b-edc50fcc9b90" class=""><strong>28. What is </strong><code><strong>useEffect</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-8f8c-f62cf0134ea0" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-9065-ed826cff7e3c" class=""><code>useEffect</code> is a hook used to perform side effects such as data fetching, subscriptions, timers, or DOM updates after rendering.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-987e-e9d642f7b737"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8186-80ce-e683fd6284ba" class=""><strong>29. What is the difference between </strong><code><strong>useEffect</strong></code><strong> and lifecycle methods?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-84a6-cead9bd432ed" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-9f6e-c357af3d9600" class=""><code>useEffect</code> can replace <code>componentDidMount</code>, <code>componentDidUpdate</code>, and <code>componentWillUnmount</code> using dependency arrays and cleanup functions.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-8994-d96535329a17"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bd-a284-e4bc8bb96fb2" class=""><strong>30. What is a custom hook?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-bbaa-dca9e277f5cf" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-952e-c207629e8cc0" class="">A custom hook is a reusable function that starts with <code>use</code> and contains one or more React hooks to share logic across components.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-8b3a-f09cb2ad986e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8118-8b6e-f498c2588351" class="">📌 Part 3 Coverage</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8115-b178-c95e969200b5" class="bulleted-list"><li style="list-style-type:disc">Introduction to hooks</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-bdb1-dc1ccd703a22" class="bulleted-list"><li style="list-style-type:disc">Why hooks exist</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8174-a320-e43f67f79da3" class="bulleted-list"><li style="list-style-type:disc">Rules of hooks</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8152-a626-e53e208d3c2a" class="bulleted-list"><li style="list-style-type:disc">Core hooks overview</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f6-95b4-e96bce0cda6f" class="bulleted-list"><li style="list-style-type:disc">Custom hooks</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-bf9d-e5cf90b804b4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-9f21-db84db35b90f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-9e27-eddf21d9b5ad" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-add9-d72651d4ffe2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-8095-fe51c01dc9a4" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e7-83a6-c7b1e9341c9b" class="">✅ ReactJS Interview Questions – Part 4</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8175-81f1-dd007c89a6cd" class=""><em>(useState &amp; useEffect – Deep Interview Questions)</em></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816b-bba9-e0787601a928"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e6-88ac-ce2e5bf5dddc" class=""><strong>31. What is </strong><code><strong>useState</strong></code><strong> and how does it work?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-86d9-ceca3c6094df" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-b608-d99aac97359c" class=""><code>useState</code> allows functional components to store state. It returns an array with the current state value and a function to update it. Updating state triggers a re-render of the component.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e4-a7bf-c734231a52b2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8138-8e88-e8f2b4c9db7e" class=""><strong>32. Why does </strong><code><strong>useState</strong></code><strong> return an array and not an object?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-b8b6-e45f6adb492c" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-8d27-d3fb18bc3466" class="">Arrays allow flexible naming through destructuring. The order of values is fixed, making it easier and faster for React to implement internally.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-8286-f52018e1a7e8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-b252-c157f64d6f56" class=""><strong>33. Is </strong><code><strong>setState</strong></code><strong> in </strong><code><strong>useState</strong></code><strong> synchronous or asynchronous?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-9de4-d43171b67b37" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8b27-dbfd6a9c4113" class="">State updates are asynchronous. React batches multiple updates together to improve performance, so the updated value is not available immediately.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f1-a7fb-f12f751be126"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8144-96db-d44ef2311d41" class=""><strong>34. What happens if we update state with the same value?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-bdb1-ce1693c06aa9" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-8f02-eec027935e42" class="">React compares the new state with the previous one using <code>Object.is</code>. If they are the same, React skips re-rendering.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8181-a239-c6ab59aff1d9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8174-9429-c4946d9d9d8e" class=""><strong>35. How do you update state based on the previous state?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-96a3-d6bccda0ba2d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-b3b1-f6eca027c6b8" class="">By passing a callback function to the state updater function.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-8007-e7800fdf3dba" class="">Example:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b2-bc41-cf723d86f569" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">setCount(prevCount =&gt; prevCount + 1);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819e-9c29-de7973d74a0e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8196-bf82-dd3f0767c118" class=""><strong>36. What is lazy initialization in </strong><code><strong>useState</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-9d18-f36bb6db83e7" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-a8d5-cb7fd1300c6f" class="">Lazy initialization allows passing a function to <code>useState</code> so the initial state is calculated only once during the first render.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cc-a624-cdb10bcc1b69"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81db-a49d-e1c811cdcb75" class=""><strong>37. What is </strong><code><strong>useEffect</strong></code><strong> used for?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-8279-c8ec1c272920" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-b715-cec6804e8c5b" class=""><code>useEffect</code> is used to perform side effects like API calls, subscriptions, event listeners, timers, and manual DOM updates.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813b-a94e-ee05d9f7dff2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813e-9760-de8e14b660b5" class=""><strong>38. How does the dependency array in </strong><code><strong>useEffect</strong></code><strong> work?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-b7a5-d6c4c7a53ea3" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8175-ac1e-d5efb599e499" class="bulleted-list"><li style="list-style-type:disc">No dependency array → runs after every render</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8199-9278-ca5f06992d46" class="bulleted-list"><li style="list-style-type:disc">Empty array <code>[]</code> → runs once on mount</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-959f-ccbcde98d525" class="bulleted-list"><li style="list-style-type:disc">With dependencies → runs when those dependencies change</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8168-8dc7-f27233640cd6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8139-a183-cd2a0b9b4ad6" class=""><strong>39. What is the cleanup function in </strong><code><strong>useEffect</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-a4c3-e6243753ac4e" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-9bd2-d5d17d8d07a1" class="">The cleanup function runs before the effect re-executes or when the component unmounts. It is used to clean up subscriptions, timers, or event listeners.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817c-94c7-c10e0a570600"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8167-8f45-f31a30001efd" class=""><strong>40. Can we use multiple </strong><code><strong>useEffect</strong></code><strong> hooks in a component?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-a2a5-e6a7d918ad48" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-9088-d63a66c4633a" class="">Yes. Using multiple <code>useEffect</code> hooks is recommended to separate unrelated side effects and keep code clean and maintainable.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a5-872c-d38d08ec1688"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ea-965b-fad797bb5957" class="">📌 Part 4 Coverage</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812c-a0f4-c0a9e223c437" class="bulleted-list"><li style="list-style-type:disc"><code>useState</code> behavior</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8123-a92e-cc433cc0025e" class="bulleted-list"><li style="list-style-type:disc">Async state updates</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8170-82f7-ef39e6ed1d0b" class="bulleted-list"><li style="list-style-type:disc">Lazy initialization</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8122-b6ac-fb9d22609ed1" class="bulleted-list"><li style="list-style-type:disc"><code>useEffect</code> dependency patterns</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8108-af22-d104de4710fb" class="bulleted-list"><li style="list-style-type:disc">Cleanup functions</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-9d7b-d9e56ad71baa" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-96a0-fa8e44aad23f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-bf6e-e098e8fd6f50" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-a4e6-d9e3d00bff86" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-b011-d310e035bc52" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816e-b011-c0818d662d25" class="">✅ ReactJS Interview Questions – Part 5</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-ad8c-e21725cd573b" class=""><em>(Context API – State Sharing &amp; Global Data)</em></h3></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8101-9b02-dfaf558edbdd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8133-aea5-d4237f2b589a" class=""><strong>41. What is Context API in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-af55-d534e6f40140" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-93f8-c72181c6a6cd" class="">Context API is a way to share data globally across the component tree without passing props manually at every level (props drilling).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8108-a426-cb27c4f81584"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a5-8131-ff6e274b32c6" class=""><strong>42. When should you use Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-982a-ca3ee0da5865" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-a53a-f1c6ea8b5363" class="">Context should be used for global data such as authentication state, theme, language preferences, or user settings that are needed by many components.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8168-9d0f-db027bb80d56"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812e-98f5-e639e3ba156b" class=""><strong>43. What problem does Context API solve?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-940a-ef435ed5b9d5" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-bf71-d9241794c4cc" class="">It solves the problem of <strong>props drilling</strong>, where data has to be passed through multiple intermediate components unnecessarily.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8138-929b-f98dbaf0e7ca"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8168-a188-d5709725edca" class=""><strong>44. What are the main parts of Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-88ba-c790c16f222d" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fc-9776-e9960658876d" class="bulleted-list"><li style="list-style-type:disc"><code>createContext()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d6-af43-ff406a53e2cb" class="bulleted-list"><li style="list-style-type:disc"><code>Provider</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8175-919f-e3ba57e6f8a0" class="bulleted-list"><li style="list-style-type:disc"><code>Consumer</code> (or <code>useContext</code> hook)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d7-a438-f99f351b9ab4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-92b1-d149817778a2" class=""><strong>45. What is a Context Provider?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-80a4-fc00345b859a" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-a0d9-fe99ab15925b" class="">A Provider is a component that supplies context data to its child components using the <code>value</code> prop.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fe-a9ea-cde661445565"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d0-9d75-db52bdf15c53" class=""><strong>46. What is </strong><code><strong>useContext</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-a536-f6acc04039bb" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-aeca-ed5710ae281d" class=""><code>useContext</code> is a hook that allows functional components to consume context values directly without using a Consumer component.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-baca-de8874cc91df"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8149-a8e7-df31c4610329" class=""><strong>47. What happens when a context value changes?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-9543-d6dc5af8ad0a" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-8f20-f5b1cf5e6b90" class="">All components that consume that context re-render when the context value changes.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8144-b9ba-dbf7f41756fd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-b9e8-ebb7d6c44c89" class=""><strong>48. Can we have multiple contexts in a React app?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-bc30-d1c14bda3400" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-8e5e-c33ed9a1261f" class="">Yes. An application can have multiple contexts, such as AuthContext, ThemeContext, and CartContext.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816f-bb6e-c4423d4c65b0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fe-aee1-e1af489063c1" class=""><strong>49. Is Context API a replacement for Redux?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-80b1-cc99ca65cfe2" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-9859-f045bfbcb350" class="">No. Context API is good for simple global state, but Redux is better for complex state logic, middleware, debugging, and large-scale applications.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e3-b34a-f26c529b4579"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b7-9313-c14634aaa11d" class=""><strong>50. What are the performance issues with Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-b1e8-fc843d238dae" class=""><strong>Answer:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-b059-cebd0a1ffd1e" class="">When the context value changes, all consuming components re-render. Without optimization, this can lead to unnecessary re-renders.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-8072-e943e480ab54"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8192-bee7-d269c34bc958" class="">📌 Part 5 Coverage</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-acbd-e05786e77a97" class="bulleted-list"><li style="list-style-type:disc">Context basics</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81de-86db-cf8960e05659" class="bulleted-list"><li style="list-style-type:disc">Provider &amp; <code>useContext</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818f-8313-faac43861941" class="bulleted-list"><li style="list-style-type:disc">Props drilling</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8140-a0c2-c5c3167afeda" class="bulleted-list"><li style="list-style-type:disc">Performance considerations</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818d-92a2-fd615760409c" class="bulleted-list"><li style="list-style-type:disc">Context vs Redux</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

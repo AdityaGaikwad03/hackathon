@@ -1,0 +1,728 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Routing Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81ed-b8e3-d522168f38a4" class="page sans"><header><h1 class="page-title" dir="auto">Routing Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81fc-b4f3-d0ee0eac43af" class="">🟦 <strong>Assignment 1 — Basic React Router Setup (3 Pages)</strong></h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e7-bc4a-f8b0a0689eb8" class="">🧩 <strong>TASK</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8161-b675-d28dff231f9c" class="numbered-list" start="1"><li>Create 3 pages:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8124-b29d-e139fc92fa6b" class="bulleted-list"><li style="list-style-type:disc"><strong>Home</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f6-95fc-caab82425650" class="bulleted-list"><li style="list-style-type:disc"><strong>About</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811a-b470-fdc2a4d5d347" class="bulleted-list"><li style="list-style-type:disc"><strong>Contact</strong></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8102-aa02-f09b27761c59" class="numbered-list" start="2"><li>Setup React Router in your project.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8125-8047-d93306586226" class="numbered-list" start="3"><li>Visiting each route URL should load the correct page.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-9a11-f48048b8e447" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-b75a-de23a4f51227" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-b99d-e4d2d1df9b33" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-811a-a251-ea8bd0a6436e" class="">🟦 <strong>Assignment 2 — Add Navbar Using Links</strong></h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b7-ac9c-cb69b8cae17f" class="">🧩 <strong>TASK</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8142-80ef-de79011a4b02" class="numbered-list" start="1"><li>Create a <strong>Navbar</strong> component.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813d-8238-e7718476cb38" class="numbered-list" start="2"><li>Add 3 links: Home, About, Contact</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ad-81f9-f54bae919007" class="numbered-list" start="3"><li>Clicking the links should switch pages without page refresh.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-b0d0-d73def177664" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-aed8-ead048437cd6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-a8e1-e2386c9f78e3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-be87-c50bfc760912" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-b3cf-ddfe3d21ef14" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-86af-fd3d26b9957b" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8160-add9-c862c6f966e6" class="">✅ <strong>Assignment 3 — Dynamic Routing (Movies List)</strong></h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ec-b31b-cf35134262f2" class="">🧩 <strong>TASK</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-817b-99e8-e020d6dfe918" class="numbered-list" start="1"><li>Create a <strong>Movies</strong> page showing a list of movie names.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-814b-afac-cee5255fe7ba" class="numbered-list" start="2"><li>Each movie should be a link like:<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-ae63-e6c0cbff54f6" class=""><code>/movies/tt101</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-8713-e4009f090f9e" class=""><code>/movies/tt102</code></p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818f-950c-c7d8d4c0fce3" class="numbered-list" start="3"><li>Create a <code>MovieDetails</code> page that reads the dynamic ID using <strong>useParams()</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c1-9119-ee40e605907a" class="numbered-list" start="4"><li>Display the movie name &amp; year from a dataset.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-be92-f2231c2e9f00" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-8088-d4832ab0470f" class="">const movies = [<br/>  { id: &quot;tt101&quot;, title: &quot;Inception&quot;, year: 2010 },<br/>  { id: &quot;tt102&quot;, title: &quot;Avatar&quot;, year: 2009 },<br/>  { id: &quot;tt103&quot;, title: &quot;Interstellar&quot;, year: 2014 },<br/>];</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-963b-eb7193690f1c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-9ba3-df9682b43876" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-ab3d-dc0804a33468" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-8f23-f6741fcde73e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-ba16-d9f6a0f27672" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81d9-a24d-d21963dcd67e" class="">✅ <strong>20 MCQs: React Router</strong></h1></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c5-8a1d-f7faf0b9b3d4"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8135-bcb1-fb62e8a3638e" class=""><strong>1. Which package is required for React Router?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-87b4-deeac2272884" class="">A. react-navigation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-9c50-c83524e718b0" class="">B. react-router-core</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-8ad0-c789a3e21d28" class="">C. react-router-dom</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-b783-f61496a7b9a3" class="">D. router-react</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816e-b912-e0e9a1192170"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8160-b7c5-e61be1207cba" class=""><strong>2. Which component must wrap the entire App to enable routing?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-a10d-cedcbb7ccba4" class="">A. <code>&lt;RouterProvider&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-a6c8-e23ff84beb92" class="">B. <code>&lt;AppRouter&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-bcb4-cc2d09f505a2" class="">C. <code>&lt;BrowserRouter&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-ae29-c39d6a89480d" class="">D. <code>&lt;MainRouter&gt;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e1-b080-e7023f40474d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8177-88d1-c2988f3904c9" class=""><strong>3. Which component is used to define routes?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-9ef6-ead5136525fc" class="">A. <code>&lt;Path&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-92a2-e6e8e9323e2e" class="">B. <code>&lt;RouteList&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-b08a-e278a124b327" class="">C. <code>&lt;Routing&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-bef9-ff185bba9305" class="">D. <code>&lt;Routes&gt;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81de-9221-e9da8e640d5f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-813b-a983-fdc8d0bbdbdd" class=""><strong>4. What does the </strong><code><strong>element</strong></code><strong> prop inside </strong><code><strong>&lt;Route&gt;</strong></code><strong> represent?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9660-d47da5a71ddb" class="">A. Styles</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-9d50-fb740f66e827" class="">B. Component to render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-b040-ee86ec309bea" class="">C. URL</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-a9c2-c347871927f4" class="">D. Page title</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-9b4f-d80950e6de17"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8150-b902-de8009b8808d" class=""><strong>5. Which of the following is correct syntax for a route?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-a5be-e4a5a2c69f20" class="">A. <code>&lt;Route element=&quot;/&quot; path={&lt;Home/&gt;} /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-a321-f89158d5db33" class="">B. <code>&lt;Route url=&quot;/&quot; page={&lt;Home/&gt;} /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-a183-f280d6da8d16" class="">C. <code>&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-aa4a-e1034a1b4682" class="">D. <code>&lt;Route route=&quot;/&quot; load={Home} /&gt;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cd-8870-e90a24c2192e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ff-9877-eab9221d18f9" class=""><strong>6. What is the purpose of </strong><code><strong>&lt;Link&gt;</strong></code><strong>?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-b30b-f6541d3ca51d" class="">A. Makes API requests</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-9f40-f502386f9c46" class="">B. Navigates without page refresh</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-9761-c587c2007692" class="">C. Creates a new page</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-b90a-f80e9085cd0c" class="">D. Refreshes browser</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8169-acb8-cb68f9fcf209"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-819f-a7fe-f45d3c88e6b3" class=""><strong>7. What happens if you use </strong><code><strong>&lt;a href=&quot;/about&quot;&gt;</strong></code><strong> instead of </strong><code><strong>&lt;Link to=&quot;/about&quot;&gt;</strong></code><strong>?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-b623-e675a2d7f99f" class="">A. Faster navigation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-bed4-c2368b6687b8" class="">B. No navigation happens</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-b675-c872864592a7" class="">C. Page refresh happens</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-9276-c2f38204efbd" class="">D. App crashes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819c-a5d4-c905bcc86084"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a0-a703-d254a6528ac6" class=""><strong>8. What is a dynamic route?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-8977-efc24d5e7532" class="">A. A route that always redirects</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-85d7-e18bf7f20aad" class="">B. A route with a changing value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-a52a-c52d9633cf63" class="">C. A route inside a loop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-b5c7-e543803efe9f" class="">D. A route defined twice</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810a-a45c-cc34dde66838"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817e-b53f-eecbbb803479" class=""><strong>9. Which route syntax represents a dynamic parameter?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-88c8-d698e5202c28" class="">A. <code>/product/id</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-804c-d5d4dac23b67" class="">B. <code>/product/:id</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-b3e0-d239386da748" class="">C. <code>/product?{id}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-be69-fd22d783f6d9" class="">D. <code>/product-${id}</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813c-ad9f-e5d1b72fd8bc"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8101-9638-e8a3bcda4134" class=""><strong>10. Which hook is used to read a dynamic route parameter?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-9714-fe30cb9cb853" class="">A. useRoute()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-988f-ea84ae056586" class="">B. useParams()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-b495-fb2722895aca" class="">C. usePath()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-8a9f-e1bbc499d4ed" class="">D. useURL()</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8195-9553-ddceeadc4cc5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816f-91c4-cdc15099bb9b" class=""><strong>11. If the route is </strong><code><strong>/users/:userid</strong></code><strong>, how do you access the param?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-a727-ca5c2f53cb8b" class="">A. <code>useParams().id</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-ad09-cdc980b44c75" class="">B. <code>useParams()[0]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-a886-e48d4aaf8e95" class="">C. <code>useParams().userid</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-a74c-c8f824bc5e3e" class="">D. <code>useParams().param</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d0-8f99-dffe5c17accd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8163-927a-e6014c9575c5" class=""><strong>12. What does </strong><code><strong>useParams()</strong></code><strong> parameters always return?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-8672-d10a559a593b" class="">A. Boolean</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-9ff8-fbd5b55aa731" class="">B. Number</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-ab82-cbb5dfb0a937" class="">C. String values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-9e59-fc6cfc011fe6" class="">D. JSX</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ec-bc6a-f89b553e4fcc"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d1-b99d-ce66ad13a67b" class=""><strong>13. Which hook is used for programmatic navigation?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-9c74-e51099659205" class="">A. useNavigate()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-b0b0-c5689bca5a8c" class="">B. useRouter()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-932d-e5bdd082cf9b" class="">C. useRouteChange()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-b5ee-cd37a48db33b" class="">D. useSwitch()</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818c-b931-cf2f53c3cf9d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cf-a94d-d5d59c0d9f6c" class=""><strong>14. How do you navigate to </strong><code><strong>/dashboard</strong></code><strong> using useNavigate?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-b6b2-cd3efa35f752" class="">A. <code>nav.push(&quot;/dashboard&quot;)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-8d60-f72e817eb83f" class="">B. <code>navigate.go(&quot;/dashboard&quot;)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-a9a8-f849aa0d6787" class="">C. <code>navigate(&quot;/dashboard&quot;)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-a315-f6a3dea4e480" class="">D. <code>goto(&quot;/dashboard&quot;)</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8103-bf07-f001c199121e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8167-ab4f-c77f2f94d1cf" class=""><strong>15. What does </strong><code><strong>navigate(-1)</strong></code><strong> do?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-a54d-d37eca6a2794" class="">A. Goes forward</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-81aa-d10207e00c08" class="">B. Refreshes page</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-917b-e068a78e740b" class="">C. Goes back one step</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-aaf9-ff9d2e45ad90" class="">D. Opens login page</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8185-a5b6-fcbed9b89424"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8135-ba2f-f3ae1e5801ab" class=""><strong>16. Which component is used to render 404 pages?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b66b-e125e643b38d" class="">A. <code>&lt;NoPage /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-bcb9-c1e7c5be9868" class="">B. <code>&lt;Error&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-8c05-cc744561bc91" class="">C. <code>&lt;Route path=&quot;404&quot;&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-b356-f7d49219fe0c" class="">D. <code>&lt;Route path=&quot;*&quot; element={&lt;NotFound /&gt;} /&gt;</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c8-b06a-c9faaa072b08"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810f-8f69-f72b9744802d" class=""><strong>17. Which of the following is TRUE about </strong><code><strong>&lt;NavLink&gt;</strong></code><strong>?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-a9a9-dd755e69cc25" class="">A. It refreshes the page</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-a961-e8d80f18d392" class="">B. It auto-applies an active class</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-850c-f56f533b4214" class="">C. It cannot be styled</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-b2b3-d3bccbb56936" class="">D. It is only used for dynamic routes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-bc74-e4800126d325"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8143-8845-f724c3cc3faf" class=""><strong>18. What is passed to the callback of the </strong><code><strong>style</strong></code><strong> prop in </strong><code><strong>&lt;NavLink&gt;</strong></code><strong>?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-a973-c065da1f1752" class="">A. <code>{isActive}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-9cae-fe8a16d6d220" class="">B. <code>{active}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-bd9d-f199201a94b8" class="">C. <code>{status}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-be22-d4995b5bc667" class="">D. <code>{path}</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-bf11-d83a3b02b211"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818a-b184-e4bc457b329d" class=""><strong>19. What is the common mistake when using useParams?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-bcfd-f910be873bdb" class="">A. Forgetting to import React</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-9967-d35c9fcb5a31" class="">B. Forgetting to match parameter names</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-afec-f239c873b418" class="">C. Using it inside CSS</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-88bb-c92175f0c0c5" class="">D. Using it before installing Tailwind</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8131-9fa1-e3d03788bdff"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b5-acf0-e7843457ce00" class=""><strong>20. What does this route match?</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-b951-dc41803a56ac" class=""><code>&lt;Route path=&quot;/post/:id&quot; element={&lt;Post /&gt;} /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-a1b8-ca7ad67b3531" class="">A. Only <code>/post</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-8ea5-cd7465164c60" class="">B. <code>/post/id/anything</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-a04b-e770482e4ba5" class="">C. <code>/post/123</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-a9c2-c33e3dc8bf3b" class="">D. Every route starting with /post</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

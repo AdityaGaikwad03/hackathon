@@ -1,0 +1,730 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>SQL Basics Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81c0-a151-e4c55163f299" class="page sans"><header><h1 class="page-title" dir="auto">SQL Basics Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-a81b-c62b2051ec96" class="">🧪 Practice Tasks (Must Do) - 1</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d3-9590-f830756a85d4" class="">Task 1: Create <code>products</code> table</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-83ba-e3f7d4f9268d" class="">Columns:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8138-84e6-d6ca4a809d7e" class="bulleted-list"><li style="list-style-type:disc">id (PK, auto increment)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-968f-dfa163a0f7c1" class="bulleted-list"><li style="list-style-type:disc">name (required)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8198-b4cb-f7e890990831" class="bulleted-list"><li style="list-style-type:disc">price (decimal)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8105-9e23-f45a890bf0c5" class="bulleted-list"><li style="list-style-type:disc">stock_quantity (int)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816f-a407-d83ad13a41cb" class="bulleted-list"><li style="list-style-type:disc">is_available (boolean)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cd-aaa5-cea2524d9cd3" class="bulleted-list"><li style="list-style-type:disc">created_at (datetime)</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8184-8490-d4a684100b36"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-a2d8-fe3a1e573ebb" class="">Task 2: Create <code>students</code> table</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b51a-cf01a4f928c9" class="">Columns:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815d-8bab-c64c0151bddd" class="bulleted-list"><li style="list-style-type:disc">id</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8128-9c3d-cbd40c937457" class="bulleted-list"><li style="list-style-type:disc">name</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-a437-ed513647df85" class="bulleted-list"><li style="list-style-type:disc">email (unique)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c9-84aa-e2483330afc6" class="bulleted-list"><li style="list-style-type:disc">course</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d5-b654-e6ec04daeb08" class="bulleted-list"><li style="list-style-type:disc">admission_date</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812c-a20d-ed9a82f43624" class="bulleted-list"><li style="list-style-type:disc">is_active</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-9b4b-fb88723dffb1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-815c-d27e26e91af4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-a8d3-d678af9a614c" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ca-b921-c9d1d7796b7e" class="">🧪 Practice Tasks (Must Do) - 2</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c4-96e4-eb5e7b7562fb" class="">Task 1</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-b8d6-ef2215f22507" class="">Fetch:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-8282-f65154a14e0a" class="bulleted-list"><li style="list-style-type:disc">name</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814b-9a6b-fb7f23e6262e" class="bulleted-list"><li style="list-style-type:disc">email<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-b7a4-f743249630fb" class="">from users table.</p></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-b269-c30e2b02c66a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ce-a917-d42eed430d95" class="">Task 2</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-b350-d0995196d947" class="">Show:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81af-99f0-f0edea3f77ff" class="bulleted-list"><li style="list-style-type:disc">full_name</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-ab71-f487108baccb" class="bulleted-list"><li style="list-style-type:disc">salary</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815f-877e-ea765654d5db" class="bulleted-list"><li style="list-style-type:disc">annual salary<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-b25c-e57cacb0aef3" class="">from employees.</p></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e5-b274-de6225d10b4a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8193-904e-d2454b911876" class="">Task 3</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-af9d-e7ac143598ae" class="">Get <strong>latest 3 users</strong> sorted by creation date.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8103-b9ec-d164188b4a50"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b2-bc79-fef28fd9c10e" class="">Task 4</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-82be-c850df584c83" class="">List <strong>all unique courses</strong> from students table.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-bc7c-fd3a7094af13" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-8410-f72144c03c38" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-82a8-eb92bf34f561" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8102-9c87-e9893386e41b" class="">✅ EASY MCQs</h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8182-8646-e41d632aa5d2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b2-9715-e6b86b55ecf0" class="">1. What problem does a database primarily solve?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-bc1b-e113c9a50913" class="">A. Writing backend code</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-811d-fc2e72c18893" class="">B. Storing data temporarily</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-b5fd-f2432664aa1f" class="">C. Structured, secure, multi-user data storage</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-b55e-f0ecb6869816" class="">D. Creating UI layouts</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81af-8f71-eb50bd04702e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-bfd7-edf9ebd45c80" class="">2. Which of the following is NOT a database?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-8dba-f48ef6fab357" class="">A. MySQL</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-ab9d-c1d0d6a7b6ee" class="">B. PostgreSQL</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-996e-e09c22d74180" class="">C. Excel</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-b6e6-d72221e5e8df" class="">D. MongoDB</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8192-82b2-f58c2ca37a10"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8132-a8ca-d79779c8df20" class="">3. In database terminology, a row is also called a:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-b2c3-ee08ed2b602f" class="">A. Column</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-9bf0-d83fa0fdcd4c" class="">B. Table</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-9776-d84316503840" class="">C. Record</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-a1b3-d41a1d174865" class="">D. Schema</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ca-b9c0-c63545c2953c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-88de-f81798575b1c" class="">4. SQL is best described as:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-acbe-e1e06c2de3be" class="">A. A programming language</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-aeb4-efc6764e550d" class="">B. A database</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-b616-f13b136a4d35" class="">C. A query language</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-9c0f-d4218564439f" class="">D. A server</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81da-9e31-d9f2c2ec22f6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8184-90e0-c9e97c92489e" class="">5. MySQL is:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-a42c-e5a0f7446db9" class="">A. A language</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-9cf4-d37b4785d046" class="">B. A database software</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-9619-d559ba9e7044" class="">C. A frontend framework</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-aa07-e4a3607e3207" class="">D. An ORM</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8133-a3ed-dcef0da09caf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81df-bbfd-cf29e4d55316" class="">6. Where does SQL actually run?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-87a2-e8181c02fea2" class="">A. Browser</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-8429-d5d363a08acd" class="">B. Frontend</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-9a48-eb2ceb159c62" class="">C. Backend server</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-abda-fa94707945c4" class="">D. User’s device</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-abb0-cf016db63a07"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8108-b581-ce5a3eb32d90" class="">7. Which command lists all databases on a MySQL server?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8099-ff7564e05fcb" class="">A. LIST DATABASES</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8590-e825138cafd1" class="">B. SHOW DATABASES</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-8ea3-f73e04b4a73b" class="">C. GET DATABASES</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-99e1-fbc011b12db5" class="">D. DISPLAY DATABASES</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81eb-b503-c0fdac862a09"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-a78d-e6d4af0b3bcd" class="">8. Why is <code>USE company_db;</code> important?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-adfa-ee19151274cf" class="">A. It creates a database</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-b66d-d4140a7dfb26" class="">B. It deletes a database</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-8fa5-ff68f4468a31" class="">C. It selects the working database</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-a888-ea96391d41d4" class="">D. It backs up data</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-a620-cdda0ea56159"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8163-b34e-f20c04ab2feb" class="">9. Which datatype should NEVER be used for money?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-a92c-f1ed69d9ed85" class="">A. INT</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-a478-d7e6cad1e6de" class="">B. DECIMAL</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-8e5a-cd77dd9fdee1" class="">C. FLOAT</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-a46e-f25c18245566" class="">D. VARCHAR</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8153-9a51-f4a2f9a6c919"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a6-8fff-e302cbdd48ec" class="">10. What does <code>PRIMARY KEY</code> ensure?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-8afd-fdb524efa6ca" class="">A. Fast queries</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-ab17-d44e1b131046" class="">B. Unique identification of rows</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-bd6a-e93c36c3213c" class="">C. Automatic insertion</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-ae4c-f88aec0e650d" class="">D. Default values</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fe-b9cb-e4e7ff0b18d6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8173-948d-d63b02782447" class="">11. What does <code>AUTO_INCREMENT</code> do?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-aff1-d0be572d1994" class="">A. Increases salary automatically</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-8a23-c96e1a1e8809" class="">B. Generates unique IDs automatically</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-89fd-ed1f470c8e7b" class="">C. Sorts records</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-acf5-e51a539e5518" class="">D. Deletes duplicates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8152-aa6a-ca7c9cbb5929"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8177-895d-e7be6fc18cf2" class="">12. Which command inserts data into a table?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-bad0-d32ece5c8797" class="">A. ADD</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-b08c-da5c56b9affb" class="">B. UPDATE</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-aaa7-e0719b6c5342" class="">C. INSERT</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-ae73-e0923c9b94c4" class="">D. CREATE</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c6-9fb4-e0132533927d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8110-9919-d4165acac2c8" class="">13. Why should column names always be specified in INSERT queries?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-a8d9-ecfc625a0bd8" class="">A. Faster execution</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-ab57-e7203659bd27" class="">B. Cleaner output</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-aa8a-d56958f81f2d" class="">C. Prevent schema-related bugs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-86f5-d2f617a5fce9" class="">D. Mandatory syntax</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c6-9917-d27bd7f34411"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d1-84d9-c12a91847b6d" class="">14. What does <code>SELECT * FROM users;</code> do?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-ad2c-fe9569e78809" class="">A. Deletes users</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-84e2-ec2d3d3f88de" class="">B. Updates users</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-906a-f57d21a0b97b" class="">C. Fetches all columns and rows</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-be87-d807c3bac790" class="">D. Counts users</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dc-b3dd-f3edadf324eb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-bed2-c97e4990c7a8" class="">15. Why is <code>SELECT *</code> avoided in production?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-b7e0-cd67e28c0744" class="">A. It is invalid</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-b1a1-f0684d77017e" class="">B. It is slow and unsafe</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-b3fc-e0175cc71d86" class="">C. It deletes data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-a856-d330513acf7c" class="">D. It causes errors</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b5-8a72-e868563d4e20"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8161-ac95-fe04426f6638" class="">16. What does <code>ORDER BY created_at DESC</code> mean?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-bb9e-ef2568da4814" class="">A. Oldest data first</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-bb5b-d98c30533a2b" class="">B. Random order</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-ae8d-f538c81e7f34" class="">C. Newest data first</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-ae66-e25e3abd615c" class="">D. Alphabetical order</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8186-99c9-ddf29a185aff"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-a869-f96ad48126c3" class="">17. Which clause is used to filter rows?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-9c31-e4e6f1fecb6f" class="">A. FROM</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-be17-fd7b9257b06d" class="">B. SELECT</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-827a-cb7f0055177c" class="">C. WHERE</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-b667-d8bc014d826d" class="">D. LIMIT</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d0-866e-ebb6dc0b3dae"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8190-ba22-c78652b6e531" class="">18. What does <code>BETWEEN 40000 AND 80000</code> include?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-8ad5-d1035a75568f" class="">A. Only values inside the range</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-b97c-c8e22c9ad146" class="">B. Excludes 40000 and 80000</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-bce1-dddf19da6834" class="">C. Includes both ends</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-a5c4-f7236af4eb59" class="">D. Only integers</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819e-b854-cee263e008ea"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d5-a1dd-fb20ec2ae470" class="">19. What happens if UPDATE is run without WHERE?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-8a51-db1fdd811a8c" class="">A. Error occurs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-9d6f-db16411c0a01" class="">B. Only one row updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-ad4a-db65823d7635" class="">C. All rows update</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-b911-fe2c1de4c355" class="">D. Nothing happens</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-942c-ed2abc5d6ae2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817e-b59f-d04b615178b7" class="">20. What does <code>COUNT(*)</code> return?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-8800-f2d9111fbc7d" class="">A. Number of columns</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-98c2-d16d57cbd3bd" class="">B. Number of non-null values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-86db-f480690a5271" class="">C. Number of rows</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-bfbc-c1efa09dfff6" class="">D. Sum of values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-a66d-fefc0f4961cc" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-8777-f5f11d433f38" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b2c1-e4f059d164c0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-b1ae-f328ab7234d0" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81dc-aeae-eecb1f51730c" class="">Case Study 1</h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-bf65-dd980f0cf96d" class="">CREATE TABLE orders (<br/>id INT AUTO_INCREMENT PRIMARY KEY,<br/>customer_name VARCHAR(100) NOT NULL,<br/>product_name VARCHAR(100) NOT NULL,<br/>category VARCHAR(50),<br/>quantity INT NOT NULL,<br/>price DECIMAL(10,2) NOT NULL,<br/>order_status VARCHAR(20),<br/>is_paid BOOLEAN DEFAULT false,<br/>order_date DATE,<br/>created_at DATETIME<br/>);</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-8c97-d82a85e8c702" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-849a-e4f04d1b8fb7" class="">INSERT INTO orders<br/>(customer_name, product_name, category, quantity, price, order_status, is_paid, order_date, created_at)<br/>VALUES<br/>(&#x27;Aarav Sharma&#x27;,&#x27;Laptop&#x27;,&#x27;Electronics&#x27;,1,65000,&#x27;Delivered&#x27;,true,&#x27;2024-01-01&#x27;,&#x27;2024-01-01 10:00:00&#x27;),<br/>(&#x27;Vivaan Patel&#x27;,&#x27;Mouse&#x27;,&#x27;Electronics&#x27;,2,800,&#x27;Delivered&#x27;,true,&#x27;2024-01-02&#x27;,&#x27;2024-01-02 11:00:00&#x27;),<br/>(&#x27;Aditya Verma&#x27;,&#x27;Keyboard&#x27;,&#x27;Electronics&#x27;,1,2500,&#x27;Cancelled&#x27;,false,&#x27;2024-01-03&#x27;,&#x27;2024-01-03 12:00:00&#x27;),<br/>(&#x27;Vihaan Mehta&#x27;,&#x27;Office Chair&#x27;,&#x27;Furniture&#x27;,1,12000,&#x27;Delivered&#x27;,true,&#x27;2024-01-04&#x27;,&#x27;2024-01-04 13:00:00&#x27;),<br/>(&#x27;Arjun Singh&#x27;,&#x27;Desk Lamp&#x27;,&#x27;Furniture&#x27;,2,1500,&#x27;Pending&#x27;,false,&#x27;2024-01-05&#x27;,&#x27;2024-01-05 14:00:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-accc-c4f787f33da8" class="">(&#x27;Sai Reddy&#x27;,&#x27;Mobile Phone&#x27;,&#x27;Electronics&#x27;,1,22000,&#x27;Delivered&#x27;,true,&#x27;2024-01-06&#x27;,&#x27;2024-01-06 10:30:00&#x27;),<br/>(&#x27;Krishna Iyer&#x27;,&#x27;Headphones&#x27;,&#x27;Electronics&#x27;,1,3000,&#x27;Delivered&#x27;,true,&#x27;2024-01-07&#x27;,&#x27;2024-01-07 11:30:00&#x27;),<br/>(&#x27;Rohan Das&#x27;,&#x27;Backpack&#x27;,&#x27;Accessories&#x27;,1,1800,&#x27;Pending&#x27;,false,&#x27;2024-01-08&#x27;,&#x27;2024-01-08 12:30:00&#x27;),<br/>(&#x27;Ananya Gupta&#x27;,&#x27;Notebook&#x27;,&#x27;Stationery&#x27;,5,100,&#x27;Delivered&#x27;,true,&#x27;2024-01-09&#x27;,&#x27;2024-01-09 13:30:00&#x27;),<br/>(&#x27;Ishita Jain&#x27;,&#x27;Pen Set&#x27;,&#x27;Stationery&#x27;,3,250,&#x27;Delivered&#x27;,true,&#x27;2024-01-10&#x27;,&#x27;2024-01-10 14:30:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-a1e6-f2e07e76d909" class="">(&#x27;Neha Kapoor&#x27;,&#x27;Water Bottle&#x27;,&#x27;Accessories&#x27;,2,500,&#x27;Cancelled&#x27;,false,&#x27;2024-01-11&#x27;,&#x27;2024-01-11 10:00:00&#x27;),<br/>(&#x27;Pooja Malhotra&#x27;,&#x27;Monitor&#x27;,&#x27;Electronics&#x27;,1,14000,&#x27;Delivered&#x27;,true,&#x27;2024-01-12&#x27;,&#x27;2024-01-12 11:00:00&#x27;),<br/>(&#x27;Rahul Khanna&#x27;,&#x27;Keyboard&#x27;,&#x27;Electronics&#x27;,2,2600,&#x27;Delivered&#x27;,true,&#x27;2024-01-13&#x27;,&#x27;2024-01-13 12:00:00&#x27;),<br/>(&#x27;Kunal Bansal&#x27;,&#x27;Laptop Stand&#x27;,&#x27;Accessories&#x27;,1,1500,&#x27;Pending&#x27;,false,&#x27;2024-01-14&#x27;,&#x27;2024-01-14 13:00:00&#x27;),<br/>(&#x27;Amit Mishra&#x27;,&#x27;Router&#x27;,&#x27;Electronics&#x27;,1,3200,&#x27;Delivered&#x27;,true,&#x27;2024-01-15&#x27;,&#x27;2024-01-15 14:00:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-8dc4-ddfc2d259d9b" class="">(&#x27;Suresh Yadav&#x27;,&#x27;Tablet&#x27;,&#x27;Electronics&#x27;,1,18000,&#x27;Delivered&#x27;,true,&#x27;2024-01-16&#x27;,&#x27;2024-01-16 10:15:00&#x27;),<br/>(&#x27;Nikhil Arora&#x27;,&#x27;Desk&#x27;,&#x27;Furniture&#x27;,1,9000,&#x27;Delivered&#x27;,true,&#x27;2024-01-17&#x27;,&#x27;2024-01-17 11:15:00&#x27;),<br/>(&#x27;Deepak Chauhan&#x27;,&#x27;Mouse Pad&#x27;,&#x27;Accessories&#x27;,3,300,&#x27;Pending&#x27;,false,&#x27;2024-01-18&#x27;,&#x27;2024-01-18 12:15:00&#x27;),<br/>(&#x27;Manish Pandey&#x27;,&#x27;Notebook&#x27;,&#x27;Stationery&#x27;,10,90,&#x27;Delivered&#x27;,true,&#x27;2024-01-19&#x27;,&#x27;2024-01-19 13:15:00&#x27;),<br/>(&#x27;Sanjay Roy&#x27;,&#x27;Printer&#x27;,&#x27;Electronics&#x27;,1,11000,&#x27;Cancelled&#x27;,false,&#x27;2024-01-20&#x27;,&#x27;2024-01-20 14:15:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-a3e8-e69ebbf0846f" class="">(&#x27;Ritika Sen&#x27;,&#x27;Webcam&#x27;,&#x27;Electronics&#x27;,1,4500,&#x27;Delivered&#x27;,true,&#x27;2024-01-21&#x27;,&#x27;2024-01-21 10:00:00&#x27;),<br/>(&#x27;Sneha Kulkarni&#x27;,&#x27;Desk Organizer&#x27;,&#x27;Furniture&#x27;,1,1200,&#x27;Delivered&#x27;,true,&#x27;2024-01-22&#x27;,&#x27;2024-01-22 11:00:00&#x27;),<br/>(&#x27;Pankaj Tiwari&#x27;,&#x27;Chair&#x27;,&#x27;Furniture&#x27;,2,6000,&#x27;Pending&#x27;,false,&#x27;2024-01-23&#x27;,&#x27;2024-01-23 12:00:00&#x27;),<br/>(&#x27;Ashish Goyal&#x27;,&#x27;Smart Watch&#x27;,&#x27;Electronics&#x27;,1,5500,&#x27;Delivered&#x27;,true,&#x27;2024-01-24&#x27;,&#x27;2024-01-24 13:00:00&#x27;),<br/>(&#x27;Vikas Saxena&#x27;,&#x27;Calculator&#x27;,&#x27;Stationery&#x27;,1,700,&#x27;Delivered&#x27;,true,&#x27;2024-01-25&#x27;,&#x27;2024-01-25 14:00:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-b06a-f6e40929e2f2" class="">(&#x27;Mehul Shah&#x27;,&#x27;Power Bank&#x27;,&#x27;Electronics&#x27;,1,2000,&#x27;Delivered&#x27;,true,&#x27;2024-01-26&#x27;,&#x27;2024-01-26 10:30:00&#x27;),<br/>(&#x27;Hardik Joshi&#x27;,&#x27;Tablet Cover&#x27;,&#x27;Accessories&#x27;,1,800,&#x27;Pending&#x27;,false,&#x27;2024-01-27&#x27;,&#x27;2024-01-27 11:30:00&#x27;),<br/>(&#x27;Pranav Kulkarni&#x27;,&#x27;Keyboard&#x27;,&#x27;Electronics&#x27;,1,2700,&#x27;Delivered&#x27;,true,&#x27;2024-01-28&#x27;,&#x27;2024-01-28 12:30:00&#x27;),<br/>(&#x27;Alok Tripathi&#x27;,&#x27;Laptop&#x27;,&#x27;Electronics&#x27;,1,70000,&#x27;Delivered&#x27;,true,&#x27;2024-01-29&#x27;,&#x27;2024-01-29 13:30:00&#x27;),<br/>(&#x27;Shubham Agarwal&#x27;,&#x27;Pen Drive&#x27;,&#x27;Accessories&#x27;,2,600,&#x27;Delivered&#x27;,true,&#x27;2024-01-30&#x27;,&#x27;2024-01-30 14:30:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-862c-c29ce13468f5" class="">(&#x27;Ravi Prakash&#x27;,&#x27;Monitor&#x27;,&#x27;Electronics&#x27;,1,13000,&#x27;Pending&#x27;,false,&#x27;2024-02-01&#x27;,&#x27;2024-02-01 10:00:00&#x27;),<br/>(&#x27;Karthik Nair&#x27;,&#x27;Desk Lamp&#x27;,&#x27;Furniture&#x27;,1,1600,&#x27;Delivered&#x27;,true,&#x27;2024-02-02&#x27;,&#x27;2024-02-02 11:00:00&#x27;),<br/>(&#x27;Siddharth Rao&#x27;,&#x27;Notebook&#x27;,&#x27;Stationery&#x27;,6,95,&#x27;Delivered&#x27;,true,&#x27;2024-02-03&#x27;,&#x27;2024-02-03 12:00:00&#x27;),<br/>(&#x27;Varun Mallick&#x27;,&#x27;Mouse&#x27;,&#x27;Electronics&#x27;,1,750,&#x27;Cancelled&#x27;,false,&#x27;2024-02-04&#x27;,&#x27;2024-02-04 13:00:00&#x27;),<br/>(&#x27;Abhishek Soni&#x27;,&#x27;Laptop Stand&#x27;,&#x27;Accessories&#x27;,1,1400,&#x27;Delivered&#x27;,true,&#x27;2024-02-05&#x27;,&#x27;2024-02-05 14:00:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-b288-f9577b205eee" class="">(&#x27;Mohit Chawla&#x27;,&#x27;Router&#x27;,&#x27;Electronics&#x27;,1,3500,&#x27;Delivered&#x27;,true,&#x27;2024-02-06&#x27;,&#x27;2024-02-06 10:30:00&#x27;),<br/>(&#x27;Tarun Bhatia&#x27;,&#x27;Desk&#x27;,&#x27;Furniture&#x27;,1,9500,&#x27;Delivered&#x27;,true,&#x27;2024-02-07&#x27;,&#x27;2024-02-07 11:30:00&#x27;),<br/>(&#x27;Naveen Khatri&#x27;,&#x27;Webcam&#x27;,&#x27;Electronics&#x27;,1,4800,&#x27;Pending&#x27;,false,&#x27;2024-02-08&#x27;,&#x27;2024-02-08 12:30:00&#x27;),<br/>(&#x27;Harsh Vardhan&#x27;,&#x27;Headphones&#x27;,&#x27;Electronics&#x27;,1,3200,&#x27;Delivered&#x27;,true,&#x27;2024-02-09&#x27;,&#x27;2024-02-09 13:30:00&#x27;),<br/>(&#x27;Yogesh Solanki&#x27;,&#x27;Office Chair&#x27;,&#x27;Furniture&#x27;,1,12500,&#x27;Delivered&#x27;,true,&#x27;2024-02-10&#x27;,&#x27;2024-02-10 14:30:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-9eef-f2234ab4b95b" class="">(&#x27;Aakash Tomar&#x27;,&#x27;Power Bank&#x27;,&#x27;Electronics&#x27;,2,2100,&#x27;Delivered&#x27;,true,&#x27;2024-02-11&#x27;,&#x27;2024-02-11 10:00:00&#x27;),<br/>(&#x27;Rohit Choudhary&#x27;,&#x27;Tablet&#x27;,&#x27;Electronics&#x27;,1,19000,&#x27;Pending&#x27;,false,&#x27;2024-02-12&#x27;,&#x27;2024-02-12 11:00:00&#x27;),<br/>(&#x27;Gaurav Bhatt&#x27;,&#x27;Printer&#x27;,&#x27;Electronics&#x27;,1,11500,&#x27;Delivered&#x27;,true,&#x27;2024-02-13&#x27;,&#x27;2024-02-13 12:00:00&#x27;),<br/>(&#x27;Sameer Sheikh&#x27;,&#x27;Desk Organizer&#x27;,&#x27;Furniture&#x27;,2,1300,&#x27;Delivered&#x27;,true,&#x27;2024-02-14&#x27;,&#x27;2024-02-14 13:00:00&#x27;),<br/>(&#x27;Imran Khan&#x27;,&#x27;Calculator&#x27;,&#x27;Stationery&#x27;,1,750,&#x27;Delivered&#x27;,true,&#x27;2024-02-15&#x27;,&#x27;2024-02-15 14:00:00&#x27;);</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-a4b9-d2439ed8b3e2" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81de-8493-d64d27edf3c2" class="">Q1. Fetch all <strong>paid orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-aaca-f4f5abbfa6fe" class="">Q2. Show <strong>latest 5 orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-bd80-daa59158422d" class="">Q3. Get all <strong>Electronics orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d1-a474-f55b02b04070" class="">Q4. List orders where <strong>quantity &gt; 1</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-917a-d929a67e6af8" class="">Q5. Show orders with <strong>price between 1000 and 5000</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818c-bc70-ee5852e4caed" class="">Q6. Fetch <strong>unique categories</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818f-942e-d50feb46102a" class="">Q7. Find <strong>cancelled orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818d-bb44-e702c28a552c" class="">Q8. Show customer name &amp; product for <strong>unpaid orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8171-8eec-c9c9d5f6e0df" class="">Q9. Get all orders from <strong>January 2024</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-add9-efaa5e635f2c" class="">Q10. Sort orders by <strong>highest price first</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-8519-e00c5fa552e4" class="">Q11. Count total orders</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8152-8d5e-f8c11fb10104" class="">Q12. Count paid orders</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81df-85df-fcbf1b19bed1" class="">Q13. Find total revenue from paid orders</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-a168-f4c2c12eb3bb" class="">Q14. Find average order price</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819b-b82f-e309a7ca1eb2" class="">Q15. Get highest priced order</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8179-82dd-ed5a060123c6" class="">Q16. Get lowest priced order</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ee-8642-ced905e9efa3" class="">Q17. Get all <strong>Furniture orders</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8197-a22d-da989e6d4af7" class="">Q18. Get orders where product name contains <strong>“Laptop”</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f1-a823-d37387dab3e4" class="">Q19. Get unpaid orders sorted by <strong>latest first</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8177-98bf-f187a3d9e18c" class="">Q20. Soft-cancel an order (safe update)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a8d2-d692001cd2f8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-808a-de8238352f75" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-8f08-eba803926fa4" class="">CREATE TABLE attendance (<br/>id INT AUTO_INCREMENT PRIMARY KEY,<br/>student_name VARCHAR(100) NOT NULL,<br/>course VARCHAR(50) NOT NULL,<br/>attendance_date DATE NOT NULL,<br/>status VARCHAR(10),          -- Present / Absent<br/>is_late BOOLEAN DEFAULT false,<br/>created_at DATETIME<br/>);</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-ba13-f46d47c7f569" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a8b6-ce01d4b46cf8" class="">INSERT INTO attendance<br/>(student_name, course, attendance_date, status, is_late, created_at)<br/>VALUES<br/>(&#x27;Aarav Sharma&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-01&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-01 09:05:00&#x27;),<br/>(&#x27;Vivaan Patel&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-01&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-01 09:12:00&#x27;),<br/>(&#x27;Aditya Verma&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-01&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-01 09:00:00&#x27;),<br/>(&#x27;Vihaan Mehta&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-01&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-01 09:02:00&#x27;),<br/>(&#x27;Arjun Singh&#x27;,&#x27;Python&#x27;,&#x27;2024-01-01&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-01 09:01:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-ae82-e6547cc14715" class="">(&#x27;Sai Reddy&#x27;,&#x27;Python&#x27;,&#x27;2024-01-02&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-02 09:10:00&#x27;),<br/>(&#x27;Krishna Iyer&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-02&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-02 09:00:00&#x27;),<br/>(&#x27;Rohan Das&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-02&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-02 09:03:00&#x27;),<br/>(&#x27;Ananya Gupta&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-02&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-02 09:04:00&#x27;),<br/>(&#x27;Ishita Jain&#x27;,&#x27;Python&#x27;,&#x27;2024-01-02&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-02 09:15:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-839f-ed7311841bd8" class="">(&#x27;Neha Kapoor&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-03&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-03 09:01:00&#x27;),<br/>(&#x27;Pooja Malhotra&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-03&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-03 09:02:00&#x27;),<br/>(&#x27;Rahul Khanna&#x27;,&#x27;Python&#x27;,&#x27;2024-01-03&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-03 09:00:00&#x27;),<br/>(&#x27;Kunal Bansal&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-03&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-03 09:18:00&#x27;),<br/>(&#x27;Amit Mishra&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-03&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-03 09:05:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-b230-ee01cabda327" class="">(&#x27;Suresh Yadav&#x27;,&#x27;Python&#x27;,&#x27;2024-01-04&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-04 09:01:00&#x27;),<br/>(&#x27;Nikhil Arora&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-04&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-04 09:02:00&#x27;),<br/>(&#x27;Deepak Chauhan&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-04&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-04 09:00:00&#x27;),<br/>(&#x27;Manish Pandey&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-04&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-04 09:14:00&#x27;),<br/>(&#x27;Sanjay Roy&#x27;,&#x27;Python&#x27;,&#x27;2024-01-04&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-04 09:03:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-adb3-c5ec1d0456cd" class="">(&#x27;Ritika Sen&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-05&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-05 09:02:00&#x27;),<br/>(&#x27;Sneha Kulkarni&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-05&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-05 09:01:00&#x27;),<br/>(&#x27;Pankaj Tiwari&#x27;,&#x27;Python&#x27;,&#x27;2024-01-05&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-05 09:00:00&#x27;),<br/>(&#x27;Ashish Goyal&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-05&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-05 09:16:00&#x27;),<br/>(&#x27;Vikas Saxena&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-05&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-05 09:03:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-8510-c029b786a252" class="">(&#x27;Mehul Shah&#x27;,&#x27;Python&#x27;,&#x27;2024-01-06&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-06 09:02:00&#x27;),<br/>(&#x27;Hardik Joshi&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-06&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-06 09:20:00&#x27;),<br/>(&#x27;Pranav Kulkarni&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-06&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-06 09:00:00&#x27;),<br/>(&#x27;Alok Tripathi&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-06&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-06 09:01:00&#x27;),<br/>(&#x27;Shubham Agarwal&#x27;,&#x27;Python&#x27;,&#x27;2024-01-06&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-06 09:04:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-886e-c784c20a15e0" class="">(&#x27;Ravi Prakash&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-07&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-07 09:02:00&#x27;),<br/>(&#x27;Karthik Nair&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-07&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-07 09:03:00&#x27;),<br/>(&#x27;Siddharth Rao&#x27;,&#x27;Python&#x27;,&#x27;2024-01-07&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-07 09:00:00&#x27;),<br/>(&#x27;Varun Mallick&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-07&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-07 09:19:00&#x27;),<br/>(&#x27;Abhishek Soni&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-07&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-07 09:05:00&#x27;),</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-b0eb-dc5bd3a99ab1" class="">(&#x27;Mohit Chawla&#x27;,&#x27;Python&#x27;,&#x27;2024-01-08&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-08 09:02:00&#x27;),<br/>(&#x27;Tarun Bhatia&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-08&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-08 09:01:00&#x27;),<br/>(&#x27;Naveen Khatri&#x27;,&#x27;Data Science&#x27;,&#x27;2024-01-08&#x27;,&#x27;Absent&#x27;,false,&#x27;2024-01-08 09:00:00&#x27;),<br/>(&#x27;Harsh Vardhan&#x27;,&#x27;Web Development&#x27;,&#x27;2024-01-08&#x27;,&#x27;Present&#x27;,true,&#x27;2024-01-08 09:17:00&#x27;),<br/>(&#x27;Yogesh Solanki&#x27;,&#x27;Python&#x27;,&#x27;2024-01-08&#x27;,&#x27;Present&#x27;,false,&#x27;2024-01-08 09:03:00&#x27;);</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-a334-c8e1c1fbb819" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-a4d5-ff6a91e0c491" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-b206-ecd405b6d8ef" class="">Q1. Fetch all <strong>present students</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819b-bdf8-f49d5c7a18ac" class="">Q2. Fetch all <strong>absent students</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-9105-fabeef64923f" class="">Q3. Get attendance of <strong>Web Development</strong> course</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-87b6-f8c120ccf5c7" class="">Q4. Show students who came <strong>late</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b3-90b8-da580045c33e" class="">Q5. Get attendance for <strong>2024-01-05</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8166-952c-f499cfe5259c" class="">Q6. List <strong>unique courses</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8111-b38d-c82bc43bde8f" class="">Q7. Show <strong>present but late</strong> students</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-aa0e-d0febc287a36" class="">Q8. Show student names &amp; course for <strong>absent records</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8183-b6ba-ffb7c35643cc" class="">Q9. Get records ordered by <strong>latest entry first</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810d-a53a-d3151ba53262" class="">Q10. Get <strong>first 5 attendance records</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b7-aefa-f012abda753b" class="">Q11. Count <strong>total attendance records</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-b3f2-d28ec55a8b37" class="">Q12. Count <strong>present students</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b8-b939-f79e94916e7c" class="">Q13. Count <strong>absent students</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-b9ea-c8b64c9399f7" class="">Q14. Count students who came <strong>late</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8164-a28e-da8627ce4c75" class="">Q15. Count attendance for <strong>Python course</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ff-953f-d02754cb7009" class="">Q16. Fetch attendance between <strong>two dates</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-a9b6-e9d9540089d9" class="">Q17. Find students whose name starts with <strong>A</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810f-ba16-f101f66e79fc" class="">Q18. Get <strong>latest present students</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-b3b5-fe1d8d881ef9" class="">Q19. Fetch records where course is <strong>Web Development or Python</strong></h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-b55d-d17cc24d3f7a" class="">Q20. Mark a student as <strong>Absent (Safe Update)</strong></h3></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

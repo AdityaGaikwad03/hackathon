@@ -1,0 +1,723 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Acciojob - MERN - Jay Abhani</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-813e-b5e2-cf05e55a0e78" class="page sans"><header><h1 class="page-title" dir="auto">Acciojob - MERN - Jay Abhani</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-ba59-fcdb3eadeab3" class="">Basic Problems</p></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8192-b052-d24545b0c60b" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Basic%20Problems%202da21d28a6b38192b052d24545b0c60b.html">Basic Problems</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81df-bc56-c374166fd31a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Variables%20and%20Data%20Types%20-%20Practice%202da21d28a6b381dfbc56c374166fd31a.html">Variables and Data Types - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-813e-ba29-c3916f378c54" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Operators%202da21d28a6b3813eba29c3916f378c54.html">Operators</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-811a-8bbe-e43b3747516e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Operators%20-%20Practice%202da21d28a6b3811a8bbee43b3747516e.html">Operators - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81cd-9f1d-fda12941c878" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Conditions%202da21d28a6b381cd9f1dfda12941c878.html">Conditions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8125-a9e7-dee966b7aef0" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Week%201%20Contest%202da21d28a6b38125a9e7dee966b7aef0.html">Week 1 Contest</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8131-aee4-e9f925fa69a9" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Loops%202da21d28a6b38131aee4e9f925fa69a9.html">Loops</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8121-bf39-ce0b75b74127" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Loops%20Practice%202da21d28a6b38121bf39ce0b75b74127.html">Loops Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8113-9835-ff65d4669cb5" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Patterns%20-%20Practice%202da21d28a6b381139835ff65d4669cb5.html">Patterns - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-810a-ad7d-e1db4cab6e9a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Arrays%20Practice%202da21d28a6b3810aad7de1db4cab6e9a.html">Arrays Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8145-990f-e4e0a0ab8540" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Conditions%20-%20Practice%202da21d28a6b38145990fe4e0a0ab8540.html">Conditions - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8106-9c40-d2ffc875acb0" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Nested%20Arrays%20Practice%202da21d28a6b381069c40d2ffc875acb0.html">Nested Arrays Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a1-b34d-edf22ad8f90c" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Nested%20Arrays%202da21d28a6b381a1b34dedf22ad8f90c.html">Nested Arrays</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ab-837d-d0133e83ecaf" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/MCQs%20Practice%201%20-%20Output%20based,%20conditions,%20Loops%20%202da21d28a6b381ab837dd0133e83ecaf.html">MCQs Practice 1 - Output based, conditions, Loops and Arrays</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-812c-8ad5-cd13c6b2c529" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Objects%202da21d28a6b3812c8ad5cd13c6b2c529.html">Objects</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b9-97f3-c63f19d00644" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Searching%20Algos%202da21d28a6b381b997f3c63f19d00644.html">Searching Algos</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81d5-9e2d-c1acea7d3a40" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Map%202da21d28a6b381d59e2dc1acea7d3a40.html">Map</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a5-88cf-e05e780a2626" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Destructuring%202da21d28a6b381a588cfe05e780a2626.html">Destructuring</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8187-8068-e3d4e382cb11" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Spread%20and%20Rest%20Operators%202da21d28a6b381878068e3d4e382cb11.html">Spread and Rest Operators</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81fe-9de2-ec4d8b54dd90" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Loop%20Day%202%20-%202%20Problems%202da21d28a6b381fe9de2ec4d8b54dd90.html">Loop Day 2 - 2 Problems</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b2-9164-ee333f1f8a9a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Find%20Path%20in%20Object%202da21d28a6b381b29164ee333f1f8a9a.html">Find Path in Object</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81d5-9bb8-d597c6fe0006" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Nested%20Array%20-%201%202da21d28a6b381d59bb8d597c6fe0006.html">Nested Array - 1</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8114-a5bc-df6a225cda7b" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Strings%202da21d28a6b38114a5bcdf6a225cda7b.html">Strings</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81bc-8cde-fb637b7b78d1" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Strings%20-%20Practice%202da21d28a6b381bc8cdefb637b7b78d1.html">Strings - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8114-94ba-d378bf3fb917" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Set%202da21d28a6b3811494bad378bf3fb917.html">Set</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-816a-a991-c67cb637955f" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Regex%20-%20Practice%202da21d28a6b3816aa991c67cb637955f.html">Regex - Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81df-84f4-eee5f9d3b975" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Interview%20Questions%20-%201%202da21d28a6b381df84f4eee5f9d3b975.html">Interview Questions - 1</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-814f-b04f-f65e8d689855" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Hoisting,%20Lexical%20Scoping%20and%20Closure%202da21d28a6b3814fb04ff65e8d689855.html">Hoisting, Lexical Scoping and Closure</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8102-8532-c150d9359358" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Sorting%20Day%203%202da21d28a6b381028532c150d9359358.html">Sorting Day 3</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-819a-aa0d-d79e2666f732" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Lexical%20Scoping%20and%20Closure%202da21d28a6b3819aaa0dd79e2666f732.html">Lexical Scoping and Closure</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a6-b936-db1c7aaab7c3" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Error%20Handling%20and%20Reduce%202da21d28a6b381a6b936db1c7aaab7c3.html">Error Handling and Reduce</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-a7d8-f0884f90d01b" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81e8-8560-feecf62dd39c" class="">F1</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ad-ba00-dbf45eee55c2" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/HTML%20Exercises%202da21d28a6b381adba00dbf45eee55c2.html">HTML Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-811d-8506-d4ecd19fb35d" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Foodies%20Delight%202da21d28a6b3811d8506d4ecd19fb35d.html">Foodies Delight</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81da-b445-f5b201aa7413" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/HTML%20Interview%20Questions%202da21d28a6b381dab445f5b201aa7413.html">HTML Interview Questions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-813d-ad0d-eafd09e0d80c" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%202da21d28a6b3813dad0deafd09e0d80c.html">CSS</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e3-b7fc-c23726a59215" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%20Activities%202da21d28a6b381e3b7fcc23726a59215.html">CSS Activities</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8163-9571-d99ccc43fcb2" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Flexbox%202da21d28a6b381639571d99ccc43fcb2.html">Flexbox</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8167-8302-deb747aa2c00" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%20Revision%20Exercises%202da21d28a6b381678302deb747aa2c00.html">CSS Revision Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81da-a4ac-d2db56756e2c" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%20Grid%202da21d28a6b381daa4acd2db56756e2c.html">CSS Grid</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-810d-b374-d7609bb81bf7" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%20Grid%20Exercises%202da21d28a6b3810db374d7609bb81bf7.html">CSS Grid Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8108-9232-d45d2c7314ce" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/CSS%20Adv%20Selectors%202da21d28a6b381089232d45d2c7314ce.html">CSS Adv Selectors</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8122-9763-f1a1c75b3caa" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Pseudo%20Classes%20and%20Elements%202da21d28a6b381229763f1a1c75b3caa.html">Pseudo Classes and Elements</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a3-8d17-c848733353cf" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/HTML%20CSS%20Interview%20Questions%202da21d28a6b381a38d17c848733353cf.html">HTML CSS Interview Questions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-813c-968a-ffc39944a40f" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Transition%202da21d28a6b3813c968affc39944a40f.html">Transition</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8179-b518-e71f105865c5" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Media%20Queries%202da21d28a6b38179b518e71f105865c5.html">Media Queries</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ad-b64c-cf7dbc6cc748" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Animation%202da21d28a6b381adb64ccf7dbc6cc748.html">Animation</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8122-9f85-e70e209669de" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Accessing%20DOM%202da21d28a6b381229f85e70e209669de.html">Accessing DOM</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-812d-a9e8-eb89b96007c8" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Practice%20Page%20I%202da21d28a6b3812da9e8eb89b96007c8.html">Practice Page I</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-819b-bf19-ce3aec2833d7" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/DOM%20Basics%20Exercises%202da21d28a6b3819bbf19ce3aec2833d7.html">DOM Basics Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81f7-8d1d-fd17ef4e87fa" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Event%20Propogation%202da21d28a6b381f78d1dfd17ef4e87fa.html">Event Propogation</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a2-97e9-de65c6f0c8bd" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/DOM%20Exercises%202da21d28a6b381a297e9de65c6f0c8bd.html">DOM Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8118-9d68-e538e7ee4632" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Form%20Handling%202da21d28a6b381189d68e538e7ee4632.html">Form Handling</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-816a-afc8-ca84ef2b1d3e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/SVG%202da21d28a6b3816aafc8ca84ef2b1d3e.html">SVG</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e0-bf03-eaad301a2452" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Bootstrap%20Exercises%202da21d28a6b381e0bf03eaad301a2452.html">Bootstrap Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-817d-b8d9-f0b237a4f364" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/DOM%20Basics%20Revision%20Exercises%202da21d28a6b3817db8d9f0b237a4f364.html">DOM Basics Revision Exercises</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8128-89cf-d94284aa02f5" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/DOM%20Basics%20Notes%202da21d28a6b3812889cfd94284aa02f5.html">DOM Basics Notes</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-815f-adf0-f887c5e2425e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Reflow%20Repaint%20and%20Fragment%202da21d28a6b3815fadf0f887c5e2425e.html">Reflow Repaint and Fragment</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8147-b15a-fa425ed44c97" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/JS%20Output%20Based%20Questions%202da21d28a6b38147b15afa425ed44c97.html">JS Output Based Questions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8109-bcdc-ea8a09cf39ae" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/OOP%20in%20JS%202da21d28a6b38109bcdcea8a09cf39ae.html">OOP in JS</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81c8-9ba3-e972c17f5e6b" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/OOP%20Assignments%202da21d28a6b381c89ba3e972c17f5e6b.html">OOP Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-811f-877a-de07927fbccd" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Quick%20Notes%20Board%202da21d28a6b3811f877ade07927fbccd.html">Quick Notes Board</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81f3-8719-e1466ee65177" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Lexical%20Scoping%20and%20Closure%202da21d28a6b381f38719e1466ee65177.html">Lexical Scoping and Closure</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81db-bbff-ce28356b6bd6" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Form%20Validation%202da21d28a6b381dbbbffce28356b6bd6.html">Form Validation</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8139-81ff-ee711316ab38" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Localstorage%202da21d28a6b3813981ffee711316ab38.html">Localstorage</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81c7-b503-d16d78eabd9a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Infinite%20Scrolling%202da21d28a6b381c7b503d16d78eabd9a.html">Infinite Scrolling</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8100-8919-e6f0b6e7055d" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/this,%20call,%20apply%20and%20bind%202da21d28a6b381008919e6f0b6e7055d.html">this, call, apply and bind</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e6-babd-c57db5803b40" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/OOP%20Pillars%202da21d28a6b381e6babdc57db5803b40.html">OOP Pillars</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8126-a574-e3992d9fe0c7" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/OOP%20Practice%202da21d28a6b38126a574e3992d9fe0c7.html">OOP Practice</a></figure></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81c8-b1a0-f0a647da907f" class="">Async JS</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8107-9694-ee22ccac2b31" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Callbacks,%20Promises%20and%20Fetch%202da21d28a6b381079694ee22ccac2b31.html">Callbacks, Promises and Fetch</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81fe-a733-c5b2b1c89cb0" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Async%20Basics%20Assignments%202da21d28a6b381fea733c5b2b1c89cb0.html">Async Basics Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b7-b54b-f059bc7e6444" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/setTomeout%20and%20setInterval%202da21d28a6b381b7b54bf059bc7e6444.html">setTomeout and setInterval</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81fc-a87b-c42dc392c736" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/setTimeout%20and%20setInterval%20Practice%202da21d28a6b381fca87bc42dc392c736.html">setTimeout and setInterval Practice</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8114-b6ea-dc3c042c1b40" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Callbacks%20and%20Callback%20Hell%202da21d28a6b38114b6eadc3c042c1b40.html">Callbacks and Callback Hell</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81cf-803a-ed4549a70b6e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promises%20-%20The%20Solution%202da21d28a6b381cf803aed4549a70b6e.html">Promises - The Solution</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-815e-aeed-c123df121b96" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promises%20-%20The%20Solution%20Assignments%202da21d28a6b3815eaeedc123df121b96.html">Promises - The Solution Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81d4-93a7-ef0a7b33b99a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Fetch%20API%20&amp;%20Real%20APIs%202da21d28a6b381d493a7ef0a7b33b99a.html">Fetch API &amp; Real APIs</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8171-a793-d7595d851c15" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Fetch%20API%20&amp;%20Real%20APIs%20Assignments%202da21d28a6b38171a793d7595d851c15.html">Fetch API &amp; Real APIs Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81a9-9091-e52f13b8c1cf" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promise%20APIs%202da21d28a6b381a99091e52f13b8c1cf.html">Promise APIs</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81af-bc7d-eb18df1f6d3b" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promise%20APIs%20Assignments%202da21d28a6b381afbc7deb18df1f6d3b.html">Promise APIs Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8184-9389-d363452ce444" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promise%20APIs%20Assignment%20II%202da21d28a6b381849389d363452ce444.html">Promise APIs Assignment II</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8132-87fb-ec681df97eb0" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Async%20Await%20Assignments%202da21d28a6b3813287fbec681df97eb0.html">Async Await Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e9-9004-f283337c4638" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Debouncing%20and%20Throttling%202da21d28a6b381e99004f283337c4638.html">Debouncing and Throttling</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-ab55-dc1b37fa6abb" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8152-879f-dfcaf23a0fe7" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Daily%20Goals%20Tracker%202da21d28a6b38152879fdfcaf23a0fe7.html">Daily Goals Tracker</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-8632-d67ac355138a" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-815a-83ea-cb750e854aeb" class="">TailwindCSS</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8151-a9e0-cae0619d6846" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Notes%202da21d28a6b38151a9e0cae0619d6846.html">Notes</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8163-9fd7-f130b6da48c6" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Reusable%20Components%202da21d28a6b381639fd7f130b6da48c6.html">Reusable Components</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8117-9f3d-f46906df6e69" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Project%202da21d28a6b381179f3df46906df6e69.html">Project</a></figure></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8130-989e-cab5baa0904b" class="">ReactJS</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8178-b3df-d53677ddcfac" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%201%20-%20ReactJS%20Introduction%20and%20Components%202da21d28a6b38178b3dfd53677ddcfac.html">Day 1 - ReactJS Introduction and Components</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81fc-8be7-e83832375c48" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%20-%201%20Assignments%202da21d28a6b381fc8be7e83832375c48.html">Day - 1 Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8176-a935-d4c0bb9ab494" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%202%20-%20Assignments%202da21d28a6b38176a935d4c0bb9ab494.html">Day 2 - Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-819d-a565-cba7e32e1cc9" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%203%20-%20Assignments%202da21d28a6b3819da565cba7e32e1cc9.html">Day 3 - Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8191-9757-ec51ab598cef" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%204%202da21d28a6b381919757ec51ab598cef.html">Day 4</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ba-a220-e65086a1cf22" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%205%202da21d28a6b381baa220e65086a1cf22.html">Day 5</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-816e-8ae8-eeef556d6c13" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%205%20Assignments%202da21d28a6b3816e8ae8eeef556d6c13.html">Day 5 Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b8-8e39-f935f43f9849" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%207%202da21d28a6b381b88e39f935f43f9849.html">Day 7</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-815c-899e-d8d1d4c9c934" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%207%20Assignments%202da21d28a6b3815c899ed8d1d4c9c934.html">Day 7 Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b7-8967-c44a310dbb96" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Day%208%20Assignments%202da21d28a6b381b78967c44a310dbb96.html">Day 8 Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ed-b8e3-d522168f38a4" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Routing%20Assignments%202da21d28a6b381edb8e3d522168f38a4.html">Routing Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ed-aea5-d77e7e42aced" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Reuting%202da21d28a6b381edaea5d77e7e42aced.html">Reuting</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8172-ba43-f49ae1543f56" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Portal%20Assignments%202da21d28a6b38172ba43f49ae1543f56.html">Portal Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8184-8a4c-f689fb577dfc" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/MoodChef%202da21d28a6b381848a4cf689fb577dfc.html">MoodChef</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81cc-a969-d9165bf4acea" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Virtual%20DOM%202da21d28a6b381cca969d9165bf4acea.html">Virtual DOM</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8151-bf85-f8dfc23bbdc5" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Context%20APi%202da21d28a6b38151bf85f8dfc23bbdc5.html">Context APi</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81f3-a659-ccc6a0bbb361" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Context%20API%20Assignments%202da21d28a6b381f3a659ccc6a0bbb361.html">Context API Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e4-81ed-f5f5064bcce0" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Interview%20Approach%202da21d28a6b381e481edf5f5064bcce0.html">Interview Approach</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-813e-a0aa-d635ec3f0b1b" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/ReactJS%20Cheatsheet%202da21d28a6b3813ea0aad635ec3f0b1b.html">ReactJS Cheatsheet</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81c7-bfba-f7121c68c8d2" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/ReactJS%20Interview%20Questions%202da21d28a6b381c7bfbaf7121c68c8d2.html">ReactJS Interview Questions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81ed-98b2-ffc2f20b59df" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/useRef%20Assignments%202da21d28a6b381ed98b2ffc2f20b59df.html">useRef Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8196-acdc-ef4fba203da6" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/useMemo%20and%20useCallback%20Assignments%202da21d28a6b38196acdcef4fba203da6.html">useMemo and useCallback Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8164-9986-d742c40c2bab" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/useMemo%20and%20useCallback%202da21d28a6b381649986d742c40c2bab.html">useMemo and useCallback</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8166-a293-e4bf908d09be" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Lazy%20Loading%20Assignments%202da21d28a6b38166a293e4bf908d09be.html">Lazy Loading Assignments</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81b9-8d4d-c8cefb87ebc1" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Lazy%20Loading%202da21d28a6b381b98d4dc8cefb87ebc1.html">Lazy Loading</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-8e4f-dc39f9371673" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8135-9296-e0180a91c8e1" class="">SQL</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81c8-88d5-ec592887486a" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/SQL%20Basics%202da21d28a6b381c888d5ec592887486a.html">SQL Basics</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81c0-a151-e4c55163f299" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/SQL%20Basics%20Assignments%202da21d28a6b381c0a151e4c55163f299.html">SQL Basics Assignments</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-92c6-ee27629c6e87" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-8d7c-feaa5c6ade4c" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-819d-87c6-dac5fb917529" class="">Contests</h1></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-812b-a1bd-caecf5a94c3e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/HTML%20CSS%20Contest%202da21d28a6b3812ba1bdcaecf5a94c3e.html">HTML CSS Contest</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81e7-86af-d93705e6ce95" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Promise%20APIs%20Contest%202da21d28a6b381e786afd93705e6ce95.html">Promise APIs Contest</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-81df-8782-f8cc197dbec5" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/QuickQuotes%20-%20ReactJS%202da21d28a6b381df8782f8cc197dbec5.html">QuickQuotes - ReactJS</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8175-8470-c5ecf205ced2" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/ReactJS%20Contest%20(After%20Context%20API)%202da21d28a6b381758470c5ecf205ced2.html">ReactJS Contest (After Context API)</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-8256-ec7357864b18" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8153-91e3-ea41f2de085e" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/ReactJS%20Imp%20Intv%20Questions%202da21d28a6b3815391e3ea41f2de085e.html">ReactJS Imp Intv Questions</a></figure></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-8100-b04e-ef35b5ddd2c8" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/JavaScript%20Interview%20Questions%202da21d28a6b38100b04eef35b5ddd2c8.html">JavaScript Interview Questions</a></figure></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-8f70-d8b17b3f7719" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-ba32-f9971bdfafe3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-a3cb-c474dab29cdd" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2da21d28-a6b3-80d9-9e88-e8bffb3585c8" class="link-to-page"><a href="Acciojob%20-%20MERN%20-%20Jay%20Abhani/Untitled%202da21d28a6b380d99e88e8bffb3585c8.html">Untitled</a></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

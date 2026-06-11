@@ -1,0 +1,924 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>OOP Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8126-a574-e3992d9fe0c7" class="page sans"><header><h1 class="page-title" dir="auto">OOP Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81f8-a7c4-f57f58c85d4b" class="">🧩 OOP in JavaScript — Assignment Set</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8188-a3c1-f3772d01f7d0" class="">Part A — Encapsulation</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812b-9935-ed5561b8f671" class="">A1) Wallet (Encapsulation Basics)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b81c-d1222ab5162d" class=""><strong>Goal:</strong> Manage cash safely with private balance.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-a968-e28e9284abd3" class=""><strong>Must use:</strong> private field <code>#amount</code>, public methods only.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-ae8d-e714b06e2bdd" class=""><strong>Features:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8136-b17a-eba1c84f407a" class="bulleted-list"><li style="list-style-type:disc"><code>addCash(value)</code> (positive only)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811f-91a5-f87f76329af4" class="bulleted-list"><li style="list-style-type:disc"><code>spend(value)</code> (must not go negative)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8144-9133-c046ae4b4a66" class="bulleted-list"><li style="list-style-type:disc"><code>balance()</code> → returns current amount<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-88fa-d9d6dcb66d19" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b4-9b53-c12f44923fc1" class="bulleted-list"><li style="list-style-type:disc">Direct access to <code>#amount</code> not allowed (keep a commented line to show it errors).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a6-b3a0-d5f4455d9934" class="bulleted-list"><li style="list-style-type:disc">Invalid inputs must not change state.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-8806-dd807454d09a" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8181-8349-f68f274350aa" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// A1: Wallet (Encapsulation)
+class Wallet {
+  // TODO: #amount = 0
+
+  // TODO: addCash(value)
+
+  // TODO: spend(value)
+
+  // TODO: balance()
+}
+
+// TODO: demo code (create, add, spend, print balance)
+// NOTE: Do not access private field directly.
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819c-b4eb-f30b124ed868"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-80b1-ee329ae6be38" class="">A2) Thermostat (Encapsulation + Validation)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-a182-fd402f9e7d47" class=""><strong>Goal:</strong> Control room temperature with safe range.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-875c-f8ef5a406654" class=""><strong>Must use:</strong> private field <code>#temp</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-bdc6-c21dfa5a5f26" class=""><strong>Features:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-b2d9-d11bb8efbb96" class="bulleted-list"><li style="list-style-type:disc">Default temp 24</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8100-9326-c848e2d2622b" class="bulleted-list"><li style="list-style-type:disc"><code>increase()</code>, <code>decrease()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8124-a2e8-d5198ec4d721" class="bulleted-list"><li style="list-style-type:disc"><code>setTemp(v)</code> only if <code>16 ≤ v ≤ 30</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8141-a1ee-dd0ac225c44d" class="bulleted-list"><li style="list-style-type:disc"><code>current()</code><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-bbb1-efe22d46e468" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cd-8879-e7f20eb0297e" class="bulleted-list"><li style="list-style-type:disc">Out-of-range changes are rejected (log a message).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8192-80ac-c6b81c7d3c24" class="bulleted-list"><li style="list-style-type:disc">Only public methods change temperature.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-8e1c-c85cf5b1ed58" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8189-b414-ca272fa1a473" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// A2: Thermostat
+class Thermostat {
+  // TODO: #temp = 24
+
+  // TODO: increase()
+
+  // TODO: decrease()
+
+  // TODO: setTemp(v) // only 16..30
+
+  // TODO: current()
+}
+
+// TODO: demo: change temp, invalid set, log current
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8110-93ac-c56fde59d772"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-9f52-f31ab5d33df0" class="">A3) LibraryCard (Encapsulation + Counters)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-982a-cef8c5f19c1a" class=""><strong>Goal:</strong> Track borrowed books count safely.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-a54c-facd0a25bc17" class=""><strong>Must use:</strong> private field <code>#borrowed</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-b36c-f3a2f622d81d" class=""><strong>Features:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d3-90b1-c58d7909e735" class="bulleted-list"><li style="list-style-type:disc"><code>borrow()</code> increases count up to a limit (e.g., 5)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ef-b73e-c78505fca3c2" class="bulleted-list"><li style="list-style-type:disc"><code>returnOne()</code> decreases count (not below 0)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-bdcf-ca168b5ff653" class="bulleted-list"><li style="list-style-type:disc"><code>count()</code><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-80f9-fb5d38490f6b" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8132-adbd-fa5f90813408" class="bulleted-list"><li style="list-style-type:disc">Cannot exceed limit; cannot go negative.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-b50f-d94b6d97c2ce" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f1-8d93-d3ceb20c5e04" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// A3: LibraryCard
+class LibraryCard {
+  // TODO: #borrowed = 0
+  // TODO: #limit = 5
+
+  // TODO: borrow()
+
+  // TODO: returnOne()
+
+  // TODO: count()
+}
+
+// TODO: demo: borrow till limit, return, try invalid operations
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8198-97f7-c91406d0d3cd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8109-9d6e-f51e20eb9ee3" class="">Part B — Inheritance</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b5-8d79-f19753b3e1c6" class="">B1) Device → Phone / Laptop (Method Override)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-98b6-f90f8d2f9ced" class=""><strong>Goal:</strong> Practice <code>extends</code> and overriding instance methods.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-b9d5-df83a4bdc92c" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8182-bd49-f9b11acb42c5" class="bulleted-list"><li style="list-style-type:disc"><code>Device(name)</code> → <code>info()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-89c4-e1c5a0ab34cf" class="bulleted-list"><li style="list-style-type:disc"><code>Phone(name, os)</code> → override <code>info()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810a-b327-fc5931f4357f" class="bulleted-list"><li style="list-style-type:disc"><code>Laptop(name, ram)</code> → override <code>info()</code><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-bb43-d4c23cb2d59b" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-a89a-ce263b765922" class="bulleted-list"><li style="list-style-type:disc"><code>super</code> used only in constructor where needed.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8122-ac50-e2b9114526b3" class="bulleted-list"><li style="list-style-type:disc">Output clearly identifies type and details.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-88da-e32b9a5ae0a2" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8122-b335-d47bb3159ac4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// B1: Device → Phone/Laptop
+class Device {
+  // TODO: constructor(name)
+  // TODO: info()
+}
+
+class Phone extends Device {
+  // TODO: constructor(name, os)
+  // TODO: info() // override
+}
+
+class Laptop extends Device {
+  // TODO: constructor(name, ram)
+  // TODO: info() // override
+}
+
+// TODO: demo with multiple instances
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bc-b639-ca20c0d78c9e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8164-ba0d-c68c49b0866e" class="">B2) Employee → Manager / Intern (<code>super</code> + new fields)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-b2a6-c60b6ca2f47f" class=""><strong>Goal:</strong> Extend with additional properties and reuse base behavior.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-9a8b-fbb1c93aa55f" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-a170-f61f72e02e8b" class="bulleted-list"><li style="list-style-type:disc"><code>Employee(name)</code> → <code>intro()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-8b47-c52826431600" class="bulleted-list"><li style="list-style-type:disc"><code>Manager(name, dept)</code> → override <code>intro()</code> and show dept (call <code>super.intro()</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817a-8973-f83f726cfc76" class="bulleted-list"><li style="list-style-type:disc"><code>Intern(name, durationMonths)</code> → override <code>intro()</code><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-8071-f25d23771d61" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818f-9938-e996ab81311e" class="bulleted-list"><li style="list-style-type:disc">Overridden <code>intro()</code> must call <code>super.intro()</code> first in <code>Manager</code>.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-98c7-f406da57ec3d" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e7-9ec2-f938ba89c1b0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// B2: Employee → Manager/Intern
+class Employee {
+  // TODO: constructor(name)
+  // TODO: intro()
+}
+
+class Manager extends Employee {
+  // TODO: constructor(name, dept)
+  // TODO: intro() // call super.intro() then log dept
+}
+
+class Intern extends Employee {
+  // TODO: constructor(name, durationMonths)
+  // TODO: intro() // customized message
+}
+
+// TODO: demo all three
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8109-be71-cb8db202667f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-adab-fab8e5604afc" class="">B3) Content → Article / Video (Shared + Specific)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-af26-cc09270fc69f" class=""><strong>Goal:</strong> Show base + child-specific fields.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-a3f8-e6de1506a808" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819b-8ba5-eaf36d86d392" class="bulleted-list"><li style="list-style-type:disc"><code>Content(title)</code> → <code>details()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8155-be81-f34bfb79e292" class="bulleted-list"><li style="list-style-type:disc"><code>Article(title, wordCount)</code> → override <code>details()</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-9a63-dcb2699cae2d" class="bulleted-list"><li style="list-style-type:disc"><code>Video(title, durationSec)</code> → override <code>details()</code><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-9671-c2a1fe1a4dc3" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c8-8435-f62eb6205cc3" class="bulleted-list"><li style="list-style-type:disc">Each subclass prints its specific metric clearly.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a11c-e8c77dde21be" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8191-80d8-ef37dad57d9e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// B3: Content → Article/Video
+class Content {
+  // TODO: constructor(title)
+  // TODO: details()
+}
+
+class Article extends Content {
+  // TODO: constructor(title, wordCount)
+  // TODO: details() // override
+}
+
+class Video extends Content {
+  // TODO: constructor(title, durationSec)
+  // TODO: details() // override
+}
+
+// TODO: demo list of mixed contents
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8131-8642-d464f43a7696"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814a-a25b-e8400e65363a" class="">Part C — Polymorphism</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8180-ab54-ea8213302de9" class="">C1) Notifier Family (Same method, many forms)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-b0f8-ce4133c7dd18" class=""><strong>Goal:</strong> Same method name, different outputs.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-a278-ef18dc26044c" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812a-aef4-f52297cde688" class="bulleted-list"><li style="list-style-type:disc"><code>Notifier</code> → <code>notify(msg)</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-b186-f74632d08af1" class="bulleted-list"><li style="list-style-type:disc"><code>EmailNotifier</code> → override</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8123-b3fa-dc4b5283e747" class="bulleted-list"><li style="list-style-type:disc"><code>SMSNotifier</code> → override<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-a311-c729d1130747" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f1-a4cc-c8448b52e61a" class="bulleted-list"><li style="list-style-type:disc">Iterate mixed array, call <code>notify</code> once each.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-bcea-f4c308f80abc" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814c-a2b0-f299848f1981" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// C1: Notifier Polymorphism
+class Notifier {
+  // TODO: notify(msg)
+}
+class EmailNotifier extends Notifier {
+  // TODO: notify(msg) // override
+}
+class SMSNotifier extends Notifier {
+  // TODO: notify(msg) // override
+}
+
+// TODO: demo: array of notifiers, call notify in a loop
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-bfcf-d72db392c187"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f2-9228-d2f13321ef31" class="">C2) Transport Fare (Different strategies)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-a9a3-fdf7411f25ce" class=""><strong>Goal:</strong> Different fare logic per subclass.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-8333-ea943f02ff7d" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814d-bafc-d827ec9e4b96" class="bulleted-list"><li style="list-style-type:disc"><code>Transport</code> → <code>fare(km)</code> (base default)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b7-8359-d3af8f84d1fb" class="bulleted-list"><li style="list-style-type:disc"><code>Bus</code> → per-km fare</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812d-ba0a-caa3e9704ba1" class="bulleted-list"><li style="list-style-type:disc"><code>Taxi</code> → base fare + per-km</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bb-bad7-fbee63ec7572" class="bulleted-list"><li style="list-style-type:disc"><code>Metro</code> → slab-based fare (e.g., ≤5km: ₹10, ≤15km: ₹25, else ₹40)<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-bcab-c10674127b0f" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bb-b65d-fc1063a7b376" class="bulleted-list"><li style="list-style-type:disc">Loop through rides with varying km and print fares via single <code>fare</code> call.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-8cd2-e38eea30cf1a" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c8-801a-ea4a37fa064f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// C2: Transport Fare
+class Transport {
+  // TODO: fare(km) // default
+}
+class Bus extends Transport {
+  // TODO: fare(km) // per km
+}
+class Taxi extends Transport {
+  // TODO: fare(km) // base + per km
+}
+class Metro extends Transport {
+  // TODO: fare(km) // slab rules
+}
+
+// TODO: demo: mixed transports + km array → loop → log fare
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cf-bb35-c9a0eec05f3e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b1-849c-d753b36ec482" class="">C3) Shape Areas (Override <code>area()</code>)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-a15c-f733228fde9a" class=""><strong>Goal:</strong> Return numeric areas polymorphically.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-a84a-d7f13efa1665" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f1-a2fd-f6cd89db6efd" class="bulleted-list"><li style="list-style-type:disc"><code>Shape</code> → <code>area()</code> default 0</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-8e85-e7f7be21497b" class="bulleted-list"><li style="list-style-type:disc"><code>Circle(r)</code> → override</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-9818-f03f8c73c3b8" class="bulleted-list"><li style="list-style-type:disc"><code>Rectangle(w, h)</code> → override</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811f-88e3-e8cc958e2fc1" class="bulleted-list"><li style="list-style-type:disc"><code>Triangle(b, h)</code> → override (<code>0.5 * b * h</code>)<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-9c4a-c02b29b9c04f" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-98dc-dbf7bc12cb19" class="bulleted-list"><li style="list-style-type:disc">Sum total area of a mixed array in one loop.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-bd4f-fac9f7c49a90" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810d-803d-dc8b702c59d0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// C3: Shape Areas
+class Shape {
+  // TODO: area()
+}
+class Circle extends Shape {
+  // TODO: constructor(r)
+  // TODO: area()
+}
+class Rectangle extends Shape {
+  // TODO: constructor(w, h)
+  // TODO: area()
+}
+class Triangle extends Shape {
+  // TODO: constructor(b, h)
+  // TODO: area()
+}
+
+// TODO: demo: array of shapes → compute total area
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8162-a90e-c62f2481f647"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810b-9932-eeb64a4575b0" class="">Part D — Abstraction</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-818b-a278-cb2ec5428b80" class="">D1) WashingMachine (Hide steps with private methods)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-a1ae-e52ab0b5989e" class=""><strong>Goal:</strong> Expose a simple <code>start()</code> that orchestrates hidden steps.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-9406-ed7fbdfee03b" class=""><strong>Must use:</strong> private methods <code>#fillWater</code>, <code>#wash</code>, <code>#rinse</code>, <code>#spin</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-bacd-d4fd8b7a9b66" class=""><strong>Acceptance Criteria:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cf-8909-d3de2e3f663f" class="bulleted-list"><li style="list-style-type:disc">Calling any private step directly should be impossible (keep commented line to indicate).</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-a46f-ef3c5e64e690" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8116-abfa-f689af91cee1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// D1: WashingMachine (Abstraction)
+class WashingMachine {
+  // TODO: start() → call private steps in order
+
+  // TODO: #fillWater()
+
+  // TODO: #wash()
+
+  // TODO: #rinse()
+
+  // TODO: #spin()
+}
+
+// TODO: demo: call start(); keep commented line calling a private method
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8165-9def-d49f6743fa9c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fb-b0fa-c12111fd9da7" class="">D2) FileCompressor (Abstraction with private pipeline)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-8e48-fd50682ee16d" class=""><strong>Goal:</strong> <code>compress(fileName)</code> exposes high-level action only.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-af45-da482884f0df" class=""><strong>Must use:</strong> <code>#readFile</code>, <code>#pack</code>, <code>#writeArchive</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-af5b-d54fda7c8105" class=""><strong>Acceptance Criteria:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-9c65-c5c4db64c2a1" class="bulleted-list"><li style="list-style-type:disc">Log messages indicate each internal step.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-81aa-c1eb8e8d6827" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817b-a33c-d581fc2d2f43" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// D2: FileCompressor
+class FileCompressor {
+  // TODO: compress(fileName) → orchestrate private steps
+
+  // TODO: #readFile()
+
+  // TODO: #pack()
+
+  // TODO: #writeArchive()
+}
+
+// TODO: demo: compress(&quot;report.pdf&quot;)
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8171-b08b-d318ed83f74b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b9-a876-df074741f9b1" class="">D3) DoorLock (Private State + Public API)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-b227-d1ae9b6630a3" class=""><strong>Goal:</strong> Hide PIN &amp; expose <code>setPin</code>/<code>unlock</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-9bcc-fc6e6fabe164" class=""><strong>Must use:</strong> private field <code>#pin</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-96a4-f18f863c6424" class=""><strong>Features:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8135-beeb-d7f8252ab05f" class="bulleted-list"><li style="list-style-type:disc"><code>setPin(pin)</code> → only 4 characters (string)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-a52d-ca7b0a13b410" class="bulleted-list"><li style="list-style-type:disc"><code>unlock(tryPin)</code> → logs success/failure<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-8e72-c1ba9c5c8535" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f9-8283-c5a1f2fbc2aa" class="bulleted-list"><li style="list-style-type:disc">Cannot read/change <code>#pin</code> directly.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-83a4-c049351ddad6" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d7-9e5d-c4f619e44a22" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// D3: DoorLock
+class DoorLock {
+  // TODO: #pin = &quot;&quot;
+
+  // TODO: setPin(pin) // require 4 chars (string)
+
+  // TODO: unlock(tryPin) // compare with #pin
+}
+
+// TODO: demo: set pin, try wrong &amp; correct pin; avoid direct access
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8107-be1f-e9baff4e4ab1"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814c-8b24-c54b6f0d167f" class="">Part E — Mixed Pillars (Mini-Projects)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8109-876a-cd0bbbe29a81" class="">E1) Storage Family (Inheritance + Polymorphism)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-9704-f451eed61bcb" class=""><strong>Goal:</strong> Same <code>save(data)</code> API with different behaviors.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-a375-e7371f94d014" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e8-a50a-fbc75701bdaa" class="bulleted-list"><li style="list-style-type:disc"><code>Storage</code> → <code>save(data)</code> (base)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-8295-c7ca11da7b1f" class="bulleted-list"><li style="list-style-type:disc"><code>MemoryStorage</code> → stores into internal array</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8140-a82e-d6f27c0ccefe" class="bulleted-list"><li style="list-style-type:disc"><code>FileStorage</code> → logs “saved to file: …”<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-a130-e259c217323c" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814d-bfe3-ef981a672659" class="bulleted-list"><li style="list-style-type:disc">Iterate a mixed array; call <code>save</code> uniformly.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-ada6-f3ce648dabf5" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8178-8a91-dced0d39e6ad" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// E1: Storage Family
+class Storage {
+  // TODO: save(data)
+}
+class MemoryStorage extends Storage {
+  // TODO: constructor() // internal array
+  // TODO: save(data)
+}
+class FileStorage extends Storage {
+  // TODO: save(data)
+}
+
+// TODO: demo: mixed storages saving &quot;hello&quot;
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-8f3d-dbed900998f7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-b9cb-e3d2a5b787d9" class="">E2) Media Playlist (Polymorphism + Inheritance)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-a1a0-f31e1e1c83e6" class=""><strong>Goal:</strong> Uniform <code>play()</code> on different media types.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-b523-c4cde3d64cfc" class=""><strong>Classes:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8161-8318-f324b48e9449" class="bulleted-list"><li style="list-style-type:disc"><code>Media(title)</code> → <code>play()</code> default</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8155-b0f4-d36bf033b123" class="bulleted-list"><li style="list-style-type:disc"><code>Song(title)</code> → override</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a0-8476-d5eb267fb438" class="bulleted-list"><li style="list-style-type:disc"><code>Video(title)</code> → override<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-80fe-f58a3b1f35f1" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813e-b115-fa6680fc024c" class="bulleted-list"><li style="list-style-type:disc">Single loop calls <code>play()</code> on all items.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-b71a-f30b75682347" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ac-b608-f8c26f37297a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// E2: Media Playlist
+class Media {
+  // TODO: constructor(title)
+  // TODO: play()
+}
+class Song extends Media {
+  // TODO: constructor(title)
+  // TODO: play()
+}
+class Video extends Media {
+  // TODO: constructor(title)
+  // TODO: play()
+}
+
+// TODO: demo: playlist array → loop → play()
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817c-8c15-fcba3c4aab03"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8105-b4e2-dd50df23bb85" class="">E3) UserAuth (Encapsulation + Abstraction)</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-b1c5-e094e40834ca" class=""><strong>Goal:</strong> Hide password storage; expose safe API.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-b9e9-cd031bce00e7" class=""><strong>Must use:</strong> private field <code>#passwordHash</code> (or any private representation).</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-8fa8-f4a9a2538748" class=""><strong>Features:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-864b-c363aed7efda" class="bulleted-list"><li style="list-style-type:disc"><code>setPassword(plain)</code> → store hidden representation (simple reversible method is fine)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8160-aff2-f1f44bdff4dc" class="bulleted-list"><li style="list-style-type:disc"><code>checkPassword(plain)</code> → true/false<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-96cb-eb8924e42329" class=""><strong>Acceptance Criteria:</strong></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-9326-c8e8e765d74e" class="bulleted-list"><li style="list-style-type:disc">No direct access to internal secret storage.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-9a4f-c77dc371d3f1" class=""><strong>Starter:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8172-9a51-dea82b2b9670" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">// E3: UserAuth
+class UserAuth {
+  // TODO: #passwordHash = &quot;&quot;
+
+  // TODO: setPassword(plain) // convert to hidden form
+
+  // TODO: checkPassword(plain) // compare hidden forms
+}
+
+// TODO: demo: set, check right/wrong; keep commented line showing private access is blocked
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f9-aad5-d9a06df17b8b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8178-8ffb-db6c2aa6bce5" class="">Rubric (For All Assignments)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-8ce8-ea047dd29672" class="bulleted-list"><li style="list-style-type:disc"><strong>Correct Use of Pillars:</strong> Uses only the required concepts for that task.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e3-a14c-c73f5563860c" class="bulleted-list"><li style="list-style-type:disc"><strong>Encapsulation:</strong> Private fields/methods are not accessed directly.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f4-9da4-de3150456764" class="bulleted-list"><li style="list-style-type:disc"><strong>Inheritance:</strong> Proper use of <code>extends</code>; <code>super</code> in subclass constructors where needed.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-acde-d9f5f9ce6795" class="bulleted-list"><li style="list-style-type:disc"><strong>Polymorphism:</strong> One common method name; different behaviors in subclasses; iterated through a common interface.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-8635-dce81bb07ddd" class="bulleted-list"><li style="list-style-type:disc"><strong>Abstraction:</strong> Complex steps hidden behind a simple public method.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c9-a78c-ca0cc666808e" class="bulleted-list"><li style="list-style-type:disc"><strong>Validation &amp; Messages:</strong> Reasonable logs for invalid inputs or blocked operations.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fa-927f-eb7f78b7f403" class="bulleted-list"><li style="list-style-type:disc"><strong>Clean Demo:</strong> Minimal console demo showing correct behavior (no solutions filled in core logic beyond TODOs).</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-9ee9-c885bce397f4" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

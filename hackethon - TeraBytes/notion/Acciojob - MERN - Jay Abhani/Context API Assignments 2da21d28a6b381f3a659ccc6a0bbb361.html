@@ -1,0 +1,929 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Context API Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81f3-a659-ccc6a0bbb361" class="page sans"><header><h1 class="page-title" dir="auto">Context API Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8100-a135-fb6d88cfa93f" class="">✅ ASSIGNMENT 1 — Global Language Selector</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e1-8aba-f36441c64b6d" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-9e9e-c3cda9faf4f3" class="bulleted-list"><li style="list-style-type:disc"><code>createContext</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c4-8dbe-f81dca08415d" class="bulleted-list"><li style="list-style-type:disc"><code>Context.Provider</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c7-814b-f23d2578af2a" class="bulleted-list"><li style="list-style-type:disc"><code>useContext</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e7-a0ea-ca96a86a93c5" class="bulleted-list"><li style="list-style-type:disc">Avoiding prop drilling</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810f-ab84-ff85d972d0b2" class="bulleted-list"><li style="list-style-type:disc">Single global state</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-a972-c55c024216df"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bd-9a75-c6a0fa3ad15d" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-b1e6-ca9e6d92a66d" class="">You need to build a <strong>Global Language Selector</strong> using <strong>React Context API</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-aab4-e10041acd752" class="">The application supports two languages:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8129-9b97-c26227dc398a" class="bulleted-list"><li style="list-style-type:disc"><strong>English</strong> (<code>&quot;en&quot;</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813c-a892-c2c035a5c17b" class="bulleted-list"><li style="list-style-type:disc"><strong>Spanish</strong> (<code>&quot;es&quot;</code>)</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-828b-f08924e75539" class="">Once the language is changed:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-ace6-e9e291413b3e" class="bulleted-list"><li style="list-style-type:disc">Any component in the app should be able to access the selected language</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811c-a3d8-d27dfcdc45c5" class="bulleted-list"><li style="list-style-type:disc">No props should be passed manually between components</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-a237-eca64a3c920a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ad-81e2-fb3aef1abe67" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a3a4-e8a273f12a88" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816f-8bf4-ee70c1575e96" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── LanguageContext.js
+│   └── LanguageProvider.js
+│
+├── components/
+│   └── Greeting.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8197-8c99-c5908be9c196"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-819d-9ba5-d29737302145" class="">📝 Detailed Instructions</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8160-b68a-c3767fbc281b" class="numbered-list" start="1"><li>Create a <code>LanguageContext</code> using <code>createContext</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8158-b8f2-e9e9c13477db" class="numbered-list" start="2"><li>Create a <code>LanguageProvider</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-aba4-e0eb3cce2c54" class="bulleted-list"><li style="list-style-type:disc">Maintain a state called <code>language</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-af8a-c776db9d7e81" class="bulleted-list"><li style="list-style-type:disc">Default value should be <code>&quot;en&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8158-8389-d2a6410e5247" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>toggleLanguage</code> that switches between <code>&quot;en&quot;</code> and <code>&quot;es&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ba-80ea-cc061967a77e" class="bulleted-list"><li style="list-style-type:disc">Pass both <code>language</code> and <code>toggleLanguage</code> through the <code>Provider</code> value.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8175-ab19-d58e10986a9a" class="numbered-list" start="3"><li>Wrap the entire application (<code>App</code>) with <code>LanguageProvider</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8197-a39c-f17c7cd07876" class="numbered-list" start="4"><li>Inside <code>Greeting</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c7-83cc-dc6de0320723" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to access the current language.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8111-badf-fb3cb48aeaab" class="bulleted-list"><li style="list-style-type:disc">Display:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c6-a711-fcba7cc6170f" class="bulleted-list"><li style="list-style-type:circle"><strong>&quot;Hello&quot;</strong> when language is <code>&quot;en&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-8f9a-f745d2a52c6f" class="bulleted-list"><li style="list-style-type:circle"><strong>&quot;Hola&quot;</strong> when language is <code>&quot;es&quot;</code></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8152-b73c-d4844c6a3571" class="bulleted-list"><li style="list-style-type:disc">Add a button to change the language using <code>toggleLanguage</code>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-811c-8708-d6a5095ee1c0" class="numbered-list" start="5"><li>Do <strong>not</strong> pass any props between components.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-816c-bcb0-f9bd0dc8c1d9" class="numbered-list" start="6"><li>The language state must be <strong>global</strong> and controlled only via context.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814b-a120-cb716c64f2c2"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8111-97a3-f7f7efb4ed4c" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8198-87b1-cb1db235c7b2" class="bulleted-list"><li style="list-style-type:disc">App loads with text: <strong>Hello</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b8-bbaf-ebdd555ef8d8" class="bulleted-list"><li style="list-style-type:disc">Clicking the button switches text to: <strong>Hola</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815f-9947-fff63952a1b0" class="bulleted-list"><li style="list-style-type:disc">Clicking again switches back to: <strong>Hello</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-9d3f-dae5471c5597" class="bulleted-list"><li style="list-style-type:disc">No props are used anywhere in the app</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-9e7b-f979699b9c6e"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-b59e-df6e22bbf1e7" class=""><a href="https://codesandbox.io/p/sandbox/proud-platform-vtxn88">https://codesandbox.io/p/sandbox/proud-platform-vtxn88</a></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-a0ff-daec474803b8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-aa35-e104ec6922ab" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-a0ca-ea6c38c84594" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8198-aca6-d3a271df3d33" class="">✅ ASSIGNMENT 2 — Global Notification System</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8109-a4eb-e54222274577" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-8591-d3f306e3f8e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Part 2</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d2-97d5-c7c6eba06a77" class="bulleted-list"><li style="list-style-type:disc">Global state using Context</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-8583-e8124414779c" class="bulleted-list"><li style="list-style-type:disc">One context → multiple components</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817e-8ec1-cc2c6e0d3298" class="bulleted-list"><li style="list-style-type:disc">Conditional rendering based on global state</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c6-9971-cfbd9ecf559e" class="bulleted-list"><li style="list-style-type:disc">No prop drilling</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c4-b597-c361233afb5c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817c-85ff-c813bf467885" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-8a4e-fd21f1d69a71" class="">You need to build a <strong>Global Notification System</strong> using React Context API.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-a168-e184beef4f0d" class="">The application should have:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-a3be-dfbeebb42e8c" class="bulleted-list"><li style="list-style-type:disc">One component that can <strong>trigger</strong> a notification</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d3-9904-ca3be539d9cd" class="bulleted-list"><li style="list-style-type:disc">Another component that can <strong>display and clear</strong> the notification</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-8720-cd1dfd4866e3" class="bulleted-list"><li style="list-style-type:disc">The notification state should be <strong>global</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8151-a4c1-e9452a30a730"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8122-9a64-d82919c638a5" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-82f1-f203b7107f30" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8107-8a0f-cd0b5ffc1cb4" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── NotificationContext.js
+│   └── NotificationProvider.js
+│
+├── components/
+│   ├── NotificationControls.jsx
+│   └── NotificationBar.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813f-99d8-c8109241cd38"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c1-8af8-d8c1fc9295f1" class="">📝 Detailed Instructions</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8134-bc0b-c68c3cc1cd58" class="numbered-list" start="1"><li>Create a <code>NotificationContext</code> using <code>createContext</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8101-bfba-dfab45e10a38" class="numbered-list" start="2"><li>Create a <code>NotificationProvider</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-a496-e8f966f19a93" class="bulleted-list"><li style="list-style-type:disc">Maintain a state called <code>message</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b0-bf09-da30a59f63fa" class="bulleted-list"><li style="list-style-type:disc">Initial value should be <code>null</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8158-9198-e6bdc18f9f6c" class="bulleted-list"><li style="list-style-type:disc">Create two functions:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819e-96d7-d7383214c7ec" class="bulleted-list"><li style="list-style-type:circle"><code>showMessage(text)</code> → sets the notification message</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-87f3-c457b058a37a" class="bulleted-list"><li style="list-style-type:circle"><code>clearMessage()</code> → clears the notification</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8145-aba6-de626639f3c9" class="bulleted-list"><li style="list-style-type:disc">Pass <code>message</code>, <code>showMessage</code>, and <code>clearMessage</code> through the Provider.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818f-9b3a-cf0e72ea57cf" class="numbered-list" start="3"><li>Wrap the entire application (<code>App</code>) with <code>NotificationProvider</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8148-a8f8-c9435ef6ea65" class="numbered-list" start="4"><li>In <code>NotificationControls</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814e-9822-caf026b1ea48" class="bulleted-list"><li style="list-style-type:disc">Add a button that triggers a notification message using <code>showMessage</code>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8143-b2c2-e1790a6fd828" class="numbered-list" start="5"><li>In <code>NotificationBar</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e7-b5f6-ec71c68d2358" class="bulleted-list"><li style="list-style-type:disc">Read the <code>message</code> from context.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-bd2a-c587a3df4689" class="bulleted-list"><li style="list-style-type:disc">If <code>message</code> is <code>null</code>, render nothing.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8193-a5f0-c724aed541aa" class="bulleted-list"><li style="list-style-type:disc">If a message exists, display it along with a button to clear it.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8159-afa2-fb19d709ef1e" class="numbered-list" start="6"><li>Do <strong>not</strong> pass props between <code>NotificationControls</code> and <code>NotificationBar</code>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8186-9cc3-ed12ac1586ae"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c1-b315-d6e33458b879" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c9-8857-dc2559a20c55" class="bulleted-list"><li style="list-style-type:disc">App loads with <strong>no notification visible</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-9434-fac67ae7642e" class="bulleted-list"><li style="list-style-type:disc">Clicking the button shows a notification message</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8178-8d9c-da74b3d30fe0" class="bulleted-list"><li style="list-style-type:disc">Clicking the close button removes the notification</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-9495-f65bb4d297bd" class="bulleted-list"><li style="list-style-type:disc">Notification state is shared globally</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-a1aa-ccca6596faf1"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-813b-d8f2e6066ae5" class=""><a href="https://codesandbox.io/p/sandbox/global-notification-system-f9t74s">https://codesandbox.io/p/sandbox/global-notification-system-f9t74s</a></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-b375-f6707dd640ce" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-b012-ca87c13e1015" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-b9bb-ca40d5dc634a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-849e-d51237026d6c" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81fb-910d-c0fd9dc24692" class="">✅ ASSIGNMENT 4 — Global Counter Across Multiple Components</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e4-bbf3-f27b3cce01fc" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817c-88fa-f8aef17869bf" class="bulleted-list"><li style="list-style-type:disc"><strong>Part 1</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8106-970a-ee8fd413ca8d" class="bulleted-list"><li style="list-style-type:disc">Single Context creation</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c8-869e-ff4be4236856" class="bulleted-list"><li style="list-style-type:disc">Global state sharing</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8124-8755-ee57a5be2c68" class="bulleted-list"><li style="list-style-type:disc">Multiple components consuming the <strong>same context</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cd-91fc-cfe62681ea7a" class="bulleted-list"><li style="list-style-type:disc">No prop drilling</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814b-a258-e1e11a61d9f4"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8197-848d-e6ae5d93b4b4" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-bc3b-f003d2c429f0" class="">You need to build a <strong>Global Counter System</strong> using <strong>React Context API</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-a5ee-e2cf7e7ab0d2" class="">The application should have:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8169-b1eb-ce50505a43e2" class="bulleted-list"><li style="list-style-type:disc">One global counter value</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811f-b6c1-ff373747c8d7" class="bulleted-list"><li style="list-style-type:disc">One component to <strong>display</strong> the counter</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819d-9239-f0ca7d9f6060" class="bulleted-list"><li style="list-style-type:disc">Another component to <strong>update</strong> the counter</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-aae6-e3ede63b6933" class="">Both components must always stay in sync using <strong>context</strong>, not props.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f2-9182-c6acab8139fd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816a-b84b-ca4ffcd427a7" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-809f-d781d96e0d84" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811d-8d00-d920846c3f52" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── CounterContext.js
+│   └── CounterProvider.js
+│
+├── components/
+│   ├── CounterDisplay.jsx
+│   └── CounterControls.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d1-963f-c04d45bac0a5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cb-b27f-c0457400dbac" class="">📝 Detailed Instructions (For Students)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8177-9547-fabd250a484b" class="numbered-list" start="1"><li>Create a <code>CounterContext</code> using <code>createContext</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a5-8f67-ce730c1550a8" class="numbered-list" start="2"><li>Create a <code>CounterProvider</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-83e8-e99387a23b7c" class="bulleted-list"><li style="list-style-type:disc">Maintain a state called <code>count</code> (number).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-affd-f6046830edfb" class="bulleted-list"><li style="list-style-type:disc">Initial value should be <code>0</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810a-b86d-c85641f4aa4f" class="bulleted-list"><li style="list-style-type:disc">Create two functions:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-94bb-d56c0ce70ca4" class="bulleted-list"><li style="list-style-type:circle"><code>increment()</code> → increases count by 1</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811c-9cb3-e4597b2f1f2e" class="bulleted-list"><li style="list-style-type:circle"><code>decrement()</code> → decreases count by 1</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810e-a88a-cedf6c2154c3" class="bulleted-list"><li style="list-style-type:disc">Pass <code>count</code>, <code>increment</code>, and <code>decrement</code> via the Provider value.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813e-abfb-c1b4c0443e19" class="numbered-list" start="3"><li>Wrap the entire application (<code>App</code>) with <code>CounterProvider</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-812c-bf5b-c67f3b1e4e91" class="numbered-list" start="4"><li>In <code>CounterDisplay</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8114-b8da-fba9519c97a2" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to read and display the counter value.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8176-852d-c5f5fca69abf" class="numbered-list" start="5"><li>In <code>CounterControls</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81be-af1d-c8554a6faaed" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to access <code>increment</code> and <code>decrement</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a1-bc75-f459786746bf" class="bulleted-list"><li style="list-style-type:disc">Add buttons to increase and decrease the counter.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ea-bd01-c3a8dcf1721a" class="numbered-list" start="6"><li>Do <strong>not</strong> pass props between <code>CounterDisplay</code> and <code>CounterControls</code>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8148-87e7-f16cddf6dcc1"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8106-a183-f7ef9a8cafde" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-853f-d3b9032e5cbe" class="bulleted-list"><li style="list-style-type:disc">App loads showing counter value <code>0</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817e-8308-f3a3cbced26a" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Increase</strong> increments the counter</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ff-95d3-dcaf4be969c8" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Decrease</strong> decrements the counter</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815e-9d4a-dca50847b02d" class="bulleted-list"><li style="list-style-type:disc">Both components always show the same updated value</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-a2cb-fa35f4cdfc29" class="bulleted-list"><li style="list-style-type:disc">No props are used anywhere</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8139-956b-f345f3da7fc3"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-bbf0-fd43589d737a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a858-cf416d5d365b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-b503-fab559b29264" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-93cd-f09e4d47260c" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8129-b5f9-fd6f6c97de1c" class="">✅ ASSIGNMENT 3 — Application Settings Panel</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814b-a905-fbb1671f7302" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cf-be5a-ef25482c90ff" class="bulleted-list"><li style="list-style-type:disc"><strong>Part 3</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-90d5-cbf72994c5ff" class="bulleted-list"><li style="list-style-type:disc">Multiple contexts in one app</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8199-91b1-e01477a48ad6" class="bulleted-list"><li style="list-style-type:disc">Separation of concerns</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8191-82cd-dfb547ddf355" class="bulleted-list"><li style="list-style-type:disc">One component consuming <strong>more than one context</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-bd2a-c2566d35de8a" class="bulleted-list"><li style="list-style-type:disc">No prop drilling</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-a11d-de9d729a3133"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8114-9f51-dc6710aec0f8" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-91ab-cbf4113c904e" class="">You need to build an <strong>Application Settings Panel</strong> using <strong>two independent global contexts</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-8cbc-df7af235af9b" class="">The app has two global settings:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813c-90f9-e8842f248058" class="numbered-list" start="1"><li><strong>Font Size</strong><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8108-83ac-d153aa6f4405" class="bulleted-list"><li style="list-style-type:disc">Stored as a number (e.g. <code>14</code>, <code>16</code>, <code>18</code>)</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c2-931f-cafa6abe5a3e" class="numbered-list" start="2"><li><strong>Layout Mode</strong><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-9c33-c2fbcc0d029f" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;grid&quot;</code> or <code>&quot;list&quot;</code></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8143-9d1a-c5ffab9aeb88" class="">Both settings must:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-b25e-c73fe26d700f" class="bulleted-list"><li style="list-style-type:disc">Be managed in <strong>separate contexts</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-ac02-e14bcd17d5b7" class="bulleted-list"><li style="list-style-type:disc">Be available globally</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-8ae4-cacfa2b4cfd5" class="bulleted-list"><li style="list-style-type:disc">Be used together inside the same component</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ca-9c14-d239b65e87b9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814e-a750-e431388a1b36" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-a416-f583b14a1ba9" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810a-9877-c70c2ae7ca0d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── FontContext.js
+│   ├── FontProvider.js
+│   ├── LayoutContext.js
+│   └── LayoutProvider.js
+│
+├── components/
+│   └── SettingsPanel.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-a882-d92340bf6f93"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817d-9d13-ca3490b8e1e9" class="">📝 Detailed Instructions (For Students)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a8-9e5d-d5f788c394b5" class="numbered-list" start="1"><li>Create <strong>FontContext</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-951d-fd6eec497eea" class="bulleted-list"><li style="list-style-type:disc">Use <code>createContext</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8154-80f7-f77dab6028f3" class="bulleted-list"><li style="list-style-type:disc">Maintain a <code>fontSize</code> state (number).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b4-bb79-d520e5590f89" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>increaseFont</code> to increase font size.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8170-a74d-dc3ba6455d99" class="numbered-list" start="2"><li>Create <strong>LayoutContext</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8134-bda1-e761d334533d" class="bulleted-list"><li style="list-style-type:disc">Use <code>createContext</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8165-8e49-c97c3dc7f3be" class="bulleted-list"><li style="list-style-type:disc">Maintain a <code>layout</code> state (<code>&quot;grid&quot;</code> or <code>&quot;list&quot;</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-90c5-ccf8d73d94b6" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>toggleLayout</code> to switch layout.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8171-b75b-de7019355435" class="numbered-list" start="3"><li>Wrap the application with <strong>both providers</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e0-bcb6-c8f6ef367092" class="numbered-list" start="4"><li>Inside <code>SettingsPanel</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-9776-f6e0dd97b7e8" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to consume <strong>FontContext</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-a4b8-fe6e4289f471" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to consume <strong>LayoutContext</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819c-83ce-d5533c16724c" class="bulleted-list"><li style="list-style-type:disc">Display:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8104-942a-cb2589a97c0a" class="bulleted-list"><li style="list-style-type:circle">Current font size</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-a9ed-e86e5852e6cc" class="bulleted-list"><li style="list-style-type:circle">Current layout mode</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ec-a61d-cad7ee85a475" class="bulleted-list"><li style="list-style-type:disc">Add buttons to update each setting independently.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8145-bbce-f7a1defc525f" class="numbered-list" start="5"><li>Do <strong>not</strong> combine both states into a single context.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8117-ad35-f0e3a981f534" class="numbered-list" start="6"><li>Do <strong>not</strong> pass any props between components.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812d-bf43-eb2a4b9f98d7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8162-b8e3-e77a1cd49b0e" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8143-bf0d-ec8727d5d83b" class="bulleted-list"><li style="list-style-type:disc">App shows current font size and layout mode</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811c-8403-ce256f52e7cb" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Increase Font</strong> increases font size globally</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-92a4-e21941a62158" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Toggle Layout</strong> switches between <code>grid</code> and <code>list</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814e-975f-d6c971da8735" class="bulleted-list"><li style="list-style-type:disc">Both settings work independently</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819f-ad8e-ec707bf581e9" class="bulleted-list"><li style="list-style-type:disc">One component (<code>SettingsPanel</code>) consumes two contexts cleanly</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ee-a2ff-d90f706ea2e9"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-be69-eace0a6d91f5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-94f6-d6def946452e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-9dc9-f26092bc3c27" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-a854-c19163d6056a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-87db-ce68c22e4c13" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8109-9b44-d16659280928" class="">✅ ASSIGNMENT 5 — Global Feature Toggle System</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-a631-dd17dafaac40" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-adf2-cc79d9fdfc2f" class="bulleted-list"><li style="list-style-type:disc">Global state using Context</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-8247-d67700fbf7a1" class="bulleted-list"><li style="list-style-type:disc">Conditional rendering based on global state</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-b7b8-d136b0114888" class="bulleted-list"><li style="list-style-type:disc">One context → multiple consumers</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ba-94de-f9b39910fff1" class="bulleted-list"><li style="list-style-type:disc">No prop drilling</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8124-a838-ed3235735c04"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-819e-9b34-e236c823451c" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8313-df756916058a" class="">You need to build a <strong>Global Feature Toggle System</strong> using <strong>React Context API</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-aabf-e19cb9302891" class="">The application has a global feature flag:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8185-a879-f69f769b4e17" class="bulleted-list"><li style="list-style-type:disc"><strong>Advanced Mode</strong> (<code>true / false</code>)</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-bf17-c4460675a036" class="">This flag should:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b9-ad72-ce3a93fd63bb" class="bulleted-list"><li style="list-style-type:disc">Be toggled from one component</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b1-9f8e-c1516feddb31" class="bulleted-list"><li style="list-style-type:disc">Be read from another component</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81de-98dc-ef2ada9ef96f" class="bulleted-list"><li style="list-style-type:disc">Control what content is shown in the UI</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813d-9577-cb7cb0c0e539"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b9-b61d-d4004ad54a9a" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-aabc-c34833bf53f8" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8180-a748-c805eab40395" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── FeatureContext.js
+│   └── FeatureProvider.js
+│
+├── components/
+│   ├── FeatureToggle.jsx
+│   └── FeatureStatus.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-b329-ead68e5a23ee"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a9-a36b-c8f2e8fb6c92" class="">📝 Detailed Instructions (For Students)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e3-b8e7-f2aeaff96a73" class="numbered-list" start="1"><li>Create a <code>FeatureContext</code> using <code>createContext</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ca-a5fa-f53aa7bc1563" class="numbered-list" start="2"><li>Create a <code>FeatureProvider</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-a4de-f84c521cd77a" class="bulleted-list"><li style="list-style-type:disc">Maintain a boolean state called <code>isAdvanced</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8131-8948-d8cafacc80df" class="bulleted-list"><li style="list-style-type:disc">Initial value should be <code>false</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e0-998f-c0fd49cfc463" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>toggleFeature()</code> to switch the value.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8123-8a8d-f21077ae0928" class="bulleted-list"><li style="list-style-type:disc">Pass <code>isAdvanced</code> and <code>toggleFeature</code> via the Provider value.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8163-84e6-fdd82a1508f9" class="numbered-list" start="3"><li>Wrap the entire application (<code>App</code>) with <code>FeatureProvider</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815f-be2c-f0e23fba3b36" class="numbered-list" start="4"><li>In <code>FeatureToggle</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817a-9e17-eceddbf1c11f" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to access <code>toggleFeature</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a4-9611-e1de80fd47f1" class="bulleted-list"><li style="list-style-type:disc">Add a button to turn Advanced Mode ON / OFF.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f4-b3e6-edbd2381fa33" class="numbered-list" start="5"><li>In <code>FeatureStatus</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8125-898c-dabadbd7d0d1" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to read <code>isAdvanced</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-908f-d23f1de2af55" class="bulleted-list"><li style="list-style-type:disc">Conditionally render:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b3-848e-db61fe857b60" class="bulleted-list"><li style="list-style-type:circle"><strong>&quot;Advanced Mode Enabled&quot;</strong> when <code>true</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-8266-d413f3f375ce" class="bulleted-list"><li style="list-style-type:circle"><strong>&quot;Basic Mode Enabled&quot;</strong> when <code>false</code></li></ul></div></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8152-a2a3-e71ff0587930" class="numbered-list" start="6"><li>Do <strong>not</strong> pass any props between components.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-8d09-cc754d25482f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b7-8e6e-cb412096ef62" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8151-a4b5-c5cd218901fb" class="bulleted-list"><li style="list-style-type:disc">App loads with <strong>Basic Mode Enabled</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813a-9fd5-ceee7537b35d" class="bulleted-list"><li style="list-style-type:disc">Clicking the toggle button switches to <strong>Advanced Mode Enabled</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-8331-e7e4f9a69aa1" class="bulleted-list"><li style="list-style-type:disc">Clicking again switches back to <strong>Basic Mode Enabled</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8101-8ba6-db749412a20f" class="bulleted-list"><li style="list-style-type:disc">Feature state is shared globally</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810b-90ba-c2bec225907f" class="bulleted-list"><li style="list-style-type:disc">UI updates automatically based on context state</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8100-bcaa-f0c05a6394de"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b8-a1ff-e27a5de2d39d" class="">✅ Solution — Assignment 5</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816c-87c4-d2e886bb656c" class="">📁 <code>context/FeatureContext.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a7-aa2b-ca28604c0668" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { createContext } from &quot;react&quot;;
+
+export const FeatureContext = createContext();
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818b-9a4f-fbcaa4fd2afc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8116-9d33-f7e9554aae96" class="">📁 <code>context/FeatureProvider.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8149-8206-e50fe3105c60" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+import { FeatureContext } from &quot;./FeatureContext&quot;;
+
+export default function FeatureProvider({ children }) {
+  const [isAdvanced, setIsAdvanced] = useState(false);
+
+  const toggleFeature = () =&gt; {
+    setIsAdvanced((prev) =&gt; !prev);
+  };
+
+  return (
+    &lt;FeatureContext.Provider value={{ isAdvanced, toggleFeature }}&gt;
+      {children}
+    &lt;/FeatureContext.Provider&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819a-a032-e99ef3ce8e67"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d5-b0d0-ee48be589be8" class="">📁 <code>components/FeatureToggle.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8186-b6df-d425384c2551" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useContext } from &quot;react&quot;;
+import { FeatureContext } from &quot;../context/FeatureContext&quot;;
+
+export default function FeatureToggle() {
+  const { toggleFeature } = useContext(FeatureContext);
+
+  return (
+    &lt;button onClick={toggleFeature}&gt;
+      Toggle Advanced Mode
+    &lt;/button&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818a-ae7d-ce1a1cf6425a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815a-a6ca-d89ed6f60b91" class="">📁 <code>components/FeatureStatus.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8176-91b7-f2bfbee499d6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useContext } from &quot;react&quot;;
+import { FeatureContext } from &quot;../context/FeatureContext&quot;;
+
+export default function FeatureStatus() {
+  const { isAdvanced } = useContext(FeatureContext);
+
+  return (
+    &lt;p&gt;
+      {isAdvanced
+        ? &quot;Advanced Mode Enabled&quot;
+        : &quot;Basic Mode Enabled&quot;}
+    &lt;/p&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811f-b2ec-c0bd310f91df"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d9-8e59-e7c53e394576" class="">📁 <code>App.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8156-9bb0-ebdb59c9f739" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import FeatureProvider from &quot;./context/FeatureProvider&quot;;
+import FeatureToggle from &quot;./components/FeatureToggle&quot;;
+import FeatureStatus from &quot;./components/FeatureStatus&quot;;
+
+export default function App() {
+  return (
+    &lt;FeatureProvider&gt;
+      &lt;FeatureToggle /&gt;
+      &lt;FeatureStatus /&gt;
+    &lt;/FeatureProvider&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-8702-dc7ee368d0c0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-bc0f-c9dd9dcd2e23" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81ea-be50-deefcada56ec" class="">✅ ASSIGNMENT 6 — Dashboard Filters using Multiple Contexts</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8173-9742-f203ff233023" class="">🎯 Concepts Tested</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815e-932e-cf5abd3c0ffc" class="bulleted-list"><li style="list-style-type:disc">Multiple independent contexts</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8163-a5db-e682be95110b" class="bulleted-list"><li style="list-style-type:disc">Separation of concerns</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8165-92cd-e876ec698e35" class="bulleted-list"><li style="list-style-type:disc">One component consuming <strong>more than one context</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-b9ae-ccd43bdcbb59" class="bulleted-list"><li style="list-style-type:disc">Clean global state design</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f0-b4e1-d0b7472d4fa4" class="bulleted-list"><li style="list-style-type:disc">No prop drilling</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8134-a970-d2de11407ae7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811e-a858-ffb66f084467" class="">🧠 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-94bd-d220ff3b9ad0" class="">You need to build a <strong>Dashboard Filter Panel</strong> using <strong>two separate global contexts</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-a066-ef6d9da1e9a5" class="">The dashboard has two independent filters:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-810a-869f-e2a7731d163b" class="numbered-list" start="1"><li><strong>Sort Order</strong><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-8b7d-e28bb13643f7" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;ascending&quot;</code> or <code>&quot;descending&quot;</code></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e0-afcb-cde8d7c24ee1" class="numbered-list" start="2"><li><strong>View Mode</strong><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8192-b20d-f1507a9768ed" class="bulleted-list"><li style="list-style-type:disc"><code>&quot;compact&quot;</code> or <code>&quot;expanded&quot;</code></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-ad64-c40c469aeef2" class="">Both filters must:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811d-850b-c11a8924e676" class="bulleted-list"><li style="list-style-type:disc">Be stored in <strong>separate contexts</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815c-b3c0-e1700382f4ff" class="bulleted-list"><li style="list-style-type:disc">Be available globally</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-b473-db1686f6789f" class="bulleted-list"><li style="list-style-type:disc">Be used together inside the same component</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-b92e-eaf14fbca159"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ee-820a-ccd8697fb918" class="">📂 Expected Folder Structure</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-815d-cbf0ee68483e" class="">Students must create the following structure:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f1-aede-fef255488d2a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+├── context/
+│   ├── SortContext.js
+│   ├── SortProvider.js
+│   ├── ViewContext.js
+│   └── ViewProvider.js
+│
+├── components/
+│   └── FilterPanel.jsx
+│
+└── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8182-bb4b-ce9a0f50ef74"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8191-93bf-e8f2ca16613d" class="">📝 Detailed Instructions (For Students)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c7-82bd-f07bb2220c05" class="numbered-list" start="1"><li>Create <strong>SortContext</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8183-8b1f-eb5a0c8d1638" class="bulleted-list"><li style="list-style-type:disc">Use <code>createContext</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8109-9c1e-f5555b48864d" class="bulleted-list"><li style="list-style-type:disc">Maintain a state called <code>sortOrder</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b8-b645-d726c0bd94d6" class="bulleted-list"><li style="list-style-type:disc">Initial value should be <code>&quot;ascending&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-8cdd-e3b1bc2c8504" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>toggleSort()</code> that switches between:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810d-82c4-f207a46320df" class="bulleted-list"><li style="list-style-type:circle"><code>&quot;ascending&quot;</code> ↔ <code>&quot;descending&quot;</code>.</li></ul></div></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81d6-9987-fbe56870a382" class="numbered-list" start="2"><li>Create <strong>ViewContext</strong>:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-bd2f-c61e1f217373" class="bulleted-list"><li style="list-style-type:disc">Use <code>createContext</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8143-9798-d0f0b8ef6fd5" class="bulleted-list"><li style="list-style-type:disc">Maintain a state called <code>viewMode</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8182-9977-ffbcd6deb701" class="bulleted-list"><li style="list-style-type:disc">Initial value should be <code>&quot;compact&quot;</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813d-96a1-ea85df0f26ea" class="bulleted-list"><li style="list-style-type:disc">Create a function <code>toggleView()</code> that switches between:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815a-a85a-db9a867dcb57" class="bulleted-list"><li style="list-style-type:circle"><code>&quot;compact&quot;</code> ↔ <code>&quot;expanded&quot;</code>.</li></ul></div></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-9e71-fa842d75a5d9" class="numbered-list" start="3"><li>Wrap the application with <strong>both providers</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818e-91ee-ef853d7a2040" class="numbered-list" start="4"><li>Inside <code>FilterPanel</code> component:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8157-bb39-ddf2504aa3aa" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to consume <strong>SortContext</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-b2a6-e3651fcd86f6" class="bulleted-list"><li style="list-style-type:disc">Use <code>useContext</code> to consume <strong>ViewContext</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8128-a946-e2eff7de7e99" class="bulleted-list"><li style="list-style-type:disc">Display the current <code>sortOrder</code> and <code>viewMode</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8137-b3d5-e2526ae84971" class="bulleted-list"><li style="list-style-type:disc">Add buttons to toggle each filter independently.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-810d-a5ef-ead6e1a8819e" class="numbered-list" start="5"><li>Do <strong>not</strong> merge both states into a single context.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8106-a4c1-d3ceb4abd820" class="numbered-list" start="6"><li>Do <strong>not</strong> pass any props between components.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a5-afed-eb2990596fd1"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8178-adb9-c104bdedb7cb" class="">✅ Expected Output (Functional Behavior)</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-b3c8-f755ac9ac727" class="bulleted-list"><li style="list-style-type:disc">App displays:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-8c61-c324d02d663b" class="bulleted-list"><li style="list-style-type:circle">Current sort order</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8173-8e4f-c9a16950a7a7" class="bulleted-list"><li style="list-style-type:circle">Current view mode</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-be49-cba2c4342ee1" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Toggle Sort</strong> switches:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816f-9459-e5abe5c34773" class="bulleted-list"><li style="list-style-type:circle">ascending → descending → ascending</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d2-a0ef-c5e8573d03df" class="bulleted-list"><li style="list-style-type:disc">Clicking <strong>Toggle View</strong> switches:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-a85f-db82e59a1a0e" class="bulleted-list"><li style="list-style-type:circle">compact → expanded → compact</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816c-8d78-d34031534906" class="bulleted-list"><li style="list-style-type:disc">Both filters work independently</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810a-841d-d5a29490f0a3" class="bulleted-list"><li style="list-style-type:disc">One component consumes two contexts cleanly</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-81b7-e9e604118b74" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f0-a3aa-d84b2ece5e04" class="">✅ Solution — Assignment 6</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8198-8ef1-f4187bd30751" class="">📁 <code>context/SortContext.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c7-aa3c-f57debc1722b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { createContext } from &quot;react&quot;;
+
+export const SortContext = createContext();
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-a3b1-e7e3ef4cb6e0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81de-b507-fe955fd381d2" class="">📁 <code>context/SortProvider.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816d-a347-f9357973c99b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+import { SortContext } from &quot;./SortContext&quot;;
+
+export default function SortProvider({ children }) {
+  const [sortOrder, setSortOrder] = useState(&quot;ascending&quot;);
+
+  const toggleSort = () =&gt; {
+    setSortOrder((prev) =&gt;
+      prev === &quot;ascending&quot; ? &quot;descending&quot; : &quot;ascending&quot;
+    );
+  };
+
+  return (
+    &lt;SortContext.Provider value={{ sortOrder, toggleSort }}&gt;
+      {children}
+    &lt;/SortContext.Provider&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f9-a4d9-c87641ba89b8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-9990-fd5950a83cf6" class="">📁 <code>context/ViewContext.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8150-baea-f79d7b6e10f7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { createContext } from &quot;react&quot;;
+
+export const ViewContext = createContext();
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8108-834f-d43f6cd63d76"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8115-8ad8-c5187d82ec42" class="">📁 <code>context/ViewProvider.js</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-814d-8ae4-ea4a44e2bfa7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useState } from &quot;react&quot;;
+import { ViewContext } from &quot;./ViewContext&quot;;
+
+export default function ViewProvider({ children }) {
+  const [viewMode, setViewMode] = useState(&quot;compact&quot;);
+
+  const toggleView = () =&gt; {
+    setViewMode((prev) =&gt;
+      prev === &quot;compact&quot; ? &quot;expanded&quot; : &quot;compact&quot;
+    );
+  };
+
+  return (
+    &lt;ViewContext.Provider value={{ viewMode, toggleView }}&gt;
+      {children}
+    &lt;/ViewContext.Provider&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8176-81c9-f742299688d7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-ae3d-cc642f0370db" class="">📁 <code>components/FilterPanel.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8126-bb50-f9c2045aaa86" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useContext } from &quot;react&quot;;
+import { SortContext } from &quot;../context/SortContext&quot;;
+import { ViewContext } from &quot;../context/ViewContext&quot;;
+
+export default function FilterPanel() {
+  const { sortOrder, toggleSort } = useContext(SortContext);
+  const { viewMode, toggleView } = useContext(ViewContext);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Sort Order: {sortOrder}&lt;/p&gt;
+      &lt;button onClick={toggleSort}&gt;Toggle Sort&lt;/button&gt;
+
+      &lt;p&gt;View Mode: {viewMode}&lt;/p&gt;
+      &lt;button onClick={toggleView}&gt;Toggle View&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815b-a9d8-d939bd69b511"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8114-98fa-da71bff70745" class="">📁 <code>App.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818a-aa1f-ecf8dcb28c75" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import SortProvider from &quot;./context/SortProvider&quot;;
+import ViewProvider from &quot;./context/ViewProvider&quot;;
+import FilterPanel from &quot;./components/FilterPanel&quot;;
+
+export default function App() {
+  return (
+    &lt;SortProvider&gt;
+      &lt;ViewProvider&gt;
+        &lt;FilterPanel /&gt;
+      &lt;/ViewProvider&gt;
+    &lt;/SortProvider&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-91a9-e7a253c159ee" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-8198-e22b3b8568fd" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81da-becb-fb97ee4cc391" class="">📘 React Context API — MCQs</h1></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815f-93ea-d7a4b8992726"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8117-8922-c50ffc4d963a" class=""><strong>1. What problem does React Context API mainly solve?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-b070-ea6c1a60b445" class="">A. Handling API calls</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-a885-e93d2286322b" class="">B. Managing component lifecycle</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-82fa-cfcb99ce74c7" class="">C. Prop drilling</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-b575-f8b1dc9a37a7" class="">D. Routing between pages</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-bebb-dcfd866f0bc0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8170-9415-f7f8c057712a" class=""><strong>2. Which function is used to create a context in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-a2be-d21f6c612637" class="">A. createState()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-9915-fab9c49528a1" class="">B. useContext()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-a8f2-edba08ec4bcb" class="">C. createContext()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-bf7a-fbc8b8128aca" class="">D. useProvider()</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818a-9d3a-e07591693aef"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8138-ac12-dad3dc203e97" class=""><strong>3. Context API is mainly used for which type of data?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-b64d-d46c0a94f134" class="">A. Local component data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-a5e7-e00248608232" class="">B. Temporary form data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-a902-ecbd60b2296c" class="">C. Global application data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-97b1-c2d7671c26fa" class="">D. Static HTML data</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815a-827b-de0bef841352"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8120-9e19-f8ded29a548f" class=""><strong>4. Which component makes context data available to other components?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-b5df-daabdec373b7" class="">A. Consumer</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-a199-c0fbaa6ab402" class="">B. Provider</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-9232-c4dd8c3b851c" class="">C. Wrapper</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-a447-ecdf1e6ddb41" class="">D. Controller</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8161-af0d-d2c12163c6db"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-ad08-ee5b8d20014e" class=""><strong>5. What prop must always be passed to </strong><code><strong>&lt;Context.Provider&gt;</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-8712-dab748fe002e" class="">A. data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-b4e4-e8d7eea80318" class="">B. children</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-9439-edf187ef2e31" class="">C. value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-b566-f70c37633231" class="">D. state</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819a-9713-efa6693dfff2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e2-bc16-d486b7542a6c" class=""><strong>6. Which hook is used to read data from a context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-ac4a-c6db18e38351" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-b0f8-e28b4f6432b2" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-a794-d05ab4323f81" class="">C. useReducer</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-89c7-e6ed9f03bfdf" class="">D. useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ff-b9bd-e65c63a682f7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-8a57-eecb5788f213" class=""><strong>7. If a component is not wrapped inside a Provider, what happens?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-9a64-e428763a5c24" class="">A. App crashes always</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-a8b8-d18a827ec105" class="">B. Context value becomes <code>undefined</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-a326-d37f98256f09" class="">C. Context works normally</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-a418-fbc988734d29" class="">D. Component does not render</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8110-bfe7-d31b09703fce"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ce-9749-c23e6e3c5d17" class=""><strong>8. What is prop drilling?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a972-c0b0cebf1ab0" class="">A. Passing props using hooks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-b53e-d4fa52079a69" class="">B. Passing props deeply through multiple components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-b479-ec06635485ad" class="">C. Using props inside Provider</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-b5e7-ec682ad9e7a5" class="">D. Passing props only once</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8186-a3b6-fbc5de15e3aa"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8184-8b55-ed7e209488b9" class=""><strong>9. Where should a Context Provider usually be placed?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-9279-fda82ed3e624" class="">A. Inside every component</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-8dfe-def8383d4878" class="">B. At the top level of the app</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-9185-e3b2f277d58f" class="">C. Only inside child components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-8942-c2c8928e8284" class="">D. Inside CSS files</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-96f2-cc1049217be0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-98d4-e5673ce655e6" class=""><strong>10. Can multiple components use the same context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-8072-f331129f8d39" class="">A. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-afe9-f2d67ffb5ac9" class="">B. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-b3e2-f83ac96915cb" class="">C. Only parent components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-bf85-dd0fcfb30d6b" class="">D. Only child components</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819c-9348-ff26f2cf16a4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b0-9c28-f848557ad747" class=""><strong>11. Which of the following is a valid use case for Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-94dc-f48029a3276a" class="">A. Fetching data on every render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-b894-feeb6755528b" class="">B. Managing global app settings</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-9b32-c56121bb63df" class="">C. Styling components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8399-ee983d6f1725" class="">D. Creating routes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8175-a0bb-c05400878138"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813f-9104-d14853a9f951" class=""><strong>12. What does the </strong><code><strong>value</strong></code><strong> prop in Provider contain?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-bc57-f2d887fdb1fd" class="">A. Only state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-ba14-ce234c433754" class="">B. Only functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-9b39-ec001e93a410" class="">C. State and/or functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-8cb3-ffdcd943077d" class="">D. JSX elements only</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-8db2-d50afe21291b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-a858-d4571c424940" class=""><strong>13. How many contexts can a React app have?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-82c3-f3b48f2ddd94" class="">A. Only one</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-a42d-c6f4b287e9f3" class="">B. Only two</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-b537-f82f10a72f4b" class="">C. Maximum five</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-abd5-d7d7c65e422b" class="">D. As many as needed</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819e-8636-ef1be94b01bc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8114-86ee-f94d9a640098" class=""><strong>14. Why do we create multiple contexts instead of one large context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-a894-d2a37773869b" class="">A. To reduce code</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-b6e7-d7d19397472b" class="">B. To improve separation of concerns</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-9cdd-fadeb87fc6ac" class="">C. To avoid JSX</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-98e7-f8ed3005b56e" class="">D. To avoid hooks</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8157-b513-c30f3c0f4ca7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f9-8ae6-ecf395b3b003" class=""><strong>15. Can one component consume multiple contexts?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-b32a-db5b5308259f" class="">A. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-8265-e0dd55215c78" class="">B. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-b2c5-fc80f5d3cd49" class="">C. Only one at a time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-9d64-cdb6c3885f46" class="">D. Only class components can</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8132-9a6f-e4a1f6affb02"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8163-b313-e5a943eab5ed" class=""><strong>16. Which hook helps avoid passing props between components?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-a7d5-df116ad2ba4c" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-bfeb-cae4ffced1b1" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-a05e-f5d28c1ce825" class="">C. useContext</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-b1fb-e1e601b72e43" class="">D. useRef</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-8534-dda4081be0e3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8191-a192-d3b7dd791779" class=""><strong>17. What happens when context value changes?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-bea8-c80a21fe8785" class="">A. Only Provider re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-9250-e0a3872c6f31" class="">B. Entire app reloads</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-91d6-d835e92cd4ff" class="">C. All consuming components re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e0-92c8-f6aa0c53b2ee" class="">D. Nothing happens</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81be-97b1-e1d0c0b851c4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81dd-acba-f0ec4780f1fb" class=""><strong>18. Context API is best suited for which type of applications?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-bc14-dbdc8d934d1c" class="">A. Very large enterprise apps only</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-b3cf-cd1d7239dfdb" class="">B. Small to medium applications</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-ad1d-deda4a0075cd" class="">C. Only static websites</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-b1db-f5a40b3516bd" class="">D. Backend applications</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b3-81c7-e633dd670eac"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d5-8006-c20dfc9ddbef" class=""><strong>19. What is the correct order of using Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-a479-f2ad984e76a8" class="">A. useContext → Provider → createContext</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-aa17-dc9915a522cb" class="">B. Provider → useContext → createContext</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-897b-c25197457dcb" class="">C. createContext → Provider → useContext</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-91e2-f2ec5667b5d1" class="">D. Provider → createContext → useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816e-a215-e79e83957edf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8176-aa8f-e81dc7821df3" class=""><strong>20. Which statement is TRUE about Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-9f37-e13b97924c4a" class="">A. It replaces Redux in all cases</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-8e56-c282042b1b04" class="">B. It is used only for styling</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81df-98ab-e9f81a3a0f03" class="">C. It helps share global data without props</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-bc7f-d5e34f5a79e6" class="">D. It works only with class components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-9832-dc4291ee03a4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-84e6-d0d81840c3f4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-a02f-f920ab6b0759" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-b690-d59ae0d3be95" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8192-afcf-fdd8d5b9c066" class="">📘 React Context API</h1></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8141-bd6d-fe4aa0575dcc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-aee7-eb3c5f8442fb" class=""><strong>1. Why is Context API preferred over prop drilling in deep component trees?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-b8e2-c5c662366988" class="">A. It improves CSS performance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-aab2-ccb23b9c335d" class="">B. It avoids passing unused props through multiple levels</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-990b-f8ce05fe4e93" class="">C. It reduces JSX syntax</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-8320-eed98d877101" class="">D. It replaces state completely</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8131-834b-da6fa748227b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-b283-c91f2dac4a6a" class=""><strong>2. What happens if the </strong><code><strong>value</strong></code><strong> prop of a Provider changes?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-8d51-ebce23fd9bce" class="">A. Only the Provider re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-a789-ded00535f5f5" class="">B. Only the parent component re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-b160-f8f463c0394e" class="">C. All components using that context re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-a9c4-e862be6fbb9b" class="">D. Nothing happens</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-ade9-f2608210b9cd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-8ee7-fee33a16bc18" class=""><strong>3. Which of the following is NOT recommended to store in Context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-96e1-f164931278c0" class="">A. User preferences</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-9e57-fe151385c0ea" class="">B. Theme configuration</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-be0e-c948314c0e68" class="">C. Frequently changing local input value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8172-89f1-d99d5521560d" class="">D. Application settings</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a1-8f5b-c5d3da6ca330"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d1-9a52-ce1d02c6bf96" class=""><strong>4. If two components use the same context, how do they get updated?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-9fa0-d48c71388fa0" class="">A. Independently</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-abb2-d8b36b529081" class="">B. Only the parent component updates them</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-a983-e1c1d5451cb0" class="">C. Both update when context value changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-b35d-d988cc815641" class="">D. Only the component that triggered the change updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8197-a68e-ffe52a75cad9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c0-a3e3-fec479ad4025" class=""><strong>5. Why is it better to create multiple contexts instead of one large context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-882b-e59cde364343" class="">A. Context supports only small data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-8f21-dabe630f3384" class="">B. To avoid unnecessary re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8771-d72b755b9d65" class="">C. To remove the need for hooks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-90a3-fc0a3294cc99" class="">D. To simplify JSX</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8113-a2d3-ee6a7bc08141"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c3-ac92-d74c3992a9b8" class=""><strong>6. What will </strong><code><strong>useContext(MyContext)</strong></code><strong> return if no Provider is found above?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bd-9a5a-e48fa94db927" class="">A. Throws an error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-8078-e2d6b4d1b429" class="">B. <code>undefined</code> or default value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-81f8-f5ceef5620e1" class="">C. An empty object</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-8ff3-c6090cf588d5" class="">D. <code>null</code> always</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8125-81c6-c07ddc781f9c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817c-9c14-cebb02ea5139" class=""><strong>7. Which pattern helps avoid “Provider Hell” when using multiple contexts?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-b6fe-cd51317e0562" class="">A. Higher Order Components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-bddf-fbeface8c431" class="">B. Combined Providers Pattern</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-a074-f1e1fd22cbc6" class="">C. Redux Pattern</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-86c6-cab3edd70e2c" class="">D. Lazy Loading Pattern</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81eb-b835-f0f5a89ca954"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8175-b2d3-f410310d9482" class=""><strong>8. What is the main responsibility of a Context Provider?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-adf0-c671fc1fa004" class="">A. Creating JSX</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-9979-f8ce74292eb8" class="">B. Managing routing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-9e90-e4cab0a8f4e1" class="">C. Supplying data to consuming components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-9aaa-f0d9613b3cd1" class="">D. Handling API calls</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815e-9a68-dfce748130c6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fa-b178-f1f6350b8bf0" class=""><strong>9. Which of the following best describes separation of concerns in Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-b840-d3837d52b981" class="">A. Using one context for everything</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-be95-c07440726419" class="">B. Keeping UI and logic in the same file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-b93a-f0a4330e7ab8" class="">C. Creating different contexts for different responsibilities</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8112-a859-e395f6058b2f" class="">D. Avoiding hooks completely</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cb-93ec-df141f3136de"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810c-b52b-d12541c1a7ae" class=""><strong>10. Why should context state be kept minimal?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-95aa-dcafb0474401" class="">A. To reduce file size</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-98b7-fa69fb0ab521" class="">B. To reduce number of components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-883e-f8b0654d6ee4" class="">C. To prevent unnecessary re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-85b8-c16f086fcef0" class="">D. To avoid JSX errors</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e9-ad5d-ec75fe2e2e08"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-ab7c-cc6c067fa068" class=""><strong>11. Can context be used without hooks?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-9d92-d18c4bf6305c" class="">A. No, hooks are mandatory</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-a91c-f69b76dbd842" class="">B. Yes, using class-based Consumers</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-8387-cb650b96ffae" class="">C. Only in functional components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-86c0-f705793049a0" class="">D. Only with Redux</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8192-ba6e-e71f619af175"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8139-934f-d3653f8499ff" class=""><strong>12. Which of the following will cause all consumers to re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-b43a-cd9b8fabd120" class="">A. Updating local component state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-b173-ef083e574423" class="">B. Updating context value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-9704-dcc081c4597e" class="">C. Updating CSS</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-87e9-d948d07dc771" class="">D. Updating props in unrelated components</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8190-9b3a-e9229bc37811"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-acc4-f549243b2adf" class=""><strong>13. What is the main difference between props and context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-8664-d2bc11e20c5b" class="">A. Props are global, context is local</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-9d62-dc157a21d49b" class="">B. Props are for styling, context is for logic</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-8cdb-cfe6f8a61a84" class="">C. Context avoids passing data through intermediate components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-85aa-d5567511bc07" class="">D. Props cannot change</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ee-95a2-e8bf9c267ffe"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8160-932e-eb7fc112be2b" class=""><strong>14. In a real project, where is the best place to define context files?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-a5c7-c8660f8bae12" class="">A. Inside component files</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-9d51-c72063adf105" class="">B. Inside CSS folder</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-bcd2-c037a74499b7" class="">C. Inside a separate <code>context/</code> folder</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-bf74-c326f7322c10" class="">D. Inside <code>node_modules</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8174-b8bc-f4936795e3c9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8155-a666-c6c138403a27" class=""><strong>15. What type of data is best suited for Context API?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-b8f9-c767fecc494f" class="">A. Highly dynamic per-component state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-85f3-c7214ed876f1" class="">B. Static HTML data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-bbe7-fbabbcdac37f" class="">C. Global data needed by many components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8c3e-f1157d0316ae" class="">D. Temporary form input values</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8177-95ed-c7d7894b5c1d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819f-a2ea-de4f19e839fd" class=""><strong>16. If one context changes, what happens to components using a different context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-84c1-eb1ed9cc56e6" class="">A. They also re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-a640-ff692abd5920" class="">B. They unmount</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-8864-da1f3ee8d5b5" class="">C. They do not re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-a413-f7a0f5b30de0" class="">D. They crash</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8163-b5ff-fc5fdb2fdca2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8146-9656-ea134039ce91" class=""><strong>17. Why should business logic not be mixed inside UI components when using context?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-baa9-f96beaef9e68" class="">A. It breaks React</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-a464-f82ab57315d8" class="">B. It reduces performance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-9ed2-e0f19406814b" class="">C. It makes code harder to scale and maintain</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-8245-e4062eb25952" class="">D. It prevents re-rendering</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-8c8d-c90244aff9df"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f2-9d4e-e13a2966f9fe" class=""><strong>18. What is the main drawback of Context API if misused?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-a27c-e467eb9d8f9c" class="">A. Too much CSS</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-845a-dd68a12db97a" class="">B. Unnecessary global state and re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-a6f7-e50981a09aa6" class="">C. Too many hooks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-a1e1-e61371b2fe88" class="">D. Larger bundle size only</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a8-ae93-f0e9ecd18966"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814e-a2ff-f96c9f053c29" class=""><strong>19. Which approach is better for scalability?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-8ef4-d504a7f95817" class="">A. One huge context</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-8709-ec55d4df8980" class="">B. Multiple small contexts</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-89a6-e4301e2015f2" class="">C. No context at all</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-aa63-e54d78767e23" class="">D. Context inside every component</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815a-a924-e41acbac3b87"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817d-846f-e414d47e86fa" class=""><strong>20. Context API is best described as:</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-abf3-fefa30767613" class="">A. A replacement for all state management tools</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-a8f8-c6c466e8f1dc" class="">B. A tool for sharing data without props</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-bc97-e092c98e4a19" class="">C. A routing solution</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-a1f9-d8d586a8d148" class="">D. A styling system</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

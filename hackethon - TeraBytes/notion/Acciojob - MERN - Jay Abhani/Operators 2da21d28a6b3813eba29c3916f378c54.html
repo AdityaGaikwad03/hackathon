@@ -1,0 +1,740 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Operators</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-813e-ba29-c3916f378c54" class="page sans"><header><h1 class="page-title" dir="auto">Operators</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81eb-840f-f810f95dc66b" class="">📘 JavaScript Operators - Full Guide</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ec-90ca-f6f5a110b30f" class="">🔹 What are Operators?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-a0ce-e3183f5621c2" class=""><strong>Operators</strong> are symbols or keywords used to perform operations on variables and values. For example: <code>+</code>, <code>-</code>, <code>*</code>, <code>=</code>, etc.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-9a08-c27401a46ab3" class="">JavaScript has different types of operators, which are grouped based on their purpose.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-9f01-ecb828087d10"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a5-ac30-d3dc41e6262e" class="">🧠 Categories of JavaScript Operators</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-813b-a543-f4eb8646a2f5" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8145-b7f9-d6a2357c029b"><td id="TrWT" class="">Category</td><td id="BxhQ" class="">Examples</td><td id="f[a\" class="">Use</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-819e-b29a-e14522863f19"><td id="TrWT" class="">1. Arithmetic Operators</td><td id="BxhQ" class=""><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code>, <code>++</code>, <code>--</code></td><td id="f[a\" class="">Perform math</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81cd-a653-d273b05629ab"><td id="TrWT" class="">2. Assignment Operators</td><td id="BxhQ" class=""><code>=</code>, <code>+=</code>, <code>-=</code>, etc.</td><td id="f[a\" class="">Assign values</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ce-89ee-cbc3ce68b43e"><td id="TrWT" class="">3. Comparison Operators</td><td id="BxhQ" class=""><code>==</code>, <code>===</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, etc.</td><td id="f[a\" class="">Compare values</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8147-ba99-d13fb2391011"><td id="TrWT" class="">4. Logical Operators</td><td id="BxhQ" class=""><code>&amp;&amp;</code>, `</td><td id="f[a\" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81dc-9ddb-f9060fdd0a83"><td id="TrWT" class="">5. Bitwise Operators</td><td id="BxhQ" class=""><code>&amp;</code>, `</td><td id="f[a\" class=""><code>, </code>^<code>, </code>~<code>, </code>&lt;&lt;<code>, </code>&gt;&gt;`</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81eb-b223-f25cd8b9f11b"><td id="TrWT" class="">6. String Operators</td><td id="BxhQ" class=""><code>+</code>, <code>+=</code></td><td id="f[a\" class="">Concatenate strings</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811d-842d-e3b2e598f5b9"><td id="TrWT" class="">7. Type Operators</td><td id="BxhQ" class=""><code>typeof</code>, <code>instanceof</code></td><td id="f[a\" class="">Check type</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81fe-8ab3-e56e04635aa1"><td id="TrWT" class="">8. Ternary/Conditional</td><td id="BxhQ" class=""><code>condition ? a : b</code></td><td id="f[a\" class="">Short if-else</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e9-8321-de4b590ae070"><td id="TrWT" class="">9. Nullish Coalescing</td><td id="BxhQ" class=""><code>??</code></td><td id="f[a\" class="">Fallback for null/undefined</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-812f-aae1-d5eb560ea58e"><td id="TrWT" class="">10. Optional Chaining</td><td id="BxhQ" class=""><code>?.</code></td><td id="f[a\" class="">Avoid undefined errors</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8152-9467-de84b5deb43b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d0-b958-c5490300a5a7" class="">🔸 1. Arithmetic Operators</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8142-bb10-c1af9b3090d7" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81dd-813c-c1f657c4e777"><td id="Lj&lt;a" class="">Operator</td><td id="U_jK" class="">Description</td><td id="PwFm" class="">Example</td><td id="J@NI" class="">Output</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-818c-b657-d06df447458e"><td id="Lj&lt;a" class=""><code>+</code></td><td id="U_jK" class="">Addition</td><td id="PwFm" class=""><code>5 + 3</code></td><td id="J@NI" class=""><code>8</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ff-a49a-f1aab7ff1781"><td id="Lj&lt;a" class=""><code>-</code></td><td id="U_jK" class="">Subtraction</td><td id="PwFm" class=""><code>10 - 6</code></td><td id="J@NI" class=""><code>4</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811d-a103-cc2b3d1d3927"><td id="Lj&lt;a" class=""><code>*</code></td><td id="U_jK" class="">Multiplication</td><td id="PwFm" class=""><code>2 * 4</code></td><td id="J@NI" class=""><code>8</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-817a-b826-feb7d2629570"><td id="Lj&lt;a" class=""><code>/</code></td><td id="U_jK" class="">Division</td><td id="PwFm" class=""><code>10 / 2</code></td><td id="J@NI" class=""><code>5</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8190-82ac-f032ffc0c34e"><td id="Lj&lt;a" class=""><code>%</code></td><td id="U_jK" class="">Modulus (Remainder)</td><td id="PwFm" class=""><code>10 % 3</code></td><td id="J@NI" class=""><code>1</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81f4-b106-ec75d657303d"><td id="Lj&lt;a" class=""><code>**</code></td><td id="U_jK" class="">Exponentiation</td><td id="PwFm" class=""><code>2 ** 3</code></td><td id="J@NI" class=""><code>8</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8170-bf99-eeff6e57900d"><td id="Lj&lt;a" class=""><code>++</code></td><td id="U_jK" class="">Increment</td><td id="PwFm" class=""><code>a++</code> or <code>++a</code></td><td id="J@NI" class=""><code>+1</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8137-b545-e91e18bb8d5d"><td id="Lj&lt;a" class=""><code>--</code></td><td id="U_jK" class="">Decrement</td><td id="PwFm" class=""><code>b--</code> or <code>--b</code></td><td id="J@NI" class=""><code>-1</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-a32e-c4dbb59e467b" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-9d0b-fa8564c92131" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 10;
+console.log(a + 5);  // 15
+console.log(a % 4);  // 2
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818c-a653-f4004ebd2dec"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ca-873c-dd22af5f3849" class="">🔸 2. Assignment Operators</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-95d3-cea1e0c9fe25" class="">Used to assign values to variables.</p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-81e1-83f1-d045a4f64430" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ef-8f6f-c07f90e305d1"><td id="\_dy" class="">Operator</td><td id="\V_L" class="">Meaning</td><td id="&lt;Yfw" class="">Example</td><td id="l`a_" class="">Equivalent To</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b2-9dfc-c0e68e64e436"><td id="\_dy" class=""><code>=</code></td><td id="\V_L" class="">Assign</td><td id="&lt;Yfw" class=""><code>x = 10</code></td><td id="l`a_" class="">—</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a2-874b-efd3a60150c5"><td id="\_dy" class=""><code>+=</code></td><td id="\V_L" class="">Add &amp; assign</td><td id="&lt;Yfw" class=""><code>x += 5</code></td><td id="l`a_" class=""><code>x = x + 5</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-814e-b0bd-f8f8f09ce821"><td id="\_dy" class=""><code>-=</code></td><td id="\V_L" class="">Subtract &amp; assign</td><td id="&lt;Yfw" class=""><code>x -= 3</code></td><td id="l`a_" class=""><code>x = x - 3</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-819c-8c4d-cb733f4f355a"><td id="\_dy" class=""><code>*=</code></td><td id="\V_L" class="">Multiply &amp; assign</td><td id="&lt;Yfw" class=""><code>x *= 2</code></td><td id="l`a_" class=""><code>x = x * 2</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8197-a375-cd49bc83475b"><td id="\_dy" class=""><code>/=</code></td><td id="\V_L" class="">Divide &amp; assign</td><td id="&lt;Yfw" class=""><code>x /= 4</code></td><td id="l`a_" class=""><code>x = x / 4</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-ad8b-f41249971499" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ce-a808-f94e89b9b193" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 10;
+x += 5;    // x = 15
+x *= 2;    // x = 30
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c1-bc84-c060e654d377"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8199-bc86-d43a5da3e832" class="">🔸 3. Comparison Operators</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-98f9-d49496e36583" class="">Used to compare two values.</p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8115-9e88-d8c10d4e5eb3" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8171-ab4c-eeacecf5d438"><td id="&gt;zbj" class="">Operator</td><td id="g`G&gt;" class="">Description</td><td id="H]vU" class="">Example</td><td id="MUPk" class="">Result</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8137-bea1-e86af285ba52"><td id="&gt;zbj" class=""><code>==</code></td><td id="g`G&gt;" class="">Equal to (loose)</td><td id="H]vU" class=""><code>5 == &#x27;5&#x27;</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-814d-8aaa-f5e2a1dca554"><td id="&gt;zbj" class=""><code>===</code></td><td id="g`G&gt;" class="">Equal value &amp; type</td><td id="H]vU" class=""><code>5 === &#x27;5&#x27;</code></td><td id="MUPk" class=""><code>false</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a8-aa1c-dcb941cad494"><td id="&gt;zbj" class=""><code>!=</code></td><td id="g`G&gt;" class="">Not equal</td><td id="H]vU" class=""><code>4 != 5</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8136-ad48-cf85cbfb0856"><td id="&gt;zbj" class=""><code>!==</code></td><td id="g`G&gt;" class="">Not equal value &amp; type</td><td id="H]vU" class=""><code>5 !== &#x27;5&#x27;</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81a9-9c93-f32dc9c3664f"><td id="&gt;zbj" class=""><code>&gt;</code></td><td id="g`G&gt;" class="">Greater than</td><td id="H]vU" class=""><code>10 &gt; 5</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8109-89a8-ffd5c0a93b95"><td id="&gt;zbj" class=""><code>&lt;</code></td><td id="g`G&gt;" class="">Less than</td><td id="H]vU" class=""><code>3 &lt; 6</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81c7-a089-fbc7247074fc"><td id="&gt;zbj" class=""><code>&gt;=</code></td><td id="g`G&gt;" class="">Greater or equal</td><td id="H]vU" class=""><code>5 &gt;= 5</code></td><td id="MUPk" class=""><code>true</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b6-aad3-f94a1d020988"><td id="&gt;zbj" class=""><code>&lt;=</code></td><td id="g`G&gt;" class="">Less or equal</td><td id="H]vU" class=""><code>4 &lt;= 3</code></td><td id="MUPk" class=""><code>false</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b7-a9be-cb1e760d8e88"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8175-89c9-ea9ae246bfdf" class="">🔸 4. Logical Operators</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-afdf-e5e0ea1676a6" class="">Used to combine conditions.</p></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8105-9fc2-f676b607c69e" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811a-a0dc-c726d11d1b38"><td id="w;;G" class="">Operator</td><td id="l\{R" class="">Meaning</td><td id="=yBv" class="">Example</td><td id="qCfo" class="">Result</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811b-b80e-cd64bff3335a"><td id="w;;G" class=""><code>&amp;&amp;</code></td><td id="l\{R" class="">AND</td><td id="=yBv" class=""><code>true &amp;&amp; false</code></td><td id="qCfo" class=""><code>false</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-816a-96cb-cde43cd7249a"><td id="w;;G" class="">`</td><td id="l\{R" class=""></td><td id="=yBv" class="">`</td><td id="qCfo" class="">OR</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8158-ad06-eedcf27ca038"><td id="w;;G" class=""><code>!</code></td><td id="l\{R" class="">NOT</td><td id="=yBv" class=""><code>!true</code></td><td id="qCfo" class=""><code>false</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-881a-f4ad91557300" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8170-a52a-ce830487d1cb" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let age = 20;
+if (age &gt; 18 &amp;&amp; age &lt; 25) {
+  console.log(&quot;You are a youth!&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-b6c5-c0a40f1359c4"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e5-b185-ce63908dd3cc" class="">🔸 5. Bitwise Operators (Advanced)</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-811c-9f3a-fbfe4e2d3c99" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8158-8c6b-ef4db106f501"><td id="TFvq" class="">Operator</td><td id="S@lI" class="">Description</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b9-a3e3-f405ed968760"><td id="TFvq" class=""><code>&amp;</code></td><td id="S@lI" class="">AND</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8159-8279-d8534d2ef0ca"><td id="TFvq" class="">`</td><td id="S@lI" class="">`</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b4-a161-fefa3841ce14"><td id="TFvq" class=""><code>^</code></td><td id="S@lI" class="">XOR</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81d0-b957-d48c5e82dd8a"><td id="TFvq" class=""><code>~</code></td><td id="S@lI" class="">NOT (1’s complement)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ca-b3ed-f1aecdcfe39c"><td id="TFvq" class=""><code>&lt;&lt;</code></td><td id="S@lI" class="">Left shift</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81d6-a352-f8bd79e2fcc3"><td id="TFvq" class=""><code>&gt;&gt;</code></td><td id="S@lI" class="">Right shift</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-8a15-fdcccf894604" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b2-b601-fe90f4258224" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">console.log(5 &amp; 1);  // 1
+console.log(5 | 1);  // 5
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818e-90cc-f7bb2af5997a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81de-892e-e8f219364e8d" class="">🔸 6. String Operators</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8125-ac20-f58eedec9941" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8192-971c-ee9ce084e7de"><td id="_k=M" class="">Operator</td><td id="Bb:X" class="">Use</td><td id="K=W`" class="">Example</td><td id="upBQ" class="">Output</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-818a-a279-e5beea445bfc"><td id="_k=M" class=""><code>+</code></td><td id="Bb:X" class="">String concatenation</td><td id="K=W`" class=""><code>&#x27;Hello&#x27; + &#x27; World&#x27;</code></td><td id="upBQ" class=""><code>&#x27;Hello World&#x27;</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8193-8249-e8bf12045b52"><td id="_k=M" class=""><code>+=</code></td><td id="Bb:X" class="">Append string</td><td id="K=W`" class=""><code>msg += &#x27;!&#x27;</code></td><td id="upBQ" class=""><code>&#x27;Hello!&#x27;</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c6-b67b-e1c81040af1c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c3-9298-dea197f68c87" class="">🔸 7. Type Operators</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8177-9356-d718ca3afdff" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-818e-97f8-f99314fdb892"><td id="uTQu" class="">Operator</td><td id="=Fr]" class="">Description</td><td id="dROB" class="">Example</td><td id="]`m{" class="">Output</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-815b-ae7c-e65d172ab12f"><td id="uTQu" class=""><code>typeof</code></td><td id="=Fr]" class="">Returns the type of variable</td><td id="dROB" class=""><code>typeof &#x27;hello&#x27;</code></td><td id="]`m{" class=""><code>&#x27;string&#x27;</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81d6-8d16-f7ff5370ca87"><td id="uTQu" class=""><code>instanceof</code></td><td id="=Fr]" class="">Checks if object is of a class</td><td id="dROB" class=""><code>arr instanceof Array</code></td><td id="]`m{" class=""><code>true</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e8-9ecc-c45a57df7c97"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f3-914b-e0fba7ff2430" class="">🔸 8. Ternary Operator</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-bcd2-ca83eb218ec9" class="">Shorthand for <code>if-else</code></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8135-bf4a-d3acc817cb2a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let age = 18;
+let result = (age &gt;= 18) ? &quot;Adult&quot; : &quot;Minor&quot;;
+console.log(result); // Adult
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d7-9694-e35a209b8109"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ba-9d3a-d43919628ad3" class="">🔸 9. Nullish Coalescing (<code>??</code>)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-9351-cf3ee07ba730" class="">Returns right-hand value <strong>only if left is null or undefined</strong>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8145-ae10-f13050b850b8" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let username = null;
+let name = username ?? &quot;Guest&quot;;
+console.log(name); // Guest
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8135-93c8-eef86ab0e1fc"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810d-91b1-ded461f2a1f9" class="">🔸 10. Optional Chaining (<code>?.</code>)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-a642-e342b5c28bbd" class="">Safely access nested object properties without throwing an error.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ad-a9b9-eb340c55239f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let user = {
+  name: &quot;Jay&quot;,
+  address: {
+    city: &quot;Ahmedabad&quot;
+  }
+};
+
+console.log(user.address?.city); // Ahmedabad
+console.log(user.profile?.age);  // undefined (no error)
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c2-aed3-da762a7d056e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fe-8e90-c4d5cc393201" class="">✅ Summary Table</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8142-b516-cce7f8c1b40e" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81f1-975f-d707fde5ad62"><td id="pyr]" class="">Operator Type</td><td id="&gt;G?{" class="">Example</td><td id="PB\T" class="">Meaning</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81ac-ba88-fdf8eb0001a5"><td id="pyr]" class="">Arithmetic</td><td id="&gt;G?{" class=""><code>+</code>, <code>-</code>, <code>*</code></td><td id="PB\T" class="">Math operations</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8135-9614-fee7810d6db5"><td id="pyr]" class="">Assignment</td><td id="&gt;G?{" class=""><code>=</code>, <code>+=</code></td><td id="PB\T" class="">Value assignment</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-810c-9cd8-d9f00f28063e"><td id="pyr]" class="">Comparison</td><td id="&gt;G?{" class=""><code>==</code>, <code>===</code>, <code>&lt;</code>, <code>&gt;</code></td><td id="PB\T" class="">Comparing values</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81cf-8ac5-ddc197797ea4"><td id="pyr]" class="">Logical</td><td id="&gt;G?{" class=""><code>&amp;&amp;</code>, `</td><td id="PB\T" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8170-beda-e05f52c94e16"><td id="pyr]" class="">Ternary</td><td id="&gt;G?{" class=""><code>? :</code></td><td id="PB\T" class="">Short <code>if-else</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81fe-9255-d641436c461e"><td id="pyr]" class="">Type</td><td id="&gt;G?{" class=""><code>typeof</code>, <code>instanceof</code></td><td id="PB\T" class="">Data type checking</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8194-8986-ceda4f4501ad"><td id="pyr]" class="">Nullish Coalescing</td><td id="&gt;G?{" class=""><code>??</code></td><td id="PB\T" class="">Default fallback</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8198-9759-df7a9d39c825"><td id="pyr]" class="">Optional Chaining</td><td id="&gt;G?{" class=""><code>?.</code></td><td id="PB\T" class="">Safe property access</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

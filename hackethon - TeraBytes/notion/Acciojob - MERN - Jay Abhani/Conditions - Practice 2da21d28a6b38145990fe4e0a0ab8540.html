@@ -1,0 +1,980 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Conditions - Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8145-990f-e4e0a0ab8540" class="page sans"><header><h1 class="page-title" dir="auto">Conditions - Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ea-b68f-c3f457167dcb" class="">🧪 Question 1: Voting Booth Check</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-b68e-fcc0b4af6024" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-9b53-f4b5adbd03f1" class="">You are building a simple program for a government voting booth system. When a user inputs their age, the system should check whether they are legally allowed to vote (minimum age: 18 years).</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-8991-c60f68c3f2af" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8189-ad54-feb2ccb6f7a9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 20;
+
+if (age &gt;= 18) {
+  console.log(&quot;Eligible to vote&quot;);
+} else {
+  console.log(&quot;Not eligible to vote&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-ac3d-d29b914e04d7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bb-a6ff-cb6d5f1947d4" class="">🧪 Question 2: Electricity Meter Reading</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-aea7-e7e2b88a639a" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b2-8641-dd3164b1d875" class="">An electricity billing system needs to determine whether the number of units consumed in a month is even or odd. This helps in assigning different billing methods.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-aa2d-e1c8591a993e" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f5-b5f8-fa0448732b10" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 7;
+
+if (num % 2 === 0) {
+  console.log(&quot;Even&quot;);
+} else {
+  console.log(&quot;Odd&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817a-8294-c6cc26f608ec"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d5-a8cb-dacaa1c7da59" class="">🧪 Question 3: Student Report Card</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-aa4e-fbaf018fb5ca" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-889e-fe882f7f6818" class="">You are building a feature in a student portal that assigns grades based on marks obtained by a student in an exam. The grading scale is:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8151-bb3b-fb1605b7178d" class="bulleted-list"><li style="list-style-type:disc">A → 90 and above</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f5-acaf-d5fe11563d79" class="bulleted-list"><li style="list-style-type:disc">B → 70 to 89</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ad-84f0-de5c1e32ac7d" class="bulleted-list"><li style="list-style-type:disc">C → 50 to 69</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8105-ba2c-c1b4ca9dedec" class="bulleted-list"><li style="list-style-type:disc">F → Below 50</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-8886-cf231138b1a3" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d5-9c40-f065148018d7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let marks = 85;
+
+if (marks &gt;= 90) {
+  console.log(&quot;Grade A&quot;);
+} else if (marks &gt;= 70) {
+  console.log(&quot;Grade B&quot;);
+} else if (marks &gt;= 50) {
+  console.log(&quot;Grade C&quot;);
+} else {
+  console.log(&quot;Grade F&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814b-be74-f9e5bc1292a5"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8185-8243-dc2d3a3f76db" class="">🧪 Question 4: ATM Deposit Feedback</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-b2e3-c16a47a44ad6" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-af42-fa1fcdc9e8e8" class="">An ATM machine asks users to enter an amount to deposit. It should then check whether the amount entered is a <strong>positive</strong>, <strong>negative</strong>, or <strong>zero</strong> value and respond accordingly.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f5-8ee4-c52d6be9e966" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813e-8461-ed21453b2393" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let number = -5;
+
+if (number &gt; 0) {
+  console.log(&quot;Positive&quot;);
+} else if (number &lt; 0) {
+  console.log(&quot;Negative&quot;);
+} else {
+  console.log(&quot;Zero&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812b-8c3e-e22652be2b07"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81da-b0f3-e25a37fab07a" class="">🧪 Question 5: Admin Panel Access</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-a93d-c38f7f8dec87" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-881c-e27b95a42217" class="">You&#x27;re developing a basic admin panel login system. Access is granted only if the username is <code>&quot;admin&quot;</code> and the password is <code>&quot;1234&quot;</code>. Any other credentials should be rejected.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-909a-f8324b5fac8c" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8183-ba10-c3ff1937f43e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let username = &quot;admin&quot;;
+let password = &quot;1234&quot;;
+
+if (username === &quot;admin&quot; &amp;&amp; password === &quot;1234&quot;) {
+  console.log(&quot;Login successful&quot;);
+} else {
+  console.log(&quot;Invalid credentials&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8112-8e9e-d1fe7f2b59d2"/></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815b-bc49-f93bc902e8bd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d4-9fa2-e12cf6c93d51" class="">🧪 Question 6: Calendar App – Leap Year Checker</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-a960-e38fb8abe7ba" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-9d36-eabdbeacbf4c" class="">You&#x27;re creating a feature in a calendar app where users can check whether a particular year is a <strong>leap year</strong> or not to plan events and holidays accordingly.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-bfd9-c18ae60024d9" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-afb3-df7e14219428" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let year = 2024;
+
+if ((year % 4 === 0 &amp;&amp; year % 100 !== 0) || (year % 400 === 0)) {
+  console.log(&quot;Leap year&quot;);
+} else {
+  console.log(&quot;Not a leap year&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811c-b6ef-eb441636eee2"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8101-8583-e46fb0efd4de" class="">🧪 Question 7: Age Gate for Movie Website</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-a800-d08c44da05fc" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-ba76-cf732e659cbc" class="">You’re developing an age verification system for a movie streaming website. If the user&#x27;s age is 18 or above, show “Adult”; otherwise, show “Minor” using a ternary operator.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-a427-fdeea5dd1f94" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b4-b099-db9bb24e39ef" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 16;
+
+let result = age &gt;= 18 ? &quot;Adult&quot; : &quot;Minor&quot;;
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e7-8be9-f9b4abdc93b2"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ad-bf72-eb6ff28bdbe6" class="">🧪 Question 8: Game Scoreboard – Highest Score Finder</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-923f-d530b89d7d82" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-9ebb-d5247d360523" class="">You’re building a multiplayer game scoreboard. At the end of a round, the game should display which of the three players scored the highest.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-95ab-da90e71dd89f" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8127-8d00-cf172fa20a3b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 5, b = 8, c = 3;
+
+if (a &gt;= b &amp;&amp; a &gt;= c) {
+  console.log(&quot;Max:&quot;, a);
+} else if (b &gt;= a &amp;&amp; b &gt;= c) {
+  console.log(&quot;Max:&quot;, b);
+} else {
+  console.log(&quot;Max:&quot;, c);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819c-930b-f6be623bd704"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b4-ad2d-ebd883bc3daa" class="">🧪 Question 9: Office Management System – Day Scheduler</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-8b13-c11e1f30c0f8" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-a53d-cda98db173cb" class="">In your office scheduling system, employees enter a number from 1 to 7, and the system should return the name of the day. Use a switch statement for better readability.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-af18-deaaefe8b626" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810c-ba0a-efab379ea34d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let day = 3;
+
+switch (day) {
+  case 1: console.log(&quot;Monday&quot;); break;
+  case 2: console.log(&quot;Tuesday&quot;); break;
+  case 3: console.log(&quot;Wednesday&quot;); break;
+  case 4: console.log(&quot;Thursday&quot;); break;
+  case 5: console.log(&quot;Friday&quot;); break;
+  case 6: console.log(&quot;Saturday&quot;); break;
+  case 7: console.log(&quot;Sunday&quot;); break;
+  default: console.log(&quot;Invalid day&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817a-a68a-c35051e178b3"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ce-8b6c-fdae38bad52c" class="">🧪 Question 10: Smart Traffic Control System</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-a7d3-d9d5a64ad970" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-afdf-fe7db146bcb4" class="">You&#x27;re designing a smart traffic signal system. Based on the signal color entered (red, yellow, or green), the system should display the correct action for drivers.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-864b-e406cda9cb17" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8119-854a-d7f92efc36cd" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let signal = &quot;yellow&quot;;
+
+if (signal === &quot;red&quot;) {
+  console.log(&quot;Stop&quot;);
+} else if (signal === &quot;yellow&quot;) {
+  console.log(&quot;Wait&quot;);
+} else if (signal === &quot;green&quot;) {
+  console.log(&quot;Go&quot;);
+} else {
+  console.log(&quot;Invalid color&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8186-b619-f309802c1f2e"/></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8190-930a-dd5e94c5ba9c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b3-b434-e5ffbe432d2c" class="">🧪 <strong>Q11: Payment System – Valid Amount Check</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-a56a-c3324ba935f4" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-a62d-ca9d29413142" class="">In a digital payment app, users can recharge only in multiples of ₹5. Write a program to validate if the entered amount is a valid multiple.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-bf56-fcc87f5f4fde" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81bf-a64a-cb7b7c67fc67" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let number = 25;
+
+if (number % 5 === 0) {
+  console.log(&quot;Multiple of 5&quot;);
+} else {
+  console.log(&quot;Not a multiple of 5&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ad-a5fa-f2182d54c927"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-ad40-c03332cb04c5" class="">🧪 <strong>Q12: Signup Form – Password Strength Indicator</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-a59c-cde4c573dbf4" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-b8b5-cf907e22a3a1" class="">While creating a new account, users must enter a password. If the password is longer than 8 characters, label it “Strong password”, otherwise “Weak password”.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-a435-eb2db1b7ed85" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a6-b19a-c8f959f69c11" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let password = &quot;js@12345&quot;;
+
+if (password.length &gt; 8) {
+  console.log(&quot;Strong password&quot;);
+} else {
+  console.log(&quot;Weak password&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811e-a659-c8e7610ba543"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816f-94e1-cb14dc92ba84" class="">🧪 <strong>Q13: Classroom Game – FizzBuzz Activity</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-95f5-dd14e1dffe56" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-991c-f24fedecd6d5" class="">During a classroom math game, if a number is divisible by 3, say &quot;Fizz&quot;; if divisible by 5, say &quot;Buzz&quot;; if divisible by both, say &quot;FizzBuzz&quot;. Otherwise, say the number.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-9b73-f58abd2a19c3" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a6-93d2-e3ed0d062b8e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 15;
+
+if (num % 3 === 0 &amp;&amp; num % 5 === 0) {
+  console.log(&quot;FizzBuzz&quot;);
+} else if (num % 3 === 0) {
+  console.log(&quot;Fizz&quot;);
+} else if (num % 5 === 0) {
+  console.log(&quot;Buzz&quot;);
+} else {
+  console.log(num);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b2-8f90-ddde53d047b2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8183-bf0a-c5025effbb18" class="">🧪 <strong>Q14: Weather App – Temperature Labeling</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-99d8-e25fbd4f71a9" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-96f7-d8a14c7ca28d" class="">You&#x27;re building a weather app that shows a label based on the current temperature to help users dress accordingly.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f2-b611-cdcf6570ec48" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e0-a419-e9adcd07f4a9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let temp = 35;
+
+if (temp &gt; 40) {
+  console.log(&quot;Too Hot&quot;);
+} else if (temp &gt;= 30) {
+  console.log(&quot;Hot&quot;);
+} else if (temp &gt;= 20) {
+  console.log(&quot;Warm&quot;);
+} else {
+  console.log(&quot;Cold&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a0-8394-fb07bdbfe692"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8122-89fd-f0f93dc58be9" class="">🧪 <strong>Q15: Text Editor – Case Detection</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-8ab0-d7785bfb5747" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-b3cb-fcf098150c85" class="">In a text editing app, highlight if the character entered by the user is in uppercase or lowercase for accessibility features.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-b5cc-c9d45aad24c2" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8141-b747-d029fded415c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let char = &#x27;A&#x27;;
+
+if (char === char.toUpperCase()) {
+  console.log(&quot;Uppercase&quot;);
+} else {
+  console.log(&quot;Lowercase&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a7-bd55-efc83ae65672"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817d-85dd-c43fe64c5178" class="">🧪 <strong>Q16: Form Validation – Age Range Check</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-bf2c-fb77c7254870" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-837f-cfe9cbf3624b" class="">You are developing a form that allows input only if the number (like age or score) lies between 10 and 50 (inclusive). Otherwise, reject.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-8ccf-d7fe0f63856c" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b7-b246-ca55bff8aa7e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 25;
+
+if (num &gt;= 10 &amp;&amp; num &lt;= 50) {
+  console.log(&quot;Number is between 10 and 50&quot;);
+} else {
+  console.log(&quot;Number is outside the range&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8160-be10-d356ee9a21bd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8166-8fb2-f469e64f6b2a" class="">🧪 <strong>Q17: E-Commerce Checkout – Discount Rule</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-b662-e35f8687663f" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-b735-e5131d0955e8" class="">While checking out from an online store, customers get a 10% discount if the cart total exceeds ₹1000. Display the final payable amount.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-a912-f99c7801c5d6" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812c-999f-d05231e50615" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let totalAmount = 1200;
+
+if (totalAmount &gt; 1000) {
+  let discount = totalAmount * 0.10;
+  let finalAmount = totalAmount - discount;
+  console.log(&quot;Discounted Total:&quot;, finalAmount);
+} else {
+  console.log(&quot;No discount. Pay:&quot;, totalAmount);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c8-8909-c743ddbe3352"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-b6f7-d1b7a4d530f8" class="">🧪 <strong>Q18: Hospital System – Age Group Classification</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-9498-d72304bef3fd" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-85e1-c0c9f4ff84de" class="">In a hospital registration form, categorize patients based on age groups: Child, Teenager, Adult, Senior.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-ad4e-cbd7afb68644" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8144-af44-e0b2ff368988" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 45;
+
+if (age &lt;= 12) {
+  console.log(&quot;Child&quot;);
+} else if (age &lt;= 19) {
+  console.log(&quot;Teenager&quot;);
+} else if (age &lt;= 59) {
+  console.log(&quot;Adult&quot;);
+} else {
+  console.log(&quot;Senior&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a8-83ad-de5be17640eb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819b-997e-f61735964416" class="">🧪 <strong>Q19: Smart Assistant – Time-Based Greeting</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-8417-cfcd71c065b5" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-890d-d9d4c816a40c" class="">You&#x27;re building a smart voice assistant that greets the user depending on the current time of the day.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-95f7-dc95e35745b7" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cc-921a-c5cc6218b5a2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let hour = 21; // value from 0 to 23
+
+if (hour &gt;= 5 &amp;&amp; hour &lt;= 11) {
+  console.log(&quot;Good Morning&quot;);
+} else if (hour &gt;= 12 &amp;&amp; hour &lt;= 17) {
+  console.log(&quot;Good Afternoon&quot;);
+} else if (hour &gt;= 18 &amp;&amp; hour &lt;= 21) {
+  console.log(&quot;Good Evening&quot;);
+} else {
+  console.log(&quot;Good Night&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8157-b4ce-fbee77e5b9cc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-90e6-c55838714304" class="">🧪 <strong>Q20: Multi-Platform Login – Email or Phone</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-a735-eec5ed6ae81d" class=""><strong>📝 Scenario:</strong></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-a350-fa6e180d958f" class="">In a login system, users should be allowed to sign in using either their <strong>email</strong> or <strong>phone number</strong>. If neither is provided, reject the login.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-a625-c6ae76378bd8" class=""><strong>✅ Solution:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8125-91fc-eaa2a893b4ea" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let email = &quot;&quot;;
+let phone = &quot;9876543210&quot;;
+
+if (email !== &quot;&quot; || phone !== &quot;&quot;) {
+  console.log(&quot;Login accepted&quot;);
+} else {
+  console.log(&quot;Enter credentials&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-8641-c39b369b3f05"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814c-97c6-d1e6de0ccfe6" class="">🧪 <strong>Q21: Check if a Number is Prime</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-b71b-ce25d3f6bdae" class=""><strong>Problem:</strong> Print whether a number is prime or not.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817c-a9bf-fad3197706c3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let num = 7;
+let isPrime = true;
+
+if (num &lt; 2) {
+  isPrime = false;
+} else {
+  for (let i = 2; i &lt;= Math.sqrt(num); i++) {
+    if (num % i === 0) {
+      isPrime = false;
+      break;
+    }
+  }
+}
+
+console.log(isPrime ? &quot;Prime Number&quot; : &quot;Not a Prime Number&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f1-a136-dc9f572db570"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a2-99cd-e0bfa14ce1d0" class="">🧪 <strong>Q22: Check Eligibility for Driving License</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-9aaa-c678d3a5b393" class=""><strong>Problem:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-9657-e60e962f30c4" class="bulleted-list"><li style="list-style-type:disc">Age &lt; 18 → Not eligible</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8152-bd36-d42db01134fb" class="bulleted-list"><li style="list-style-type:disc">Age 18–59 → Eligible</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810d-8642-de340ef16fda" class="bulleted-list"><li style="list-style-type:disc">Age ≥ 60 → Eligible with medical test</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812b-a08e-f46420b6d38f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 65;
+
+if (age &lt; 18) {
+  console.log(&quot;Not eligible for driving license&quot;);
+} else if (age &lt;= 59) {
+  console.log(&quot;Eligible for driving license&quot;);
+} else {
+  console.log(&quot;Eligible with a medical test&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819c-a3f1-fbfd1e3ee1ee"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816a-b9c9-d2b4aeb196cd" class="">🧪 <strong>Q23: Check if Character is a Vowel</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-83d9-e59ee3f9d232" class=""><strong>Problem:</strong> Check if a character is a vowel (a, e, i, o, u).</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812b-bae0-f0341b18acd5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let char = &#x27;e&#x27;;
+
+if (&#x27;aeiouAEIOU&#x27;.includes(char)) {
+  console.log(&quot;Vowel&quot;);
+} else {
+  console.log(&quot;Consonant&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810f-93ab-de5f2647bef4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e9-9a9d-deb1e29d1966" class="">🧪 <strong>Q24: Validate PIN Code (4 or 6 digits only)</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-9664-d2dcabc4ede9" class=""><strong>Problem:</strong> Check if a PIN is either 4 or 6 digits.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-9f15-dc07c250225c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let pin = &quot;1234&quot;;
+
+if ((pin.length === 4 || pin.length === 6) &amp;&amp; !isNaN(pin)) {
+  console.log(&quot;Valid PIN&quot;);
+} else {
+  console.log(&quot;Invalid PIN&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8113-91d5-d7a676572a8b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81be-81c0-f489671cdf0f" class="">🧪 <strong>Q25: Print Smaller of Two Numbers</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-9c4a-e9209de19c7f" class=""><strong>Problem:</strong> Print the smaller number.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818b-be55-f6f540e16cc0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 9, b = 3;
+
+if (a &lt; b) {
+  console.log(&quot;Smaller number is:&quot;, a);
+} else {
+  console.log(&quot;Smaller number is:&quot;, b);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b9-a9fe-d299982906b6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8189-a52a-f61bda9e1887" class="">🧪 <strong>Q26: Check Type of Triangle</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-b81b-de4e1576de42" class=""><strong>Problem:</strong> Based on 3 sides, print:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-a833-c8a267c086ee" class="bulleted-list"><li style="list-style-type:disc">All sides equal → &quot;Equilateral&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e1-a85a-eb16896dc156" class="bulleted-list"><li style="list-style-type:disc">Two sides equal → &quot;Isosceles&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8159-b507-f8bb8bc1d9a5" class="bulleted-list"><li style="list-style-type:disc">All sides different → &quot;Scalene&quot;</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8105-9fd3-c7f57407621d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let a = 5, b = 5, c = 5;
+
+if (a === b &amp;&amp; b === c) {
+  console.log(&quot;Equilateral Triangle&quot;);
+} else if (a === b || b === c || a === c) {
+  console.log(&quot;Isosceles Triangle&quot;);
+} else {
+  console.log(&quot;Scalene Triangle&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e8-b3df-d0201606f73c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816e-b9e1-e53e81d61c9f" class="">🧪 <strong>Q27: Movie Ticket Pricing Based on Age</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-bb07-e417e2aa24c4" class=""><strong>Problem:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8126-b634-f1203be18495" class="bulleted-list"><li style="list-style-type:disc">Age &lt; 5 → Free</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-aa6f-cf862ca5a1a4" class="bulleted-list"><li style="list-style-type:disc">5–17 → ₹100</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815d-a1ae-e0393fc73782" class="bulleted-list"><li style="list-style-type:disc">18–60 → ₹150</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-a39e-ed17565a479f" class="bulleted-list"><li style="list-style-type:disc">60 → ₹120</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fd-b36b-faa122534c3a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let age = 62;
+let price;
+
+if (age &lt; 5) {
+  price = 0;
+} else if (age &lt;= 17) {
+  price = 100;
+} else if (age &lt;= 60) {
+  price = 150;
+} else {
+  price = 120;
+}
+
+console.log(&quot;Ticket Price: ₹&quot; + price);
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-adf4-f167223494e8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8144-ac79-fefca2449ff9" class="">🧪 <strong>Q28: Check if Year is Century Year</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-8045-fb90899fdf8e" class=""><strong>Problem:</strong> A century year is divisible by 100. Print Yes/No.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816a-beda-d86ce9a06e34" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let year = 1900;
+
+if (year % 100 === 0) {
+  console.log(&quot;Yes, it&#x27;s a century year&quot;);
+} else {
+  console.log(&quot;No, it&#x27;s not a century year&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-9448-f5002da61be9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8158-95dc-f8a4cbff75cb" class="">🧪 <strong>Q29: Assign Office Shift Based on Time</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-99a5-fd99035c0394" class=""><strong>Problem:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-af52-ded1579911ad" class="bulleted-list"><li style="list-style-type:disc">6–13 hrs → Morning Shift</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-a97a-d71e34a55660" class="bulleted-list"><li style="list-style-type:disc">14–21 hrs → Evening Shift</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-ab40-d52f1871ef69" class="bulleted-list"><li style="list-style-type:disc">Else → Night Shift</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ed-b366-cb693ae4fa8c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let time = 22;
+
+if (time &gt;= 6 &amp;&amp; time &lt;= 13) {
+  console.log(&quot;Morning Shift&quot;);
+} else if (time &gt;= 14 &amp;&amp; time &lt;= 21) {
+  console.log(&quot;Evening Shift&quot;);
+} else {
+  console.log(&quot;Night Shift&quot;);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f6-b3fa-d011e5cc73df"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8185-9ee7-f09cc9300629" class="">🧪 <strong>Q30: Check if User is Admin or Guest</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-b7dc-c422092bef28" class=""><strong>Problem:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ed-af02-d4bee3c95789" class="bulleted-list"><li style="list-style-type:disc">If <code>role = &quot;admin&quot;</code> → print Admin Access</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8181-a6ec-dc7368487298" class="bulleted-list"><li style="list-style-type:disc">Else if <code>role = &quot;guest&quot;</code> → print Guest Access</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8105-a70d-ea3058793e0a" class="bulleted-list"><li style="list-style-type:disc">Else → print No Access</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819b-93a6-e531c05ad08a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">let role = &quot;admin&quot;;
+
+if (role === &quot;admin&quot;) {
+  console.log(&quot;Admin Access&quot;);
+} else if (role === &quot;guest&quot;) {
+  console.log(&quot;Guest Access&quot;);
+} else {
+  console.log(&quot;No Access&quot;);
+}
+</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

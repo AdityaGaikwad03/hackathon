@@ -1,0 +1,1379 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>useMemo and useCallback Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8196-acdc-ef4fba203da6" class="page sans"><header><h1 class="page-title" dir="auto">useMemo and useCallback Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8113-bd73-d9b00b072db0" class="">🧠 MCQs: React Re-rendering &amp; <code>useMemo</code> </h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8176-8bd3-ecc83b57afc0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8191-aa2f-da629b0cdd3c" class=""><strong>1. What does “re-render” mean in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-b465-d75dadd3bc28" class="">A. Browser page refresh</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-9399-caff037fa161" class="">B. Component JSX only updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-99ec-fd5ae8a9fff2" class="">C. Component function runs again</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-b253-f4d9fe0ecb97" class="">D. Virtual DOM is cleared</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-aecd-c817cae713bf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f8-ab17-cf3cd9d9fd87" class=""><strong>2. Which of the following causes a component to re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-b9ce-ff8f54060286" class="">A. State change</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-8731-c8c6a7e93e65" class="">B. Props change</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-a787-cba51095a72c" class="">C. Parent re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-9af2-ced6f198ac33" class="">D. All of the above</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ce-ad59-c2cf637dbc79"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b1-b4aa-f564c6fd7f4f" class=""><strong>3. Does a React re-render refresh the browser page?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-953e-db30e43b14a6" class="">A. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-a172-c262f02311ab" class="">B. Sometimes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-a8d3-cae3b70ac357" class="">C. Only for class components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-ada4-db511fdd7ce9" class="">D. No</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81df-a6bd-f2169c0f5614"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815f-b7ec-e90f9746efa2" class=""><strong>4. What happens to variables inside a component on re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-ad89-c54d4705bcea" class="">A. They stay the same</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-ba00-ee10e60c1113" class="">B. They are cached</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-a5d8-ea057e1fc085" class="">C. They are recreated</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-948b-f4487d7ba6eb" class="">D. They are ignored</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816a-bd30-ecc2e2545a49"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8148-8885-fd2f31b1b7ac" class=""><strong>5. Which type of value is compared by reference in JavaScript?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-995c-c29989a00c5c" class="">A. Number</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-a88f-efaced93afbc" class="">B. String</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-a726-cb5bb14aaec0" class="">C. Boolean</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-a113-f466f1a887e6" class="">D. Object</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8127-93e1-d02a42093629"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-bf42-d48e3da09d01" class=""><strong>6. What is the result of </strong><code><strong>{}</strong></code><strong> === </strong><code><strong>{}</strong></code><strong> ?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-95fc-ce3ca2905503" class="">A. true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-8d3d-fe31ceff33fc" class="">B. false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-a6df-cce72f83194b" class="">C. undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-9850-e515dbaedcea" class="">D. Error</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812b-a73a-fa26c0b7a03d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e4-97a5-e837551e4514" class=""><strong>7. Why do functions cause unnecessary re-renders?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-bd7f-d02ce70b5870" class="">A. They are slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-a51f-da42705cdf86" class="">B. They return undefined</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-9d18-c706dffaa76c" class="">C. They are recreated on every render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-9756-e0b1983b2417" class="">D. They change state automatically</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81cf-9e2b-c2561ec4faba"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e7-9bcf-db2cccc32cab" class=""><strong>8. By default, when a parent re-renders, what happens to the child?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-b427-ff4b775b0efe" class="">A. Child never re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-93b8-e6d32e47055e" class="">B. Child re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-8fdf-d8d893e57d0c" class="">C. Child re-renders only if props change</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-9c31-f7f0db801c99" class="">D. Child renders only once</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811e-97d8-f37ed15685d3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8186-8e0a-ced3837dddd9" class=""><strong>9. What does </strong><code><strong>useMemo</strong></code><strong> do?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-9db2-ef508246d35c" class="">A. Stops component re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-ac72-edc1d4e6bd38" class="">B. Memoizes a function</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-976e-ff6640f300b5" class="">C. Memoizes a computed value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-a88b-d27ab0344a8a" class="">D. Updates state</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81bc-b06b-da606b47cc1e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-b84b-ede9c68c53c9" class=""><strong>10. </strong><code><strong>useMemo</strong></code><strong> is mainly used to avoid:</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-8c9d-cfcc26c5d793" class="">A. State updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-8064-c2f795fa70ec" class="">B. DOM updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-bd01-c8965c25d256" class="">C. Unnecessary recalculations</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-a018-c820599cc89d" class="">D. API calls</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8185-b9cb-eef17217df6c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8195-93dc-e8969c3504f7" class=""><strong>11. When does </strong><code><strong>useMemo</strong></code><strong> recompute its value?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8164-8683-ca5cba2c42c9" class="">A. On every render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-9820-f8a65a62d156" class="">B. When dependencies change</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-beca-e74572e24071" class="">C. Only on mount</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-a26d-e66046424b8d" class="">D. Never</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-b9ab-e8732ae92347"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8117-8fa9-cfb909aa3dc7" class=""><strong>12. What happens if dependency array is empty </strong><code><strong>[]</strong></code><strong> in </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-9f70-c759d59ca637" class="">A. Value recalculates every time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-a5ea-ee75f4413669" class="">B. Value never calculates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-a9a0-c3ed600290b1" class="">C. Value calculates once</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-a29b-f2b3428eee0e" class="">D. App crashes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812b-b921-f7a783a1463e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812e-85a4-db0809109bfe" class=""><strong>13. Which of the following is a bad use of </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-be58-ecf457b49e7c" class="">A. Expensive loop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-a18b-e68aaeb61f5d" class="">B. Filtering large array</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-a454-ec19b4e69868" class="">C. <code>useMemo(() =&gt; a + b)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-b1b1-edce988e4d2b" class="">D. Derived data</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816d-b411-ca313e14e472"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d2-8f40-d8fdb7dcb4f8" class=""><strong>14. Does </strong><code><strong>useMemo</strong></code><strong> prevent component re-render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-a442-f7d4ce8335d3" class="">A. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-b360-c173f7f4889c" class="">B. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-9179-d9e5aa6fbb38" class="">C. Sometimes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-b790-e82c07a2c94b" class="">D. Only in production</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8119-b32f-f2e9ed25d191"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-83c0-e37eecaea13d" class=""><strong>15. Why is </strong><code><strong>useMemo</strong></code><strong> useful with large lists?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-bb65-dfa52a966057" class="">A. Prevents API calls</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-bdca-e04aa09d8c4c" class="">B. Prevents list rendering</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-9bd2-df7670326c91" class="">C. Prevents unnecessary filtering</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-8227-cffcf7613b78" class="">D. Improves CSS performance</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816a-ba3c-cbbf25a61aee"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8156-8126-c8c379ad3385" class=""><strong>16. Which values should usually be included in </strong><code><strong>useMemo</strong></code><strong> dependencies?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-abdc-dbd32231ad6e" class="">A. All variables in component</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-ab58-c53b821116ae" class="">B. Only state variables</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-a5f3-d43cb957db8b" class="">C. Values used inside calculation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-9123-ed58d4fb1380" class="">D. No values</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-985b-fe0312587391"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8197-bf1e-c9ee28964c79" class=""><strong>17. What problem does reference equality mainly cause?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-b399-c92b7292c454" class="">A. Syntax errors</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-b264-d10b77c449af" class="">B. Infinite loops</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-89b6-f80c82defaa2" class="">C. Unnecessary re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-9ce9-c47eb08b0696" class="">D. Memory leaks</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8172-8c77-c7497935a56c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ac-8eb2-c40b94d32480" class=""><strong>18. Which data type benefits MOST from </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-96e0-efcf622591a8" class="">A. Number</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-ac0c-ca5e2b380b8f" class="">B. Boolean</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-97d2-f926e97917bf" class="">C. Object</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-ad9b-ca9818c4bc76" class="">D. String</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8170-abea-f0a9f26f5168"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8191-8d03-ccb359f105bc" class=""><strong>19. When should you NOT use </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-bdab-c503bda542c7" class="">A. When calculation is expensive</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-9f4e-f4e32be4530c" class="">B. When app feels slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-a648-eed6fbe07eb4" class="">C. When code becomes less readable</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-b52c-e179074aba02" class="">D. When filtering large arrays</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817d-a6a2-c06b56838839"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815b-ba01-f958c34bbecb" class=""><strong>20. What is the main goal of </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-aa82-e1747e71620b" class="">A. Reduce memory usage</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-a2e5-d86e9f32bafb" class="">B. Improve code readability</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-aaaf-cd217d1012d3" class="">C. Avoid unnecessary computation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-aa3a-ee72dc9d33e2" class="">D. Avoid state updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-95a5-f1a4b38a232a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-ae63-dd700b884a0e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-92ce-e8d12ec5ea35" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8193-9b8a-c94b323c71be" class="">🧠 React Re-rendering &amp; <code>useMemo</code> – Medium Level MCQs</h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-88f3-e33da49261f3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8103-b538-cfe76a47a9ea" class=""><strong>1. A component re-renders, but the UI output remains exactly the same. Why does this happen?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812e-a992-e8e1c3f2a984" class="">A. React skips DOM updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-a681-e35fb7de9bc9" class="">B. JSX is cached automatically</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-ab9f-d59f95e06ef3" class="">C. Component function still re-executes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-b86b-cc5a176b96b4" class="">D. Browser ignores changes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8126-9965-ed4773c4f67b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8114-ae19-c8fce5a1a837" class=""><strong>2. Which statement best describes React’s rendering behavior?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-8836-d836d8f54868" class="">A. React re-renders only changed JSX lines</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-bfcc-ed6ef8bc12dd" class="">B. React re-renders only state variables</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-96fc-ec9f3f698342" class="">C. React re-runs the full component function</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-be7f-c5cb0a14d9c1" class="">D. React refreshes the browser page</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816c-9055-c32566cbd13e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-8f2e-ed63e6a92115" class=""><strong>3. Why does an object literal </strong><code><strong>{}</strong></code><strong> cause problems with memoization?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-94e7-e1ec86b267a5" class="">A. Objects are slow to create</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-9815-f8225563ac30" class="">B. Objects are mutable</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-92f7-d93bac1cab04" class="">C. Objects are compared by reference</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-9fff-dd022732060c" class="">D. Objects block garbage collection</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8153-9c04-d9c74cc92582"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8140-a05b-c7458608caf6" class=""><strong>4. What exactly does React compare when checking props in </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-a6c4-f73b1a142e26" class="">A. Deep equality of objects</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-826a-f2564303b2e5" class="">B. JSON string values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-b127-e7b438b1c4fa" class="">C. Reference equality (<code>===</code>)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-99da-e072570c68a4" class="">D. Component output</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813e-adba-f1ad5cc1b06f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a6-8ce2-d0105b6f4153" class=""><strong>5. Which scenario will cause a child component to re-render even when wrapped in </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-a55f-f9716d443502" class="">A. Parent state changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-bf06-d7b702adadc7" class="">B. Child state changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-aab8-d7c5632789d8" class="">C. Passing a new object as prop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-8d15-cc51de86b786" class="">D. JSX remains the same</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-b72b-e929246e129c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8178-b075-e3fee80407d0" class=""><strong>6. Why is </strong><code><strong>useMemo</strong></code><strong> NOT a solution to prevent re-renders?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-80d9-d66c5056163d" class="">A. It is deprecated</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-bb3a-cd9212becac5" class="">B. It runs after render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-9ca7-d140b90742a1" class="">C. It only memoizes values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-b010-c8a746e2a68a" class="">D. It only works in production</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8107-b51e-eb6b51150464"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-9177-daefab699c61" class=""><strong>7. What is the primary cost of using </strong><code><strong>useMemo</strong></code><strong> excessively?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-80e2-cd02dd40cf46" class="">A. Network overhead</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-b64c-f60d441db821" class="">B. Memory and dependency checks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-9ee4-db0d301c3ea3" class="">C. DOM repaint</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-afe7-e6103547170f" class="">D. Virtual DOM rebuild</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8195-b091-dbde05c72cd8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e2-8064-c2adacb3da1a" class=""><strong>8. Which dependency array will cause </strong><code><strong>useMemo</strong></code><strong> to recompute on every render?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-89a0-e5bd9af1a9fe" class="">A. <code>[count]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-b2e3-e8e6300f81ae" class="">B. <code>[]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812a-8ab2-dd4fbae011a3" class="">C. No dependency array</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-a9cc-f34ae0955bfb" class="">D. <code>[props]</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8160-a21b-e7c2f29f49c0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811c-9449-d972d19957a9" class=""><strong>9. What happens if a required dependency is missing from </strong><code><strong>useMemo</strong></code><strong>’s dependency array?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-813e-cb61be191174" class="">A. React throws an error</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-bc50-ecf994573ede" class="">B. App crashes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-9784-efdd2759fb24" class="">C. Stale or incorrect values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-b6ca-e415f79e9eba" class="">D. Value recalculates anyway</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814a-b360-e37325e41c28"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ee-a4a4-ffc57e4383f5" class=""><strong>10. Which of the following is a correct use case for </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ce-b971-d2ee76052846" class="">A. Memoizing event handlers</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-a6c7-f4a0c0af1369" class="">B. Memoizing API calls</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-a68e-e2697df5a447" class="">C. Memoizing derived data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-b4cb-fddf8cb7619c" class="">D. Memoizing JSX</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b7-b69b-d20d6e2c39fb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8198-bfc2-d766b2624d9d" class=""><strong>11. Why does filtering a large array benefit from </strong><code><strong>useMemo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813b-a189-f33771962a84" class="">A. Filtering mutates data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-8f30-d7018e44f363" class="">B. Filtering causes re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-a0e5-c0e63ccb5e04" class="">C. Filtering is computationally expensive</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-978c-eeebd0834c60" class="">D. Filtering blocks state updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-987e-e6229d02c315"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-aca0-c7070bfe5b65" class=""><strong>12. Which change will NOT trigger </strong><code><strong>useMemo</strong></code><strong> recalculation?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-a121-cea948b1960e" class="">A. Dependency value change</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b4e9-fd5199244ae2" class="">B. Parent re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8142-9359-c3db0be250cf" class="">C. State unrelated to dependencies</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-9f3b-c3fb74bbed29" class="">D. Dependency reference change</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8168-ac32-c99d2a6fe449"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810e-9c0c-c2464c3d3711" class=""><strong>13. In which case does </strong><code><strong>useMemo</strong></code><strong> provide NO real benefit?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8151-8a5c-f74cf73a9c79" class="">A. Large dataset processing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-bc64-ee7a3de33929" class="">B. Derived totals</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-8fbf-df2869d4ebf5" class="">C. Simple arithmetic operations</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-b332-c60546c99661" class="">D. Expensive filtering</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fd-8541-cb07516870a4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-8174-f7e4cc4521c2" class=""><strong>14. Why is reference equality critical for React performance optimization?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-8b0b-fff463f17782" class="">A. React tracks memory addresses</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-9612-f594fadd5952" class="">B. React compares values deeply</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-9643-e61b0f8fbd54" class="">C. React uses shallow comparison</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-b513-f164c7e9a7b7" class="">D. React caches all props</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818a-9683-ee87d1ef4cda"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e3-befc-f9bc6e4b7d37" class=""><strong>15. What is recreated on every render by default inside a component?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-82c9-d9b75e67419f" class="">A. State variables</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-b607-e4b5ca40b4b7" class="">B. Props</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-859b-d46a3e0110ed" class="">C. Functions and objects</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-99dc-ebee3c973a57" class="">D. JSX elements</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a3-9a69-e97c4020a77d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814b-87cc-e697a76377d9" class=""><strong>16. Which statement about </strong><code><strong>useMemo</strong></code><strong> is TRUE?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-9387-f835327847a3" class="">A. It prevents child re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-8055-f786345eda1f" class="">B. It memoizes JSX</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-b5b2-eb52264aa11d" class="">C. It caches computed values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-a803-c8f53b4b43f7" class="">D. It replaces <code>useEffect</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-b498-dec21ef3ca94"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8196-a1de-c2d4124f7f1c" class=""><strong>17. Why does toggling unrelated state still cause expensive logic to run?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-8405-f9f6aa826fb5" class="">A. React ignores dependency arrays</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-8574-f3450e9f3387" class="">B. Component function re-executes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-99b5-f69a01aa4d8d" class="">C. React re-renders DOM fully</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-a5a3-c34b873576ae" class="">D. State is global</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ce-9ac1-e01f88ffc07b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d7-82e3-e3ce5ff2cf3b" class=""><strong>18. What problem does </strong><code><strong>useMemo</strong></code><strong> primarily solve?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fd-a598-e7d227d24bab" class="">A. State synchronization</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9ba7-f1c7f5571ba5" class="">B. DOM repainting</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-80e0-e071634363e1" class="">C. Unnecessary recomputation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-9059-c3eb380cd1e7" class="">D. API request duplication</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-8bd6-cda0082e12c8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-a3c1-fa5ac6405808" class=""><strong>19. When should performance optimization with </strong><code><strong>useMemo</strong></code><strong> be avoided?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817c-9154-dbe0b762ab10" class="">A. When component is reused</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-8335-e60ba97a8fa5" class="">B. When app is slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-89ac-dd2b1ef4b87a" class="">C. When readability suffers</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-a89f-fba35f1bb2c6" class="">D. When list is large</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-98e5-f3f152f0359c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8197-b4e4-ed7c2294b398" class=""><strong>20. Which statement best summarizes </strong><code><strong>useMemo</strong></code><strong> usage?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-89ad-efea7745d8dc" class="">A. Use everywhere for safety</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-aa30-c4711a81efed" class="">B. Use only with React.memo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-980d-e65fa92112ef" class="">C. Use for expensive derived values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-8bdd-f7fe933add39" class="">D. Use instead of state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-9278-d3e82a972b88" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-9763-e6c1d59e9732" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-8ca9-ddf74140f42b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-8a42-fbbe451f7006" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-818d-8918-ff3721e657e8" class="">🧪 ASSIGNMENT 1: Expensive Username Validation</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8199-b1fa-d540ccfefddf" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-b205-c95eda245ceb" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>re-rendering</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8110-8ab3-f16208235b1d" class="bulleted-list"><li style="list-style-type:disc">Identify <strong>unnecessary recalculation</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b9-a1b2-d70a18ce01d0" class="bulleted-list"><li style="list-style-type:disc">Apply <code><strong>useMemo</strong></code><strong> correctly</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-bd53-e7a5e1c8bbff"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e2-a937-f0e52c29a443" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-b100-f53cdec23d7a" class="">You are building a <strong>signup preview tool</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-963a-c8c611f369d5" class="">Whenever a user types a username, the app checks whether the username is <strong>valid</strong> using an <strong>expensive validation logic</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-91a0-fdf30d44dba3" class="">However, toggling UI-related state (like showing help text) should <strong>NOT re-run validation</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8185-81d7-d9b32df08f8e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8187-871e-cbc85ba0062c" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8161-933b-ef484c46e3e9" class="numbered-list" start="1"><li>Create an input field for username.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81de-bf83-df1184f41894" class="numbered-list" start="2"><li>Add a button <strong>“Toggle Help Text”</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8106-b57a-f6090b68bbaf" class="numbered-list" start="3"><li>Validation logic should:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8154-8950-d35500aa9c82" class="bulleted-list"><li style="list-style-type:disc">Simulate heavy computation using a loop.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ed-932f-ff2e5092dd9f" class="bulleted-list"><li style="list-style-type:disc">Return <code>&quot;Valid Username&quot;</code> or <code>&quot;Invalid Username&quot;</code>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-814c-8fc5-cfdf2afbe07f" class="numbered-list" start="4"><li>Optimize the validation so it:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d2-9246-ec86aa1ccfb3" class="bulleted-list"><li style="list-style-type:disc">Runs <strong>only when username changes</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817b-9ace-dbf3999de8f9" class="bulleted-list"><li style="list-style-type:disc">Does <strong>NOT run when help text toggles</strong></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8100-b970-f6d58b8e09f0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f7-b096-df8cb2539e57" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b6-9c48-fb1539a8c34d" class="bulleted-list"><li style="list-style-type:disc">Validation result is <strong>derived data</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d1-a75e-d8759740a367" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-b7b3-fb3208f5ed4d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8181-baf1-fa92d975c9b5" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819c-bb97-f088fef72f96" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+function expensiveValidation(username) {
+  console.log(&quot;Running expensive validation...&quot;);
+  let isValid = true;
+
+  for (let i = 0; i &lt; 500000000; i++) {}
+
+  if (username.length &lt; 5) {
+    isValid = false;
+  }
+
+  return isValid ? &quot;Valid Username&quot; : &quot;Invalid Username&quot;;
+}
+
+function App() {
+  const [username, setUsername] = useState(&quot;&quot;);
+  const [showHelp, setShowHelp] = useState(false);
+
+  const validationResult = useMemo(() =&gt; {
+    return expensiveValidation(username);
+  }, [username]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Signup&lt;/h2&gt;
+
+      &lt;input
+        placeholder=&quot;Enter username&quot;
+        value={username}
+        onChange={(e) =&gt; setUsername(e.target.value)}
+      /&gt;
+
+      &lt;p&gt;{validationResult}&lt;/p&gt;
+
+      &lt;button onClick={() =&gt; setShowHelp(!showHelp)}&gt;
+        Toggle Help
+      &lt;/button&gt;
+
+      {showHelp &amp;&amp; &lt;p&gt;Username must be at least 5 characters.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-a5b4-ee47c223120d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-add8-de148fe40e7e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-bc21-e26aad472f97" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-9a81-f07a555b27ad" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-817c-b55d-d81c9ad9653c" class="">🐞 DEBUG ASSIGNMENT 1: Expensive Report Generation Runs Too Often</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f6-9324-f99342138b81" class="">❌ Buggy Code</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c6-a64d-f21c4a82ff27" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function generateReport(data) {
+	  console.log(&quot;Generating report...&quot;);
+	  let total = 0;
+	  for (let i = 0; i &lt; 400000000; i++) {}
+		data.forEach(d =&gt; total += d);
+	  return total;
+}
+
+function App() {
+  const [showInfo, setShowInfo] = React.useState(false);
+  const sales = [120, 340, 560, 220];
+
+  const reportTotal = generateReport(sales);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Total Sales: {reportTotal}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setShowInfo(!showInfo)}&gt;
+        Toggle Info
+      &lt;/button&gt;
+
+      {showInfo &amp;&amp; &lt;p&gt;Quarterly sales summary&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814e-9d44-c60838d0de19" class="">✅ Correct Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8198-ae0f-f184f8f7c09c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+function generateReport(data) {
+  console.log(&quot;Generating report...&quot;);
+  let total = 0;
+  for (let i = 0; i &lt; 400000000; i++) {}
+  data.forEach(d =&gt; total += d);
+  return total;
+}
+
+function App() {
+  const [showInfo, setShowInfo] = useState(false);
+  const sales = [120, 340, 560, 220];
+
+  const reportTotal = useMemo(() =&gt; {
+    return generateReport(sales);
+  }, [sales]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Total Sales: {reportTotal}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setShowInfo(!showInfo)}&gt;
+        Toggle Info
+      &lt;/button&gt;
+
+      {showInfo &amp;&amp; &lt;p&gt;Quarterly sales summary&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-ad27-d13c34daf396" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-982b-ed4c588b1292" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81e8-87bd-f48a162528e4" class="">🧪 ASSIGNMENT 2: Student Grade Analyzer</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8169-869c-ce70fa3da5a0" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f2-937e-eb7ceff958ae" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>derived data</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cf-9bef-d84fac60cfb6" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code> with arrays</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8193-ae7d-f4913d263672" class="bulleted-list"><li style="list-style-type:disc">Avoid unnecessary recalculation on re-render</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815d-8ebb-e696370df67c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8107-9995-fb46383b6f24" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-9f10-ef68fc5aaa82" class="">You are building a <strong>student performance analyzer</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-b04e-d55bd5909bb2" class="">Given a list of student marks, calculate the <strong>average score</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-9abc-f15c1ab5b558" class="">The user can also toggle a <strong>“Show Details”</strong> section which should <strong>NOT recalculate the average</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fa-9cd5-c56436126862"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8167-b6fb-c133973840fe" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8177-93ee-ef6ad9113344" class="numbered-list" start="1"><li>Hardcode a list of student marks.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8167-8aed-da4208083bb1" class="numbered-list" start="2"><li>Calculate the <strong>average score</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-bcf7-cbca97734993" class="numbered-list" start="3"><li>Add a button to toggle student details.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81e0-ab82-d4285ff5fddd" class="numbered-list" start="4"><li>Ensure average calculation:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8176-bcf7-dcbc4c23ba6b" class="bulleted-list"><li style="list-style-type:disc">Runs only once</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8166-931d-f1e893c583ca" class="bulleted-list"><li style="list-style-type:disc">Runs again ONLY if marks change</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8180-bc98-d138e22b2cdd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a9-8422-dbc38982ef6c" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819d-8b53-c972f8ab13b3" class="bulleted-list"><li style="list-style-type:disc">Average score is <strong>derived data</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8164-ab04-df8df16efc8f" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8146-a8ed-ef30d492a166"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8126-a249-d9749f84fc69" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e4-97be-f72c3cbc01a7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const marks = [78, 85, 90, 66, 72, 88];
+
+function App() {
+  const [showDetails, setShowDetails] = useState(false);
+
+  const averageScore = useMemo(() =&gt; {
+    console.log(&quot;Calculating average...&quot;);
+    return (
+      marks.reduce((sum, score) =&gt; sum + score, 0) / marks.length
+    );
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Student Performance&lt;/h2&gt;
+      &lt;h3&gt;Average Score: {averageScore.toFixed(2)}&lt;/h3&gt;
+
+      &lt;button onClick={() =&gt; setShowDetails(!showDetails)}&gt;
+        Toggle Details
+      &lt;/button&gt;
+
+      {showDetails &amp;&amp; (
+        &lt;ul&gt;
+          {marks.map((m, i) =&gt; (
+            &lt;li key={i}&gt;Student {i + 1}: {m}&lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-a526-cd20f8c87210" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-9d2d-c14b432d5827" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-8edd-d9ae841f491d" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81c3-9130-c282978c8da7" class="">🧪 ASSIGNMENT 3: Product Search Preview</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815e-97bb-c1f6dd3cade4" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-991f-d941fc02c036" class="bulleted-list"><li style="list-style-type:disc">Identify <strong>unnecessary filtering</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-ac33-cce15e3bbb38" class="bulleted-list"><li style="list-style-type:disc">Optimize list processing using <code>useMemo</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8156-a9e9-e3cd051d5579" class="bulleted-list"><li style="list-style-type:disc">Understand dependency arrays</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8105-b485-ce46c2ca6eb7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8159-a3f0-d785fb6c8bcc" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-ac3e-c988eb9841e3" class="">You are building a <strong>product search preview</strong> for an admin panel.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-9603-e6070e53351a" class="">The user can:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-87c6-f9b5372beb16" class="bulleted-list"><li style="list-style-type:disc">Search products by name</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81dc-9896-e0a07dee7c7a" class="bulleted-list"><li style="list-style-type:disc">Toggle a UI flag like <strong>“Show only preview mode”</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-b556-cfe68613a67c" class="">Filtering should:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81af-aec5-dc982732dc2c" class="bulleted-list"><li style="list-style-type:disc">Run <strong>only when search text changes</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8176-a62d-ff9537138814" class="bulleted-list"><li style="list-style-type:disc">NOT run when preview mode toggles</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819f-961a-f84ab20185cb"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f2-b586-fd647440a952" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81aa-81b1-dd4159b95fc0" class="numbered-list" start="1"><li>Use a product list with at least 8 items.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f8-a49a-d2acd46a6706" class="numbered-list" start="2"><li>Add a search input.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8103-8d84-cdce832352b7" class="numbered-list" start="3"><li>Add a toggle button.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-813c-aeef-c5e947fcfbb8" class="numbered-list" start="4"><li>Optimize filtering logic.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8115-ad22-d2388fbdb6ab"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818d-9bfc-deee245d8408" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8148-ae6a-f14157ee9fe0" class="bulleted-list"><li style="list-style-type:disc">Filtering is <strong>expensive</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8199-98a5-d8602ec9ba7b" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code> with correct dependencies</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8137-9441-cb6be14734dc"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-99d2-f3139c8900c2" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f8-ba0e-c02685a71c6c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const products = [
+  &quot;Laptop Pro&quot;,
+  &quot;Smart Watch&quot;,
+  &quot;Wireless Earbuds&quot;,
+  &quot;Mechanical Keyboard&quot;,
+  &quot;Gaming Mouse&quot;,
+  &quot;4K Monitor&quot;,
+  &quot;USB Hub&quot;,
+  &quot;Webcam HD&quot;
+];
+
+function App() {
+  const [search, setSearch] = useState(&quot;&quot;);
+  const [previewMode, setPreviewMode] = useState(false);
+
+  const filteredProducts = useMemo(() =&gt; {
+    console.log(&quot;Filtering products...&quot;);
+    return products.filter((product) =&gt;
+      product.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [search]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Product Search&lt;/h2&gt;
+
+      &lt;input
+        placeholder=&quot;Search product&quot;
+        value={search}
+        onChange={(e) =&gt; setSearch(e.target.value)}
+      /&gt;
+
+      &lt;button onClick={() =&gt; setPreviewMode(!previewMode)}&gt;
+        Toggle Preview Mode
+      &lt;/button&gt;
+
+      &lt;ul&gt;
+        {filteredProducts.map((p, i) =&gt; (
+          &lt;li key={i}&gt;{p}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      {previewMode &amp;&amp; &lt;p&gt;Preview mode enabled&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-a972-fbd2e20af11c" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81cb-88d9-cc32e1079cf6" class="">🧪 ASSIGNMENT 4: Log Analyzer (Expensive Parsing)</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-8173-c1d7da6d0382" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8178-b3a9-ef2cda676644" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>re-render = function re-execution</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8107-b96e-f8eb3aeb5550" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code> for <strong>expensive derived computation</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b0-8eaa-ec8f075a2186" class="bulleted-list"><li style="list-style-type:disc">Correct <strong>dependency selection</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819d-b886-c9ef32ed295e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812a-abe3-f0a36596a77f" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-a793-eb41e17a622f" class="">You’re building a <strong>log analyzer</strong> for a monitoring tool.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-a3a2-eb3538c3f0a1" class="">Given a long log string, compute:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bf-95f0-d398f3c08d8c" class="bulleted-list"><li style="list-style-type:disc">Total number of <strong>ERROR</strong> entries</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8189-8c64-d478283c3e1b" class="bulleted-list"><li style="list-style-type:disc">Total number of <strong>WARN</strong> entries</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-92a9-c218a006b80b" class="">There’s also a <strong>UI toggle</strong> to show/hide tips that should <strong>NOT re-run parsing</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816b-bab9-d1714b1c972f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8184-bf15-dc16eb5cc2b0" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81b8-9f26-e2d7814bd7d1" class="numbered-list" start="1"><li>Store a large log text (string).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ca-804e-d536a2801572" class="numbered-list" start="2"><li>Parse the log to count <code>ERROR</code> and <code>WARN</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8103-a7c6-e9723a75d1ef" class="numbered-list" start="3"><li>Add a <strong>Toggle Tips</strong> button.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8123-9cb0-d20f93ea3b79" class="numbered-list" start="4"><li>Ensure parsing runs <strong>only when log text changes</strong>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dc-a923-da1df2538e21"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8138-8d2e-e8c76fa22e85" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8179-9741-dc90cc5a0bc9" class="bulleted-list"><li style="list-style-type:disc">Parsing is expensive</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-bd2f-d191490928b5" class="bulleted-list"><li style="list-style-type:disc">Result is <strong>derived data</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-9a90-ca16fa87a190"/></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-b1df-d66dd49031eb" class="">const LOG_TEXT = `<br/>INFO App started<br/>WARN Disk usage high<br/>INFO User logged in<br/>ERROR Database connection failed<br/>INFO Retrying connection<br/>WARN Memory usage high<br/>ERROR Timeout while fetching data<br/>INFO Operation successful<br/>`;</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818d-9e34-e7d83aaa4b5d" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8175-93ce-fa7098f6239d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const LOG_TEXT = `
+INFO App started
+WARN Disk usage high
+INFO User logged in
+ERROR Database connection failed
+INFO Retrying connection
+WARN Memory usage high
+ERROR Timeout while fetching data
+INFO Operation successful
+`;
+
+function parseLogs(text) {
+  console.log(&quot;Parsing logs...&quot;);
+  let errorCount = 0;
+  let warnCount = 0;
+
+  for (let i = 0; i &lt; 300000000; i++) {} // simulate heavy work
+
+  const lines = text.split(&quot;\n&quot;);
+  lines.forEach(line =&gt; {
+    if (line.includes(&quot;ERROR&quot;)) errorCount++;
+    if (line.includes(&quot;WARN&quot;)) warnCount++;
+  });
+
+  return { errorCount, warnCount };
+}
+
+function App() {
+  const [showTips, setShowTips] = useState(false);
+
+  const summary = useMemo(() =&gt; {
+    return parseLogs(LOG_TEXT);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Log Summary&lt;/h2&gt;
+      &lt;p&gt;Errors: {summary.errorCount}&lt;/p&gt;
+      &lt;p&gt;Warnings: {summary.warnCount}&lt;/p&gt;
+
+      &lt;button onClick={() =&gt; setShowTips(!showTips)}&gt;
+        Toggle Tips
+      &lt;/button&gt;
+
+      {showTips &amp;&amp; &lt;p&gt;Tip: Investigate ERROR logs first.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-ba32-c071ea723fdd" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-beae-d94424342731" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-9715-d59cdbfb3d82" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-a17d-cc27e53a0c3b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-ba55-d59e4ea6de88" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8131-8027-dd8e59930f9c" class="">🧠 MCQs: React <code>useCallback</code>, <code>React.memo</code> &amp; Real-World Usage</h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8178-a185-c2710bdcfbce"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f0-823c-fb7d457a542a" class=""><strong>1. What does </strong><code><strong>useCallback</strong></code><strong> primarily do?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-bd8f-fc76b65f572c" class="">A. Memoizes a value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c1-841c-e1c23a5bf33a" class="">B. Prevents re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-a46d-de94a2b33955" class="">C. Memoizes a function reference</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-9199-e4a4cf47cca1" class="">D. Updates state</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8132-93a6-e424ef071064"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8150-a17a-ea280e7bba9d" class=""><strong>2. When is </strong><code><strong>useCallback</strong></code><strong> MOST useful?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-a218-f63eb5a8496b" class="">A. When doing calculations</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8262-c66f954fa33d" class="">B. When updating state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-8f35-d73744f39cac" class="">C. When passing a function to a memoized child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-a4f4-f9c20944d496" class="">D. When fetching data</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-8171-e06fc9ef54da"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8161-acfd-d71ff6998f68" class=""><strong>3. Does </strong><code><strong>useCallback</strong></code><strong> stop the parent component from re-rendering?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-875d-fbe91629d951" class="">A. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-8a79-ec02268b22d8" class="">B. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8198-9a15-fd37bddcb3bb" class="">C. Sometimes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-965f-ec113987277a" class="">D. Only in production</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8179-ba3d-f9d4036f1302"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81be-86a9-e97e2f280756" class=""><strong>4. What does </strong><code><strong>React.memo</strong></code><strong> do?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-b853-cbcd5550d5d8" class="">A. Memoizes functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-959f-f30d98e4f7e3" class="">B. Memoizes values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-bdce-fd9f7fbfbdfb" class="">C. Prevents unnecessary child re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-bdf7-fdedbce89323" class="">D. Prevents state updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8112-aee4-e15c746e557a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810d-aa3d-df0c20b64af4" class=""><strong>5. What type of comparison does </strong><code><strong>React.memo</strong></code><strong> use by default?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-a961-e38faa3bf358" class="">A. Deep comparison</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812f-a40b-e8e949ed7159" class="">B. JSON comparison</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-a667-e4f0c87ef849" class="">C. Shallow comparison (<code>===</code>)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-9c37-de7970e8123d" class="">D. String comparison</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8100-9a25-fb16fd0aed2e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cf-b63e-e9d9ba6f0460" class=""><strong>6. Which prop type can BREAK </strong><code><strong>React.memo</strong></code><strong> easily?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-8298-faf8182fddd6" class="">A. Number</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-9357-ebee9b255f8e" class="">B. String</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-83ae-cbdd7cbbba07" class="">C. Boolean</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-9575-f3b14831cf93" class="">D. Function</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8111-a8aa-fafa0adec450"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c3-9c88-f2fb1ec00048" class=""><strong>7. Why does a memoized child re-render when a function prop is passed?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8159-b4ec-c15d222e62c1" class="">A. Functions are slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a5-b49f-e98dfaa89c99" class="">B. React ignores memo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-81b3-ff6b5151e3db" class="">C. Function reference changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814a-b310-dd6bf52001a5" class="">D. JSX changes</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f6-8fe0-c2cd18d1c6b4"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8166-957b-d96974d6e198" class=""><strong>8. How do we FIX function props breaking </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-9225-c16eea737157" class="">A. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-9210-f0b46a1d84c6" class="">B. useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-b49d-db82c091f465" class="">C. useCallback</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-9b66-d6d374b9541d" class="">D. useRef</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a8-80e3-d4792fafdc4e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812a-8c39-cdf79fab3e5a" class=""><strong>9. Which hook is best for stabilizing OBJECT props for </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-b551-fde96c6fba48" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-a862-da63eb482b2a" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-93d1-d1b1f6641b26" class="">C. useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e3-9b9f-c6168e4ead85" class="">D. useEffect</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8187-a86f-df7cc183193f"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cb-ba40-fab2b406618f" class=""><strong>10. Does </strong><code><strong>useMemo</strong></code><strong> require a child component to be useful?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-a64d-ef259771d0fd" class="">A. Yes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-bd2b-dcd7079b38cb" class="">B. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-b1b0-d022e44b4da2" class="">C. Only with React.memo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-9a6f-c1e84f0f3a97" class="">D. Only for lists</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812a-ab15-f91246504054"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-abc5-c8e1bc812ecf" class=""><strong>11. What happens if </strong><code><strong>useCallback</strong></code><strong> is used without </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-8ac5-f459f1c3585c" class="">A. App crashes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-a507-ff6f24cbf2b0" class="">B. No effect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-9462-fbc5a5ecaa6d" class="">C. Infinite re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-af74-f2aa10b0730c" class="">D. Performance improves</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f3-bc99-d244c1278412"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-9d7f-f7db9f7d0d9d" class=""><strong>12. Which is a REAL-WORLD use case for </strong><code><strong>useCallback</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-827e-e745db16eb08" class="">A. Filtering lists</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-8c76-c8c9230f8474" class="">B. Calculating totals</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-8857-f45c0f974c4d" class="">C. Passing event handlers to memoized child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-b9cb-eee029b491ca" class="">D. Fetching API data</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8102-8917-c0a44e388164"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e5-9526-f76456406fa0" class=""><strong>13. Which hook is commonly overused by beginners?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-a278-cdef3db2b166" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b175-d5962fe71d73" class="">B. useEffect</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-900b-c7b8c0bdc1f9" class="">C. useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-b6a7-f2b8c2e0e5ae" class="">D. useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812f-a35f-eddefa7652f0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815a-96a6-dcbca4170863" class=""><strong>14. Which statement is TRUE?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-93a0-d529ae4a674a" class="">A. useCallback memoizes values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-a372-e171c3c6539f" class="">B. useMemo memoizes functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-a044-e9e2f4965108" class="">C. useCallback memoizes function references</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-9b8c-c20378bb3bc9" class="">D. useMemo stops re-render</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8135-8a26-e24d75fd8e24"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-8e79-ef0cae1faf92" class=""><strong>15. What is the main goal of </strong><code><strong>useCallback + React.memo</strong></code><strong> together?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-aa98-e327a92c7278" class="">A. Prevent state update</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-a480-e3e2ed01665f" class="">B. Avoid unnecessary child re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-aa0d-fa7dd7f28c11" class="">C. Improve API speed</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-a14b-c1f8e922dd7f" class="">D. Avoid DOM updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812f-bc5c-e832e6a1d5b1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bb-b1cb-f0e5500cb78b" class=""><strong>16. In which case should you AVOID </strong><code><strong>useCallback</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d5-b193-e3cfdb1a9ab6" class="">A. Function passed to memo child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-b086-d303e83f6506" class="">B. Expensive child render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-8566-c3069245430c" class="">C. No child component involved</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-a6da-fcfb5d461ce4" class="">D. Large component tree</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d2-a0dc-ec64895498f6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-8610-e123d7b7c6e7" class=""><strong>17. Which hook helps avoid unnecessary recalculation in real apps?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-84ba-f02e455ff025" class="">A. useCallback</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8108-8585-dfaf72d36a5a" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-829a-ebdeb813c69b" class="">C. useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-907c-d37393467bd2" class="">D. useContext</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8141-842c-fa0589d4fb27"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-9241-c8bfb2cc011a" class=""><strong>18. What happens if dependencies of </strong><code><strong>useCallback</strong></code><strong> change?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bf-af26-d21ac5c17867" class="">A. Function stays same</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8139-b102-d8f8033d4a0d" class="">B. Function is removed</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-9f65-f977020c5e46" class="">C. New function is created</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-9fe4-ca4e1681185b" class="">D. Component unmounts</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816e-befc-e46b5f02416e"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8191-a53d-e532539030a8" class=""><strong>19. Which is a correct mental rule?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-8df7-f4a76b9009e6" class="">A. useCallback for values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-b1a3-cb33cbc44a59" class="">B. useMemo for functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-b02a-ffab558c7719" class="">C. useMemo for values, useCallback for functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-be81-e8dae8cbdac2" class="">D. Both are same</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813a-84d2-ff4f5b43b3c0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fa-9649-eaf1170b8b24" class=""><strong>20. Which statement best summarizes Part 5–8 concepts?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-b89e-f4b4fe313be5" class="">A. Always use memo hooks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-b93b-f12dd06724b2" class="">B. Memo hooks stop re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81da-9019-f47e1cc4ba30" class="">C. Memo hooks help only when references matter</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-94e9-d498401e9454" class="">D. Memo hooks replace state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-87d2-fab5de7ab9d1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-97e3-e10937b21e28" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-9e60-da1fd0e13d83" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-af03-ed91f7202641" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81db-a9c8-c41665083a21" class="">🧠 Medium-Level MCQs: React <code>useCallback</code>, <code>React.memo</code>, Real-World Patterns</h2></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d2-9c43-f331db07143a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8124-a102-d0b343bbb611" class=""><strong>1. A child component is wrapped with </strong><code><strong>React.memo</strong></code><strong>, but it still re-renders when the parent state changes. What is the MOST likely reason?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-97a1-c7c8c1745ee3" class="">A. React.memo is deprecated</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-a3d0-cbaef177a00f" class="">B. Parent state always forces child render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-b82d-c1620e0014c2" class="">C. A prop reference is changing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-9eaa-c3aa9b33457d" class="">D. JSX structure changed</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d5-96b3-e4ad532e8584"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f5-819f-eee4957f1d9a" class=""><strong>2. Why does passing an inline function as a prop break </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-9be2-d8224d383f3c" class="">A. Functions are slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8190-8009-e57e0869275f" class="">B. React cannot compare functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810e-85f0-df98dc0fc44f" class="">C. A new function reference is created on each render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-b78c-d168afd38d82" class="">D. JSX treats functions differently</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b1-866c-c9f496488ccd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8130-b95a-f834d80528ba" class=""><strong>3. In which scenario does </strong><code><strong>useCallback</strong></code><strong> provide NO benefit?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-a5d3-e2837fa5e7d9" class="">A. Function passed to memoized child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-8328-daa97a2452ce" class="">B. Function defined inside parent only</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-a75a-cc859de0fc6b" class="">C. Function dependency rarely changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-b511-d0da483cc943" class="">D. Heavy child component</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b6-8bc3-ee4b72982896"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8126-b9b4-de07910de94b" class=""><strong>4. What problem does </strong><code><strong>useCallback</strong></code><strong> specifically solve?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-8996-e0b7d3e003cf" class="">A. Expensive calculations</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-8da4-e81ca26f14f6" class="">B. DOM repainting</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-a29d-d751cca4eb55" class="">C. Unnecessary function recreation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c2-8bf6-ef52b0a5c8d2" class="">D. State synchronization</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81fc-988b-d55c37de8117"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8194-a17a-f46e5e1d437a" class=""><strong>5. What happens when dependencies of </strong><code><strong>useCallback</strong></code><strong> change?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-af18-cd77978a7813" class="">A. Function is reused</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-8a9b-fb4cbb3abc49" class="">B. Function reference is recreated</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-88cb-c186e014a7b6" class="">C. Component unmounts</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-8447-fdc59df64a1a" class="">D. Child stops rendering</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-bf37-f982a3677987"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81eb-8572-ff0e7a0a1cf1" class=""><strong>6. Why does </strong><code><strong>useCallback</strong></code><strong> usually go together with </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-96e9-ef90c27d426a" class="">A. React requires it</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-9b48-f3598a0a3de3" class="">B. useCallback stops parent re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-bfb7-fccd2a114629" class="">C. React.memo needs stable props</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-8943-ec8e33f51de0" class="">D. useCallback improves JSX rendering</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f0-a031-d418441dd598"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8124-9659-c02cf505546d" class=""><strong>7. Which hook should be used to stabilize an object prop passed to a memoized child?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-b58f-c443c77846ed" class="">A. useState</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-904c-df7bd789ac86" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-81e6-ceac8321f38d" class="">C. useCallback</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-b5c2-febcc04f7d3b" class="">D. useMemo</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818e-9c1d-e5c812b0151d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8127-80ed-e58b770db4e5" class=""><strong>8. A memoized child receives a prop </strong><code><strong>{ data: { a: 1 } }</strong></code><strong>. Child re-renders every time. Why?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-a257-fe813fadec0b" class="">A. React.memo is shallow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-8bdb-e0e1dc949e8b" class="">B. Object is mutable</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-80b1-d17182864374" class="">C. Object reference changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-8a82-c8c5636a04ba" class="">D. Props cannot be memoized</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c4-aa26-e69c8dad3685"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b6-900a-fc51a8418649" class=""><strong>9. What is the main role of </strong><code><strong>React.memo</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-9a3f-d81d8ee490e4" class="">A. Memoize values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-937c-cba2e91132d2" class="">B. Memoize functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-8cd5-c03e3c917ee0" class="">C. Skip unnecessary child re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8113-8caf-df34ac6efa25" class="">D. Prevent state updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d1-846b-ea769ec56513"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8160-b063-f995f87e0072" class=""><strong>10. Which statement is TRUE about </strong><code><strong>useCallback</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8107-a9c8-f878a2470f98" class="">A. It memoizes values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-ae9e-d58aac3cfdda" class="">B. It prevents re-render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-9544-dc824d8f078a" class="">C. It memoizes function references</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-897a-f35d3c1450e3" class="">D. It replaces useMemo</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813d-b7ca-c24b36561856"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-817f-bc0a-fd80ffcc1ef1" class=""><strong>11. When does </strong><code><strong>useMemo</strong></code><strong> help in child-related optimization?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-811e-f405dc6e84da" class="">A. When memoizing functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-9bfa-c90ecefe0e99" class="">B. When stabilizing object/array props</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-8a03-d72662f7cf61" class="">C. When skipping parent render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818c-947a-d8373d1a6c80" class="">D. When avoiding state updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8157-8733-ef0e3847ce99"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8113-ab95-cf59cbd986b9" class=""><strong>12. Which of the following is a BAD real-world use of </strong><code><strong>useCallback</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-9f56-dd5d8dc901fd" class="">A. Passing handler to memoized button</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-83fb-cfdb9a9a3b89" class="">B. Passing handler to non-memoized child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-a1ed-f77963f42000" class="">C. Passing handler to expensive child</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-ac38-cc4cca4fe1b6" class="">D. Passing handler to pure component</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8156-92cf-e6702a025541"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8187-853f-e6eff6bb63af" class=""><strong>13. Why should </strong><code><strong>useCallback</strong></code><strong> NOT be used everywhere?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-916d-efe9a72f48cf" class="">A. It breaks JSX</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-be05-cd9f88273c8c" class="">B. It increases memory usage and complexity</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8152-8d5b-da7dde41d39c" class="">C. It causes re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-80bd-ec5a16a2785c" class="">D. It is deprecated</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-9d35-ceed0f9d9d4d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-8547-f51825ac9f9f" class=""><strong>14. Which hook combination is MOST effective to stop unnecessary child renders?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fc-94ca-f9aae66898de" class="">A. useMemo + useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-a52b-f949179979b5" class="">B. useCallback only</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-8f02-f27ef4d48add" class="">C. React.memo only</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8103-a9cc-fdfe0dfca6b3" class="">D. React.memo + stable references</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e6-8a38-daae16fe5edf"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-aec8-f523eece67a4" class=""><strong>15. What does “stable reference” mean in React optimization?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-b3b8-def0dece7742" class="">A. Same value</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-9da9-f866411a8d3f" class="">B. Same variable name</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-ab39-cda6c8b25c06" class="">C. Same memory reference (<code>===</code>)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-a2c1-d6d25dbbe1e9" class="">D. Same JSX output</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8188-930d-fade08ac247d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-8698-ddcbaba8b45a" class=""><strong>16. A memoized child still re-renders even after using </strong><code><strong>useCallback</strong></code><strong>. What could be another reason?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-852d-def256cd182c" class="">A. Parent state changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-a650-f459ea1e809c" class="">B. Child state changes</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-abfa-eb742db14dd2" class="">C. Another prop reference is changing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-9cca-faa2218c43cb" class="">D. React.memo ignores functions</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ab-88d5-ecfa06800b1c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ae-b603-e24d46674773" class=""><strong>17. Which hook is best for caching a filtered list used in rendering?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-9c13-c03b36413fa4" class="">A. useCallback</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8114-82df-ec278850f8dc" class="">B. useRef</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-a577-c98070b1c0d6" class="">C. useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-bd53-dea60196e22d" class="">D. useEffect</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b0-936b-d0a6492c6fa6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812e-939f-fd5984d199f9" class=""><strong>18. Which mental rule is MOST accurate?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-a13d-cb155acf0589" class="">A. useCallback for values</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-93a5-f906e7e820df" class="">B. useMemo for functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-bfd5-e01df9869498" class="">C. useMemo for values, useCallback for functions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-93ec-fe18cead46e0" class="">D. Both are interchangeable</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8153-a652-dc451588e9a1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fa-80f9-f5fd547d821d" class=""><strong>19. What is the biggest real-world mistake developers make with memo hooks?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-b68a-c044a4cc2b7a" class="">A. Forgetting imports</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-84c4-eef9608ec034" class="">B. Using them without measuring performance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-bdb5-f79454d54b9c" class="">C. Using them with React.memo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-a379-fc7319419e9d" class="">D. Using them in child components</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d5-bb09-d7edf7dddc2c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e0-b81c-e8c01883a2b9" class=""><strong>20. Which statement best summarizes Parts 5–8?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-80a3-e56a13d09270" class="">A. Memo hooks stop re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-8fb7-c1f606ee7133" class="">B. Memo hooks are always needed</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-a304-ff9620e1afcc" class="">C. Memo hooks are about reference stability</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815b-aaa8-fe35c52af70e" class="">D. Memo hooks replace state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-a279-c5c559c4d484" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-86df-fb2f45437f88" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-a3b6-e0684f549bf7" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8154-bab6-d69e93a6bcec" class="">🧪 ASSIGNMENT 5: File Size Statistics</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-9a69-fb245936ff9c" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810e-9008-d28c424776d1" class="bulleted-list"><li style="list-style-type:disc">Practice <strong>array-derived calculations</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8128-8f79-c24aee299537" class="bulleted-list"><li style="list-style-type:disc">Avoid recomputation on unrelated re-renders</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8104-bbfd-cbcd13b99db3" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code> correctly</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81de-8e89-cc6da4cdf67d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8125-8c02-e5ebaa904fab" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-aed0-f3597884ce4e" class="">You’re building a <strong>file manager dashboard</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-a36e-f180c645db3e" class="">Given a list of file sizes (in MB), compute:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d2-978f-fc5427e15941" class="bulleted-list"><li style="list-style-type:disc">Total size</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8178-a2f9-e4e9caa5e901" class="bulleted-list"><li style="list-style-type:disc">Largest file size</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-8dda-dc3b7d5ba54f" class="">There’s also a toggle to show <strong>file guidelines</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8182-ba6a-c77a42cb619b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a4-8416-e32e0e263d4f" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8124-829c-db7b541b046f" class="numbered-list" start="1"><li>Use an array of file sizes.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f2-ae22-ed76fba31bca" class="numbered-list" start="2"><li>Calculate total size and max size.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c0-b1bb-ff28f1cddac1" class="numbered-list" start="3"><li>Toggle UI instructions.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ca-acc9-ce60e6816690" class="numbered-list" start="4"><li>Ensure calculations don’t re-run on toggle.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8157-992c-e74ea1d3f79c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8105-842d-d6773f80ad28" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a7-bb7a-e0e8913ab1cc" class="bulleted-list"><li style="list-style-type:disc"><code>reduce</code> and <code>Math.max</code> are derived data</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8173-9dee-c7354fd9d2a7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8100-b9ee-fe69632bce27" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b6-ac56-ea97804e0088" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const sizes = [50, 100, 200, 45, 300, 70, 168, 259];
+
+const [showGuidelines, setShowGuidelines] = useState(false);
+
+
+function App() {
+
+  const stats = useMemo(() =&gt; {
+    console.log(&quot;Calculating stats...&quot;);
+    const total = sizes.reduce((acc, size) =&gt; {
+      return acc + size;
+    }, 0);
+    const largest = Math.max(...sizes);
+    return {total, largest};
+  }, []);
+  
+   
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;File Size Statistics&lt;/h1&gt;
+      &lt;h3&gt;Total size: {stats.total}&lt;/h3&gt;
+      &lt;h3&gt;Largest file size: {stats.largest}&lt;/h3&gt;
+
+      &lt;button onClick={() =&gt; setShowGuidelines(!showGuidelines)}&gt;
+        Toggle Guidelines
+      &lt;/button&gt;
+
+      {showGuidelines &amp;&amp; (
+        &lt;p&gt;Recommended file size is upto 500 MB&lt;/p&gt;
+      )}
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-87d4-c12bdcaf6bc9" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8106-8ad9-c3823e9b5f6b" class="">🧪 ASSIGNMENT 6: Message Categorizer</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811f-8b2b-fb1b1475b14e" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ce-b7c9-fecdaf566a29" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>reference-based recalculation</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8164-aeff-ec20c46def4f" class="bulleted-list"><li style="list-style-type:disc">Optimize string processing</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8130-aa8f-e0ff69f78da1" class="bulleted-list"><li style="list-style-type:disc">Correctly manage dependencies</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8144-876c-fe1bdbec3e08"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f6-a252-cc703a8f4373" class="">📘 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-b500-d47d396c6bb5" class="">You’re building a <strong>message categorization tool</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-a5fc-f2381663da0d" class="">Given a list of messages, categorize them into:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8103-8a9c-e9072a161b66" class="bulleted-list"><li style="list-style-type:disc"><code>Questions</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813c-9e4d-d4576f1a3419" class="bulleted-list"><li style="list-style-type:disc"><code>Announcements</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819a-832b-fdd4f94a6437" class="bulleted-list"><li style="list-style-type:disc"><code>General</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-ae71-f4bb7624194d" class="">There’s also a <strong>Toggle Compact View</strong> option that should <strong>NOT re-run categorization</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b7-b757-d199ba219b49"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c3-889d-f274579676b1" class="">📋 Requirements</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-815a-a318-c45111dd1e71" class="numbered-list" start="1"><li>Use a list of messages.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8189-9062-db830a1dff50" class="numbered-list" start="2"><li>Categorize messages based on:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-826c-d355c2053487" class="bulleted-list"><li style="list-style-type:disc"><code>?</code> → Question</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8188-8fd3-f3247ab8d4ad" class="bulleted-list"><li style="list-style-type:disc">starts with <code>ANN:</code> → Announcement</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81aa-8fce-d117a201a82b" class="bulleted-list"><li style="list-style-type:disc">else → General</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8181-9ea5-c0726425b013" class="numbered-list" start="3"><li>Optimize categorization using <code>useMemo</code>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8147-ac07-c82720dbc26d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810a-bd65-c0036fa2bf54" class="">🧠 Hint</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d4-b181-c1e63fa9f161" class="bulleted-list"><li style="list-style-type:disc">Categorization is derived data</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d7-9e29-ef49e2981025"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81b6-bfc5-f54de7b352a8" class="">✅ Full Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c9-a223-c7ca8d30b2f6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const messages = [
+  &quot;ANN: System maintenance tonight&quot;,
+  &quot;How do I reset my password?&quot;,
+  &quot;Welcome to the platform&quot;,
+  &quot;ANN: New feature released&quot;,
+  &quot;Is support available on weekends?&quot;
+];
+
+function categorizeMessages(list) {
+  console.log(&quot;Categorizing messages...&quot;);
+  let questions = [];
+  let announcements = [];
+  let general = [];
+
+  for (let i = 0; i &lt; 200000000; i++) {} // simulate heavy work
+
+  list.forEach(msg =&gt; {
+    if (msg.startsWith(&quot;ANN:&quot;)) announcements.push(msg);
+    else if (msg.includes(&quot;?&quot;)) questions.push(msg);
+    else general.push(msg);
+  });
+
+  return { questions, announcements, general };
+}
+
+function App() {
+  const [compact, setCompact] = useState(false);
+
+  const categorized = useMemo(() =&gt; {
+    return categorizeMessages(messages);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Message Categories&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setCompact(!compact)}&gt;
+        Toggle Compact View
+      &lt;/button&gt;
+
+      &lt;h3&gt;Announcements&lt;/h3&gt;
+      {categorized.announcements.map((m, i) =&gt; &lt;p key={i}&gt;{m}&lt;/p&gt;)}
+
+      &lt;h3&gt;Questions&lt;/h3&gt;
+      {categorized.questions.map((m, i) =&gt; &lt;p key={i}&gt;{m}&lt;/p&gt;)}
+
+      {!compact &amp;&amp; (
+        &lt;&gt;
+          &lt;h3&gt;General&lt;/h3&gt;
+          {categorized.general.map((m, i) =&gt; &lt;p key={i}&gt;{m}&lt;/p&gt;)}
+        &lt;/&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-a989-ce4e628bd4c7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-8002-fcce0adf58ea" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cf-9e31-fa95aebef864" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-b495-c5028e35f3eb" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81f1-a89b-e7928ca278c7" class="">🐞 DEBUG ASSIGNMENT 2: React.memo Not Working as Expected</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815f-96c7-cf5d97fb37b0" class="">🎯 Concept</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818b-9b46-dc4904a5d576" class="">Reference equality + object recreation</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ec-9414-d1bd3a84d9dd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81a4-92cd-ddf4dbf65ecc" class="">❌ Buggy Code</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8198-994c-f50190dd05f5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const Profile = React.memo(({ user }) =&gt; {
+  console.log(&quot;Profile rendered&quot;);
+  return &lt;h3&gt;{user.name}&lt;/h3&gt;;
+});
+
+function App() {
+  const [online, setOnline] = React.useState(true);
+
+  const user = { name: &quot;Riya&quot; };
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setOnline(!online)}&gt;
+        Toggle Status
+      &lt;/button&gt;
+      &lt;Profile user={user} /&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8176-9504-c133df38b95e"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816c-be0f-d3f036ba9b34" class="">📋 What to Debug</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814d-8c69-fb972fa9c2d6" class="bulleted-list"><li style="list-style-type:disc"><code>Profile</code> re-renders every time</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-a339-dd27b3fe83df" class="bulleted-list"><li style="list-style-type:disc">React.memo appears useless</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-a0db-fc0ca0b6d138" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-aa02-cc67089e8814" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8134-aab2-ce3f200810f1" class="">✅ Correct Solution</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8155-8aa7-fa2a76c9c087" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+const Profile = React.memo(({ user }) =&gt; {
+  console.log(&quot;Profile rendered&quot;);
+  return &lt;h3&gt;{user.name}&lt;/h3&gt;;
+});
+
+function App() {
+  const [online, setOnline] = useState(true);
+
+  const user = useMemo(() =&gt; {
+    return { name: &quot;Riya&quot; };
+  }, []);
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setOnline(!online)}&gt;
+        Toggle Status
+      &lt;/button&gt;
+      &lt;Profile user={user} /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816e-98cd-e112c1623344" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-89a1-c84b8bf21ad8" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8121-bbfd-cc8272b5b9f0" class="">🐞 DEBUG ASSIGNMENT 3: Wrong <code>useMemo</code> Dependency Causes Stale Data</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8170-821b-dd66f78b059f" class="">🎯 Concept</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-b757-ec658c8f3330" class="">Incorrect dependency array</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-898a-f6c62725a7c0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8163-b5f4-d6aa903211b4" class="">❌ Buggy Code</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8106-b1dc-e4924a07edf5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">function calculateDiscount(price) {
+  console.log(&quot;Calculating discount...&quot;);
+  return price * 0.9;
+}
+
+function App() {
+  const [price, setPrice] = React.useState(100);
+
+  const discountedPrice = React.useMemo(() =&gt; {
+    return calculateDiscount(price);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Discounted Price: {discountedPrice}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setPrice(price + 50)}&gt;
+        Increase Price
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b6bf-e7d61ecf9263" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8153-9ac7-e9d267b2f1c6" class="">useCallback</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-9d5b-eb1fb33ef8e4" class="">child based optimization (function) - React.memo()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-8223-c38139147442" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-b96f-c2df80ed0cad" class="">useMemo</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-bfd9-d4342f7faaf9" class="">heavy calculation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8145-8136-eb2412791f21" class="">child based optimization (array, object) - React.memo()</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-9db5-d713c07dd7fb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-8091-df4cfc918ac9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-81a2-d17572a258c8" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814b-b78d-e06c167fc7d9" class="">🧪 ASSIGNMENT 1: Memoized Toolbar with Action Buttons</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8143-af01-e7cd934f0583" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8165-b69d-c4bee47f77d2" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>why </strong><code><strong>useCallback</strong></code><strong> is needed</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a1-a203-dc284562ed82" class="bulleted-list"><li style="list-style-type:disc">See how <code>React.memo</code> + function props work together</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-8a95-d845fead3528" class="bulleted-list"><li style="list-style-type:disc">Identify unnecessary child re-renders</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816a-abe9-e19ab88f5689"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-9ce8-d99c8351e4ef" class="">📘 Problem Statement</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-8b75-c1fa0a5db2f5" class="">You are building a <strong>toolbar</strong> with action buttons like <em>Save</em>, <em>Export</em>, and <em>Print</em>.</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bf-933e-cfb529a8410f" class="bulleted-list"><li style="list-style-type:disc">The toolbar is a <strong>child component</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814d-9cb2-f0ff7b9925cd" class="bulleted-list"><li style="list-style-type:disc">Parent has some unrelated UI state</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8187-95ed-fc61d5a95048" class="bulleted-list"><li style="list-style-type:disc">Clicking unrelated buttons should <strong>NOT re-render the toolbar</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8119-99f3-e7cd7d79df3a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c1-846b-e5218e59edec" class="">📋 Instructions</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818c-9c48-ed1051693671" class="numbered-list" start="1"><li>Create a <code>Toolbar</code> child component.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818f-aa6d-f892de820bce" class="numbered-list" start="2"><li>Wrap <code>Toolbar</code> with <code>React.memo</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8175-923c-f6ac7c77ed42" class="numbered-list" start="3"><li>Pass three action handlers (<code>onSave</code>, <code>onExport</code>, <code>onPrint</code>) from parent.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8180-8d40-e2432bd125c6" class="numbered-list" start="4"><li>Add a button in parent to toggle some UI state.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f2-a149-f835fb879d81" class="numbered-list" start="5"><li>Fix unnecessary toolbar re-renders.</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-8a0d-c9b9bd87714c" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-9526-f09602d3308a" class="">✅ Full Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818e-9aea-e0ed9aafa073" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import React, { useCallback, useState } from &quot;react&quot;;
+
+const Toolbar = React.memo(function Toolbar({ onSave, onExport, onPrint }) {
+  console.log(&quot;Toolbar rendered&quot;);
+  return (
+    &lt;div&gt;
+      &lt;button onClick={onSave}&gt;Save&lt;/button&gt;
+      &lt;button onClick={onExport}&gt;Export&lt;/button&gt;
+      &lt;button onClick={onPrint}&gt;Print&lt;/button&gt;
+    &lt;/div&gt;
+  );
+});
+
+export default function App() {
+  const [showInfo, setShowInfo] = useState(false);
+
+  const handleSave = useCallback(() =&gt; {
+    console.log(&quot;Saved&quot;);
+  }, []);
+
+  const handleExport = useCallback(() =&gt; {
+    console.log(&quot;Exported&quot;);
+  }, []);
+
+  const handlePrint = useCallback(() =&gt; {
+    console.log(&quot;Printed&quot;);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;Toolbar
+        onSave={handleSave}
+        onExport={handleExport}
+        onPrint={handlePrint}
+      /&gt;
+
+      &lt;button onClick={() =&gt; setShowInfo(!showInfo)}&gt;
+        Toggle Info
+      &lt;/button&gt;
+
+      {showInfo &amp;&amp; &lt;p&gt;Some extra UI info&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-9728-ce7b49449880" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-928f-c69f94d834ed" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ec-baba-d33ae1e525f5" class="">🧪 ASSIGNMENT 2: Memoized User Card with Object Props</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8116-ad09-fbbc8bc17811" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-9518-c827850b82a6" class="bulleted-list"><li style="list-style-type:disc">Understand <strong>object reference problem</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f3-9efe-d3df3bc5fade" class="bulleted-list"><li style="list-style-type:disc">Use <code>useMemo</code> to stabilize props</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-9a8f-f20b90be5817" class="bulleted-list"><li style="list-style-type:disc">Make <code>React.memo</code> effective</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8100-ae77-f7ee225df8ba"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a8-8c8b-e37f27ad9fb6" class="">📘 Problem Statement</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-9784-d860981b47ea" class="">You are rendering a <strong>UserCard</strong> component.</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8106-9332-ee5949238bdf" class="bulleted-list"><li style="list-style-type:disc">User data is passed as an object</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c2-a43e-f2b84ebad4e5" class="bulleted-list"><li style="list-style-type:disc">Parent toggles unrelated UI state</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8105-b2a7-fa41a12834d1" class="bulleted-list"><li style="list-style-type:disc">UserCard should <strong>not re-render unnecessarily</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817b-a27b-c56f7258215a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-8dac-e6d4c8b78a11" class="">📋 Instructions</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81eb-8efa-d4b3a495e585" class="numbered-list" start="1"><li>Create a <code>UserCard</code> child component.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fc-bb45-d5263012cbd2" class="numbered-list" start="2"><li>Wrap it with <code>React.memo</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81ff-9b86-f975963474b4" class="numbered-list" start="3"><li>Pass user data as an object prop.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a3-9ade-dda1924955c4" class="numbered-list" start="4"><li>Ensure child does not re-render on unrelated state change.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816b-b93d-cd167145f6d9"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-993f-d7e662e5b956" class="">✅ Full Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cf-a84c-f6cdf332679a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import React, { useMemo, useState } from &quot;react&quot;;
+
+const UserCard = React.memo(function UserCard({ user }) {
+  console.log(&quot;UserCard rendered&quot;);
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;{user.name}&lt;/h3&gt;
+      &lt;p&gt;{user.role}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+});
+
+export default function App() {
+  const [showHelp, setShowHelp] = useState(false);
+
+  const user = useMemo(() =&gt; {
+    return { name: &quot;Aarav&quot;, role: &quot;Instructor&quot; };
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;UserCard user={user} /&gt;
+
+      &lt;button onClick={() =&gt; setShowHelp(!showHelp)}&gt;
+        Toggle Help
+      &lt;/button&gt;
+
+      {showHelp &amp;&amp; &lt;p&gt;This is a user profile section.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-9587-e2c6b24931d4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b3-934d-d35198a67c09" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8187-8fb3-e62ff7271eb7" class="">🧪 ASSIGNMENT 3: Combined Case (useMemo + useCallback + React.memo)</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e6-8f9a-e33a9bd837b0" class="">🎯 Learning Objective</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8162-bb81-c31316b22daf" class="bulleted-list"><li style="list-style-type:disc">Combine all concepts correctly</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811e-87b0-c2a7b2a8281a" class="bulleted-list"><li style="list-style-type:disc">Distinguish <strong>value vs function memoization</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813e-87e4-ce8f52bdc9b0" class="bulleted-list"><li style="list-style-type:disc">Avoid over-optimization</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8191-a7eb-d3507c240a78"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8143-a8da-cfd160077bf7" class="">📘 Problem Statement</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-8dde-f76346aed0d4" class="">You are building a <strong>report panel</strong>.</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e2-96f0-ccad79f77a90" class="bulleted-list"><li style="list-style-type:disc">Parent computes a derived summary</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-8054-e5e48e830768" class="bulleted-list"><li style="list-style-type:disc">Child receives:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815c-a565-e752d4061269" class="bulleted-list"><li style="list-style-type:circle">summary data (object)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818f-a830-d96e3fda877f" class="bulleted-list"><li style="list-style-type:circle">refresh handler (function)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-aa5f-ce9f55094a60" class="bulleted-list"><li style="list-style-type:disc">Parent also has unrelated UI state</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8191-a426-e49162077ddc" class="">The child should <strong>re-render only when its actual data changes</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815a-9aaf-f4482e5e3d82"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8173-93c1-f31140adc552" class="">📋 Instructions</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8120-81cd-e9e3e1c0acfe" class="numbered-list" start="1"><li>Create a <code>ReportPanel</code> child.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8114-90cb-e2694a183e1a" class="numbered-list" start="2"><li>Wrap it with <code>React.memo</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8147-833c-c3627b15dab1" class="numbered-list" start="3"><li>Use <code>useMemo</code> for summary data.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81fe-b559-e62e606a0a61" class="numbered-list" start="4"><li>Use <code>useCallback</code> for refresh handler.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8100-b7d0-f11e82f704f0" class="numbered-list" start="5"><li>Add unrelated UI toggle in parent.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8185-86d3-ed25777eb7fa"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8103-a3ad-d347aaeccf7c" class="">✅ Full Solution</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8189-875c-f85ad6723e47" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import React, { useCallback, useMemo, useState } from &quot;react&quot;;
+
+const ReportPanel = React.memo(function ReportPanel({ summary, onRefresh }) {
+  console.log(&quot;ReportPanel rendered&quot;);
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Total Users: {summary.users}&lt;/h3&gt;
+      &lt;h3&gt;Total Sessions: {summary.sessions}&lt;/h3&gt;
+      &lt;button onClick={onRefresh}&gt;Refresh&lt;/button&gt;
+    &lt;/div&gt;
+  );
+});
+
+export default function App() {
+  const [showInfo, setShowInfo] = useState(false);
+
+  const summary = useMemo(() =&gt; {
+    return { users: 120, sessions: 450 };
+  }, []);
+
+  const handleRefresh = useCallback(() =&gt; {
+    console.log(&quot;Refreshing report&quot;);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;ReportPanel summary={summary} onRefresh={handleRefresh} /&gt;
+
+      &lt;button onClick={() =&gt; setShowInfo(!showInfo)}&gt;
+        Toggle Info
+      &lt;/button&gt;
+
+      {showInfo &amp;&amp; &lt;p&gt;Dashboard helper text&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-8e6d-ce49e0c5c1be" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81be-8c08-feecd7dbea95" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8145-861a-e0cf409e839f" class="">🐞 DEBUG ASSIGNMENT 1</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812a-ab40-f0b5bf64dbb3" class="">React.memo not working with function props</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8147-ae64-ced033ee83e5" class="">❌ Buggy Code</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8192-8a8f-df2ff6f5adb6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const ActionPanel = React.memo(function ActionPanel({ onSubmit }) {
+  console.log(&quot;ActionPanel rendered&quot;);
+  return &lt;button onClick={onSubmit}&gt;Submit&lt;/button&gt;;
+});
+
+function App() {
+  const [open, setOpen] = React.useState(false);
+
+  const handleSubmit = () =&gt; {
+    console.log(&quot;Submitted&quot;);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;ActionPanel onSubmit={handleSubmit} /&gt;
+
+      &lt;button onClick={() =&gt; setOpen(!open)}&gt;
+        Toggle UI
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-8c04-f3818cdba31d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-a81a-c7a8461e9205" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8149-8b78-c045fa23155f" class="">🐞 DEBUG ASSIGNMENT 2</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-91bf-fc628c1e4707" class="">❌ Buggy Code</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8175-aa69-fceb0583571b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const ProfileCard = React.memo(function ProfileCard({ profile }) {
+  console.log(&quot;ProfileCard rendered&quot;);
+  return &lt;h3&gt;{profile.name}&lt;/h3&gt;;
+});
+
+function App() {
+  const [showHelp, setShowHelp] = React.useState(false);
+
+  const profile = { name: &quot;Neha&quot; };
+
+  return (
+    &lt;div&gt;
+      &lt;ProfileCard profile={profile} /&gt;
+
+      &lt;button onClick={() =&gt; setShowHelp(!showHelp)}&gt;
+        Toggle Help
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-aaa9-ea318b3d61cb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-bd29-e43395354db7" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8185-836b-e57f0293dfce" class="">🐞 DEBUG ASSIGNMENT 3</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-815d-ae61-ecc89c9367d1" class="">useCallback used but still child re-renders</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e2-8b27-da7cecf2fef6" class="">❌ Buggy Code</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8199-8889-fc737d5ccc06" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const Controls = React.memo(function Controls({ onPlay, onPause }) {
+  console.log(&quot;Controls rendered&quot;);
+  return (
+    &lt;&gt;
+      &lt;button onClick={onPlay}&gt;Play&lt;/button&gt;
+      &lt;button onClick={onPause}&gt;Pause&lt;/button&gt;
+    &lt;/&gt;
+  );
+});
+
+function App() {
+  const [dark, setDark] = React.useState(false);
+
+  const onPlay = React.useCallback(() =&gt; {
+    console.log(&quot;Play&quot;);
+  }, []);
+
+  const onPause = () =&gt; {
+    console.log(&quot;Pause&quot;);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;Controls onPlay={onPlay} onPause={onPause} /&gt;
+
+      &lt;button onClick={() =&gt; setDark(!dark)}&gt;
+        Toggle Theme
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-bd45-ea4e2970a2f3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-b34e-fc2cbad5dfdd" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8190-b985-cc1f3af5f5e4" class="">🐞 DEBUG ASSIGNMENT 4</h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812c-bcb5-d6f535822b4e" class="">❌ Buggy Code</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fd-a5d9-dc956d547ae7" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import { useMemo, useState } from &quot;react&quot;;
+
+function App() {
+  const [show, setShow] = useState(false);
+
+  const data = [10, 20, 30, 40];
+
+  const total = useMemo(() =&gt; {
+    console.log(&quot;Calculating total&quot;);
+    return data.reduce((a, b) =&gt; a + b, 0);
+  }, [data]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Total: {total}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setShow(!show)}&gt;
+        Toggle
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

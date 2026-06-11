@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ReactJS Contest (After Context API)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8175-8470-c5ecf205ced2" class="page sans"><header><h1 class="page-title" dir="auto">ReactJS Contest (After Context API)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-a2b4-f0b396e07728" class="">useRef (1)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-b530-df28aa4327bb" class="">useCallback and useMemo (2)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-b7ee-cf091d153563" class="">project (1)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-b44b-ef0cccd2fe9b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-bb7d-d8776b0854fc" class="">6 sessions - backend (CRUD)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c5-a90b-d5c3d4a4f535" class="">redux - 3 sessions</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-b7b2-c3371094af78" class="">3 weeks - frontend mock </p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81ae-92dc-e6848acb6160" class="">ReactJS Contest</h1></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c0-8a20-eb3146af89a2" class=""><strong>Sections:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812f-ae86-ec24601f65bd" class="bulleted-list"><li style="list-style-type:disc">Section A – MCQs</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8158-b31c-e7a76f611459" class="bulleted-list"><li style="list-style-type:disc">Section B – Concept / Short Answer</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ae-aa45-e47448b4a566" class="bulleted-list"><li style="list-style-type:disc">Section C – Coding</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b6-bb56-cd094239c5b6" class="bulleted-list"><li style="list-style-type:disc">Section D – Debugging / Code Reading</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a0-b278-edac02e19f80"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8176-a04a-e9735e39d123" class="">Overview &amp; Suggested Timing</h2></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8156-8450-cbbe96ac7b8f" class="bulleted-list"><li style="list-style-type:disc"><strong>Section A – MCQs (10 questions)</strong> – 10 minutes</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f4-b2e8-f39066dd279f" class="bulleted-list"><li style="list-style-type:disc"><strong>Section B – Concept / Short Answer (6 questions)</strong> – 15–20 minutes</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a3-b075-d50b9778079f" class="bulleted-list"><li style="list-style-type:disc"><strong>Section C – Coding (3 questions)</strong> – 60 minutes</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81af-9fd7-fa4ae028fa2d" class="bulleted-list"><li style="list-style-type:disc"><strong>Section D – Debugging / Code Reading (3 questions)</strong> – 20–25 minutes</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81aa-b34e-d9c95eff0aed"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81fc-9cf0-e690a5085335" class="">Section A – MCQs (10 questions)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-b2f0-c4f62d959a16" class=""><strong>Q1.</strong> In React, which option best describes a component?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-add5-e7f7d99d321b" class="">a) A function or class that returns JSX and can be reused</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8157-bd76-c36f31765942" class="">b) A JavaScript object that stores only state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8116-905c-ce8de67625da" class="">c) A CSS file used for styling UI</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c8-90a7-cdcfc2ce3264" class="">d) A JSON structure sent from the server</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-95f0-d075ee659949" class=""><strong>Q2.</strong> What is the main reason to use keys when rendering lists in React?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-8de5-cb7ae4a24158" class="">a) To style list items</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817f-9850-f4c5fe9e3517" class="">b) To tell React which items changed, added, or removed during reconciliation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-a751-c66d83b32e05" class="">c) To prevent re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cd-9414-ddd9d38672a0" class="">d) To improve bundle size</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-87f7-f3a6e115c217" class=""><strong>Q3.</strong> What happens if you call <code>useState</code> inside an <code>if</code> statement?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-be4e-f9c037d7bfe7" class="">a) It works as long as the condition is true</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-9fde-ea7336cd7bfd" class="">b) It throws a runtime error immediately</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d9-bcfc-d860a20445fc" class="">c) It breaks the Rules of Hooks and can cause unpredictable bugs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8180-9e5e-cb66f36e9003" class="">d) It improves performance of that component</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-927a-db4ffa66c60a" class=""><strong>Q4.</strong> Which dependency array makes a <code>useEffect</code> run only on the first render?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-83f0-dc6d10a1b170" class="">a) No dependency array</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8464-e170db1b0853" class="">b) <code>[count]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-b6d8-fb6e2ed68548" class="">c) <code>[]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-91a2-f02b31c6ba47" class="">d) <code>[props, state]</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-a826-c1cceebe7e81" class=""><strong>Q5.</strong> Which is NOT a valid side effect for <code>useEffect</code>?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-808c-c17d6607aae5" class="">a) Fetching data from an API</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-ad09-cd9aad89de8f" class="">b) Setting up a subscription</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-8036-cc1c0a62850f" class="">c) Directly mutating the DOM frequently instead of using React</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-a83d-ebcf43754d87" class="">d) Updating document title</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-89fb-ccc837e13735" class=""><strong>Q6.</strong> Which React Router v6 hook is used to navigate programmatically?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-a7e1-fe607feef739" class="">a) <code>Link</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-80b1-d28fb3e3e569" class="">b) <code>Route</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fb-ab01-f464fdb92fa9" class="">c) <code>useNavigate</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f6-8c66-ddd730028434" class="">d) <code>useHistory</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811c-b74e-d6af20c93749" class=""><strong>Q7.</strong> Context API is mainly used to:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-8827-f165b6fd2d1d" class="">a) Replace all state with global variables</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-9b01-c478cd3c82bc" class="">b) Avoid prop drilling by sharing data across component trees</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-bda2-fd618719fd23" class="">c) Manage routing between pages</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819c-8231-daca053d9cc9" class="">d) Fetch data from APIs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-86c7-f14caa6b4329" class=""><strong>Q8.</strong> When rendering a list of items from an API, what is the best choice for a key?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-b401-df8dbee701de" class="">a) The array index</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-8775-c3d493753f88" class="">b) A random number generated each render</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815e-acd3-e2efeca7efe1" class="">c) A stable unique id from the data (like <code>item.id</code>)</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-898a-e1ea659d189b" class="">d) The item’s label converted to uppercase</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-b515-e8d1eee5faf9" class=""><strong>Q9.</strong> What happens if you update React state in every render without conditions inside a <code>useEffect</code> that has no dependency array?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9ede-f06d71329f55" class="">a) The component never re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-917e-dc62cb38d48c" class="">b) The component enters an infinite render loop</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-825f-ed30bd4aa595" class="">c) State will be updated only once</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-b101-c9ab2ecc9e58" class="">d) React skips the update</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c6-bdc3-f90d7cbecf7a" class=""><strong>Q10.</strong> What does <code>useContext</code> hook return?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-98dc-ecea54805f12" class="">a) A reducer and dispatch function</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8165-849c-eb1f2e7e21ad" class="">b) The Provider component of a context</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-ace6-f94070ea4da6" class="">c) The current value of the given context</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-948b-c0721c7cd528" class="">d) A list of all contexts in the app</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815c-8ff8-fc7ad807f695"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8175-b614-e748e24c5022" class="">Section B – Concept / Short Answer (6 questions)</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-9995-cda18812c854" class=""><strong>Q1.</strong> Explain “conditional rendering” in React with one real-world example (no code needed).</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-943d-d8662d1c713e" class=""><strong>Q2.</strong> Why is it recommended to avoid putting everything in a single “God component”? Mention at least two drawbacks.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c7-9a6e-cdb65b3f3597" class=""><strong>Q3.</strong> Describe the difference between local component state and context-based state. When would you prefer each?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-8cf2-efc52b225a96" class=""><strong>Q4.</strong> In data fetching with <code>useEffect</code>, why is it useful to have separate “loading” and “error” state variables?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-87b1-edff23c74b00" class=""><strong>Q5.</strong> What problem does React Router solve in a single-page application?</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-9041-e90cb18621eb" class=""><strong>Q6.</strong> Name two situations where Context API is a bad choice and an alternative state management approach might be better (concept-level, no library names required).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810d-9d93-e9e47e75ad2f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e9-906f-f97a79d62775" class="">Section C – Coding Round (3 questions)</h2></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812a-958c-ffcad25fec25" class="">Coding Q1 – Smart Recipe Filter</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816a-b066-c163d3f8f2f5" class=""><strong>Concepts:</strong> Components, props, list rendering, conditional rendering, <code>useState</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-8a33-fed439c573ca" class="">Build a <code>RecipeList</code> feature with the following behavior:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-8ef7-e9806d0a79ee" class="bulleted-list"><li style="list-style-type:disc">You have a static list of recipe objects:<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-a934-d4edc98917f7" class=""><code>{ id, name, difficulty: &quot;easy&quot; | &quot;medium&quot; | &quot;hard&quot;, isVegetarian: boolean }</code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-91b5-ff8550027248" class="bulleted-list"><li style="list-style-type:disc">The UI should include:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-90cc-d7fc39746b18" class="bulleted-list"><li style="list-style-type:circle">A text input to filter recipes by name (case-insensitive).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8196-acc4-eb639ac1a75e" class="bulleted-list"><li style="list-style-type:circle">Two toggles/checkboxes:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bc-a683-dee73c9e9bb8" class="bulleted-list"><li style="list-style-type:square">“Only vegetarian”</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f1-864f-d8d6d3ab5eae" class="bulleted-list"><li style="list-style-type:square">“Difficulty: hard only”</li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-8191-f109839323e1" class="bulleted-list"><li style="list-style-type:disc">Render the filtered list as cards.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-819b-a71a-cf0cfb8a1026" class="bulleted-list"><li style="list-style-type:disc">If no recipe matches, show: <strong>“No recipes found. Try relaxing the filters.”</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-ae04-ff1ffc6e49d2" class=""><strong>Requirements:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817f-a2bc-c814c7b5e60c" class="bulleted-list"><li style="list-style-type:disc">Use at least two separate child components (e.g., <code>FilterControls</code> and <code>RecipeListView</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8149-9dba-cdbd5d15908f" class="bulleted-list"><li style="list-style-type:disc">Use <code>useState</code> to manage filters.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81b1-8312-f221f8240ccc" class="bulleted-list"><li style="list-style-type:disc">Use conditional rendering for the empty state message.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8124-9fa0-f9adde2ec9da"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e0-9d08-ce0cc5ff1222" class="">Coding Q2 – Auto-Save Note with Status Indicator</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-b8c9-e49f92ba6779" class=""><strong>Concepts:</strong> <code>useState</code>, <code>useEffect</code>, side effects, cleanup</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-8bd2-fb78a43f40b1" class="">Create a <code>NoteEditor</code> component that simulates auto-save:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-8c3b-fc44775dd04f" class=""><strong>Behavior:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8162-86d5-f7409290ba30" class="bulleted-list"><li style="list-style-type:disc">A multiline textarea for the note content.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8190-ab27-dd9f0633bb9d" class="bulleted-list"><li style="list-style-type:disc">Whenever the user stops typing for 1.5 seconds, the note is “auto-saved”.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8172-9a5f-cb22da86449e" class="bulleted-list"><li style="list-style-type:disc">Status text in a corner:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812e-ba24-c6bad5540afa" class="bulleted-list"><li style="list-style-type:circle">“Typing…” while the user is actively typing.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-810d-89f9-ea602743fbe3" class="bulleted-list"><li style="list-style-type:circle">“Saving…” while a fake save request is in progress.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d3-a68b-d3b089c5c16c" class="bulleted-list"><li style="list-style-type:circle">“All changes saved” after the fake request completes.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-bbc8-ec3779c94b4a" class=""><strong>Implementation hints:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8168-b880-f3df7c6499fc" class="bulleted-list"><li style="list-style-type:disc">Simulate save with <code>setTimeout</code> inside <code>useEffect</code> (e.g., 1 second “network delay”).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-ae09-f69b957cc662" class="bulleted-list"><li style="list-style-type:disc">Do not call a real API.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-9a30-dfca91fdf756" class=""><strong>Requirements:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8147-9630-d102e70653d9" class="bulleted-list"><li style="list-style-type:disc">Use <code>useState</code> to track <code>content</code> and <code>status</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81f7-9754-db2bfe8f4600" class="bulleted-list"><li style="list-style-type:disc">Use <code>useEffect</code> with a cleanup function to handle the debounce timer correctly.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-9c97-f71b9c55697e" class="bulleted-list"><li style="list-style-type:disc">Avoid infinite re-render loops by choosing the dependency array carefully.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819e-a87d-effb4cbd770f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816c-89c3-d8ef5eb11d57" class="">Coding Q3 – Mini Dashboard with Context + Routing</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-89ee-d9cf38dc9e09" class=""><strong>Concepts:</strong> Context API, React Router, <code>useEffect</code>, data fetching</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-a825-c507971c90b0" class="">Build a mini dashboard with two pages using React Router and Context:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81d6-9f70-d42b4e4ef05b" class="bulleted-list"><li style="list-style-type:disc">Routes:<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8118-a326-d3c6941526c5" class="bulleted-list"><li style="list-style-type:circle"><code>/</code> – Overview page</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-b3bf-de4a47ea5f15" class="bulleted-list"><li style="list-style-type:circle"><code>/settings</code> – Settings page</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-babe-ce45c99f94b1" class="bulleted-list"><li style="list-style-type:disc">Create <code>UserPreferencesContext</code> with:<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-a8f1-f92c4a3a3cc9" class=""><code>{ theme: &quot;light&quot; | &quot;dark&quot;, username: string }</code></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81dc-8538-f43118bc6b3b" class="bulleted-list"><li style="list-style-type:disc">Place the Context Provider at the root (wrapping the router).</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-9dab-c7d845e8234f" class=""><strong>Overview page (</strong><code><strong>/</strong></code><strong>):</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e1-9bf4-cdd12df9b6e3" class="bulleted-list"><li style="list-style-type:disc">Show greeting using <code>username</code> from context.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a6-9df8-e10b3cf14429" class="bulleted-list"><li style="list-style-type:disc">Show current <code>theme</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8155-a290-c1f91dea7b35" class="bulleted-list"><li style="list-style-type:disc">Button: “Toggle Theme” – toggles between <code>&quot;light&quot;</code> and <code>&quot;dark&quot;</code> in context.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8108-b45f-d4987218e6e6" class="bulleted-list"><li style="list-style-type:disc">On mount, simulate data fetching with <code>useEffect</code> and <code>setTimeout</code> to load a list of notifications.<div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c6-bf6a-dc2a03b92f0d" class="bulleted-list"><li style="list-style-type:circle">While loading: show “Loading…”.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e8-abf3-d8c308f5ac2c" class="bulleted-list"><li style="list-style-type:circle">After loading: show the list or “No notifications.”</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-bcad-ea9cbc50bd68" class=""><strong>Settings page (</strong><code><strong>/settings</strong></code><strong>):</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81e5-a40a-f8d85852c173" class="bulleted-list"><li style="list-style-type:disc">Input to change <code>username</code> (updates context).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8103-b78f-efb91bbb0e18" class="bulleted-list"><li style="list-style-type:disc">Show preview text: <code>Preview as {username} · Theme: {theme}</code>.</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-b1d7-c9d9359cb6ee" class=""><strong>Requirements:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81bd-b1fb-fd62397b4d86" class="bulleted-list"><li style="list-style-type:disc">Use React Router v6 style (e.g., <code>BrowserRouter</code>, <code>Routes</code>, <code>Route</code>, <code>Link</code> / <code>useNavigate</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-815b-bec5-f496ed200762" class="bulleted-list"><li style="list-style-type:disc">Use Context API with <code>useContext</code> to read and update preferences.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8121-bd61-e5fda333e674" class="bulleted-list"><li style="list-style-type:disc">Use at least one <code>useEffect</code> for simulated data fetching.</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814d-84c9-c6d19fbfc9d9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810c-8542-eadffb07607b" class="">Section D – Debugging / Code Reading (3 questions)</h2></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8198-a2a7-e39fd33bc11d" class="">Debug Q1 – Infinite loop with useEffect</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-a1ea-f707c91fbb26" class=""><code>jsxfunction Profile({ userId }) {<br/>  const [user, setUser] = useState(null);<br/><br/>  useEffect(() =&gt; {<br/>    async function loadUser() {<br/>      const res = await fetch(`/api/users/${userId}`);<br/>      const data = await res.json();<br/>      setUser(data);<br/>    }<br/>    loadUser();<br/>  }, [user]);<br/><br/>  return &lt;div&gt;{user ? user.name : &quot;Loading...&quot;}&lt;/div&gt;;<br/>}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a4-9fd3-c0264c47e4e1" class=""><strong>Questions:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81c4-80b0-c8b2716a6b60" class="numbered-list" start="1"><li>What is wrong in this code, and what bug will it cause?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81f5-850b-cd549234a5b0" class="numbered-list" start="2"><li>How do you fix it while still re-fetching when <code>userId</code> changes?</li></ol></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d8-bfb8-d5e4a3edfa91" class=""><em>(Hint for expected reasoning: </em><em><code>user</code></em><em> in the dependency array causes refetch after every state update.)</em></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b6-9640-f6ccdb5e0236"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8106-926a-cce550816958" class="">Debug Q2 – Broken list rendering keys</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-9fb9-d9a5810c6cf3" class=""><code>jsxfunction TodoList({ items }) {<br/>  return (<br/>    &lt;ul&gt;<br/>      {items.map((item, index) =&gt; (<br/>        &lt;li key={Math.random()}&gt;<br/>          &lt;span&gt;{item.text}&lt;/span&gt;<br/>        &lt;/li&gt;<br/>      ))}<br/>    &lt;/ul&gt;<br/>  );<br/>}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-ab30-c6d9a24c099b" class=""><strong>Questions:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81af-9985-e21d9a74e73d" class="numbered-list" start="1"><li>Why is using <code>Math.random()</code> as a key a bad idea here?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8154-9f74-e2cdf185a298" class="numbered-list" start="2"><li>Suggest a better key strategy if each item has a stable <code>id</code>.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d0-90e5-e221669ce08c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f1-8d03-f30d59fa7ae7" class="">Debug Q3 – Wrong Context usage</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-902c-fb05d69f3179" class=""><code>jsxconst ThemeContext = createContext(&quot;light&quot;);<br/><br/>function App() {<br/>  return (<br/>    &lt;div&gt;<br/>      &lt;Toolbar /&gt;<br/>      &lt;ThemeContext.Provider value=&quot;dark&quot;&gt;<br/>        &lt;Footer /&gt;<br/>      &lt;/ThemeContext.Provider&gt;<br/>    &lt;/div&gt;<br/>  );<br/>}<br/><br/>function Toolbar() {<br/>  const theme = useContext(ThemeContext);<br/>  return &lt;button className={theme}&gt;Click me&lt;/button&gt;;<br/>}</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819f-b0d5-c63cf5ee96fe" class=""><strong>Questions:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8162-9b0e-f06632e225e3" class="numbered-list" start="1"><li>What theme value will <code>Toolbar</code> receive and why?</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8157-bda0-f670c5c6c7e2" class="numbered-list" start="2"><li>How would you change the component tree so that <code>Toolbar</code> also uses the value <code>&quot;dark&quot;</code> from the Provider?</li></ol></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

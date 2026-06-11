@@ -1,0 +1,810 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Error Handling and Reduce</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-81a6-b936-db1c7aaab7c3" class="page sans"><header><h1 class="page-title" dir="auto">Error Handling and Reduce</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-811b-96f3-cb1bd20f509c" class="">What Is Error Handling?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e2-85f2-ce0b0a117f90" class="">Error handling means catching and fixing <strong>unexpected problems</strong> in your code — without stopping the entire program.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8173-848c-d345845d5503" class="">Imagine this line:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81eb-afb0-f7c41a8db6a2" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let result = 10 / 0;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e1-9ce8-c0e625ebf3b5" class="">It runs fine in JavaScript, but what if you try:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b3-a476-df8bc5f1e24f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let total = price * quantity;  // But price is not defined!
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-a66c-e43311a5d770" class="">Boom 💥 – <strong>ReferenceError</strong>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-9255-c571eda45f99" class="">You need a way to <strong>catch that error</strong> so your app doesn&#x27;t crash. That’s where <code>try...catch</code> comes in.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8154-87e0-c0b72b232571"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8131-9c4e-db17a530798e" class="">1. <code>try...catch</code> – Catch and Handle Errors</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a2-b2be-de5548c1ac82" class="">Example 1: Using an undefined variable</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cd-a40f-e46f7c6336e6" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">try {
+  let total = price * 5;  // price is not declared
+  console.log(&quot;Total:&quot;, total);
+} catch (error) {
+  console.log(&quot;Something went wrong!&quot;);
+  console.log(&quot;Error message:&quot;, error.message);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-9dbf-fbe3a4893656" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816c-b903-d065d26f4dc5" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Something went wrong!
+Error message: price is not defined
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8145-b908-fd6d5b1cdb14" class="">What Happened?</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-818b-9171-dc8463ec5af8" class="bulleted-list"><li style="list-style-type:disc">JavaScript <strong>stopped execution</strong> when it saw an error</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-b4ed-c2e5b140c15f" class="bulleted-list"><li style="list-style-type:disc"><code>catch</code> block <strong>caught</strong> that error</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8104-bbcb-e88e71aea45e" class="bulleted-list"><li style="list-style-type:disc">Instead of crashing, it showed a helpful message</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814a-80e4-fc32425f378b"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81d3-8584-cf3384db1246" class="">2. <code>finally</code> – Code That Always Runs</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-bc39-f3628a657273" class="">Example 2: Cleaning up after an error</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8155-b9c0-f94f9fa06556" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">try {
+  let marks = [90, 85, 100];
+  console.log(marks[5].toString());  // undefined.toString() = error
+} catch (error) {
+  console.log(&quot;Caught error:&quot;, error.message);
+} finally {
+  console.log(&quot;This line runs no matter what.&quot;);
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-930f-f596e6bc65cf" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810f-970e-d59f00af8ff7" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Caught error: Cannot read properties of undefined (reading &#x27;toString&#x27;)
+This line runs no matter what.
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cb-a298-de1f529c1ac8" class=""><code>finally</code> is useful for:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81df-84eb-df5e4fda5925" class="bulleted-list"><li style="list-style-type:disc">Hiding loading spinners</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-811a-aefc-d68a56e64163" class="bulleted-list"><li style="list-style-type:disc">Closing files</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81ac-ae96-ec1802f4326e" class="bulleted-list"><li style="list-style-type:disc">Resetting UI</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8181-b206-c49e70369597"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f9-b089-f339d94e1a17" class="">3. <code>throw</code> – Create Your Own Errors</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-8786-c03af0bf78c2" class="">Sometimes you want to raise an error on purpose.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d2-930c-c86a92ea6d58" class="">Example 3: Custom error for invalid age</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d4-9831-e343b5fbfc07" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">function checkAge(age) {
+  if (age &lt; 0) {
+    throw new Error(&quot;Age cannot be negative&quot;);
+  }
+  console.log(&quot;Valid age:&quot;, age);
+}
+
+try {
+  checkAge(-5);
+} catch (error) {
+  console.log(&quot;Caught:&quot;, error.message);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-b152-da995f64e369" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8170-8daf-c929ea0b8971" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Caught: Age cannot be negative
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8136-bd8a-fca8aa314afc" class="">Why use <code>throw</code>?</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-bd08-e896824ff0dd" class="">To <strong>stop execution</strong> if something is clearly wrong, like wrong inputs or unexpected behavior.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-85d9-faa54bdeb7cf"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8135-9f1f-eda1353d8b7e" class="">4. Errors Have Names &amp; Messages</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-9934-c900fed62642" class="">When an error happens, JavaScript gives you a built-in <strong>Error object</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812e-ba9f-f2724213eb47" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">try {
+  abc();  // not defined
+} catch (err) {
+  console.log(&quot;Name:&quot;, err.name);       // ReferenceError
+  console.log(&quot;Message:&quot;, err.message); // abc is not defined
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8128-b2e4-f807d78b71a9"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-810c-a789-ea1283703fd5" class="">5. Errors in Functions</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ee-9487-e76c2aff3ea4" class="">Example 4: Divide numbers with error check</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ff-b53e-f9bad8cb0f64" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">function divide(a, b) {
+  if (b === 0) {
+    throw new Error(&quot;Cannot divide by zero&quot;);
+  }
+  return a / b;
+}
+
+try {
+  let result = divide(10, 0);
+  console.log(&quot;Result:&quot;, result);
+} catch (e) {
+  console.log(&quot;Error:&quot;, e.message);
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819f-821e-ed8fb5d60084"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ee-a1e0-c52b9021c4cb" class="">Summary</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-812a-af52-c93fe30bf4d1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81e1-9666-ebbbd565a4a5"><th id="Vv\|" class="simple-table-header-color simple-table-header">Concept</th><th id="C}nK" class="simple-table-header-color simple-table-header">Example Use</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8167-9895-f53d5ba85117"><td id="Vv\|" class=""><code>try...catch</code></td><td id="C}nK" class="">Catch errors (like undefined variables)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8132-b3c5-f23f2a5489d3"><td id="Vv\|" class=""><code>finally</code></td><td id="C}nK" class="">Run cleanup (always runs)</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8133-af49-cafdb3fdd7c5"><td id="Vv\|" class=""><code>throw</code></td><td id="C}nK" class="">Raise your own error</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-818f-b71b-c34d8fcb5e19"><td id="Vv\|" class=""><code>Error object</code></td><td id="C}nK" class="">Holds name, message, and stack info</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b6-8327-f52ef5e72e1a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8102-a934-dad5da3b6b55" class="">Final Thoughts</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-817d-b823-e05f4a87e8ce" class="bulleted-list"><li style="list-style-type:disc">You don’t need to catch <em>every</em> small issue — only those that <strong>might fail unpredictably</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81a8-a0a8-fdcf4bbce1c9" class="bulleted-list"><li style="list-style-type:disc">Keep <code>try...catch</code> <strong>short and specific</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8104-bf5e-c8126f1166f3" class="bulleted-list"><li style="list-style-type:disc">Use <code>throw</code> to make your code <strong>safer and more predictable</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-b955-f1400f8d6b1f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-847c-d1b132f0056c" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81fa-8ab3-d7a154558381" class="">Reduce</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-812e-bdab-f8baa4ef0f3b" class="">What is <code>reduce()</code>?</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810d-99c7-e0b10933a1c5" class="">The <code>reduce()</code> method is used to <strong>reduce an array to a single value</strong> — like a sum, product, max value, or even a new object or array.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-b957-e74af4d07376" class="">It works by <strong>applying a function to each element</strong> and carrying forward an <strong>accumulator</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ec-a64f-e536143ab938"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8160-ac29-c545d2406d88" class="">Syntax</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8131-8847-e881fc0f8e58" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">array.reduce(callback(accumulator, currentValue), initialValue);
+</code></pre></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8158-b28b-f18b747001ad" class="bulleted-list"><li style="list-style-type:disc"><code>accumulator</code>: holds the result of the previous operation</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8151-a522-c91ab4a3b12a" class="bulleted-list"><li style="list-style-type:disc"><code>currentValue</code>: the current item in the array</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8161-915a-cc721fc7fe5e" class="bulleted-list"><li style="list-style-type:disc"><code>initialValue</code>: (optional) initial value of accumulator</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c9-a7a7-c3e78d7d685a"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8146-8032-d906ab4123f9" class="">Example 1: Sum of Array</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8193-be38-fc7b57aaebaf" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const numbers = [1, 2, 3, 4, 5];
+
+const total = numbers.reduce(function (acc, curr) {
+  return acc + curr;
+}, 0);
+
+console.log(total); // Output: 15
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9dd6-e8220a570a88" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816c-bcf4-fedad3b0731e" class="bulleted-list"><li style="list-style-type:disc">Starts with <code>acc = 0</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813b-bfaf-f15322e2a6cb" class="bulleted-list"><li style="list-style-type:disc">Adds each element to it:<div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-ad32-f7061da7a206" class=""><code>0 + 1 = 1</code>, <code>1 + 2 = 3</code>, <code>3 + 3 = 6</code>... etc.</p></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810f-8b39-c93ed13e9abd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f0-8710-e287b6151aa4" class="">Example 2: Multiply All Numbers</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8184-8c85-fd2b63d2798d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const numbers = [2, 3, 4];
+
+const product = numbers.reduce(function (acc, curr) {
+  return acc * curr;
+}, 1);
+
+console.log(product); // Output: 24
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810c-abf5-c304c790695c"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-818f-867f-fd68d5d5ecdb" class="">Example 3: Find Maximum</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c2-981c-fe4630b2b813" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const nums = [10, 45, 22, 100, 8];
+
+const max = nums.reduce(function (acc, curr) {
+  return curr &gt; acc ? curr : acc;
+});
+
+console.log(max); // Output: 100
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8187-a682-eb3d45dc2828"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81c5-a5ba-e0c5fa0223ca" class="">Example 4: Count Occurrences</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8172-a0d9-fe6bf142a8ec" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;apple&quot;, &quot;orange&quot;, &quot;banana&quot;, &quot;apple&quot;];
+
+const count = fruits.reduce(function (acc, fruit) {
+  acc[fruit] = (acc[fruit] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(count);
+// Output: { apple: 3, banana: 2, orange: 1 }
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812e-b5e7-fee18036c1bd"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8172-9ad8-c3ea585d2d2a" class="">Example 5: Flatten a 2D Array</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b1-91f4-ce210f60a747" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const arr = [[1, 2], [3, 4], [5, 6]];
+
+const flat = arr.reduce(function (acc, curr) {
+  return acc.concat(curr);
+}, []);
+
+console.log(flat); // Output: [1, 2, 3, 4, 5, 6]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-819d-9a4d-d8b1a4fb4fd7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8167-a166-f08d1a7604cd" class="">Example 6: Arrow Function Version</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a0-8c36-d2a1f7dd431a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">const nums = [1, 2, 3];
+
+const sum = nums.reduce((acc, curr) =&gt; acc + curr, 0);
+
+console.log(sum); // Output: 6
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8164-8d25-f051a86357de"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816a-b22e-e90efaf71d8d" class="">Summary</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-8178-ae2c-fd4f8bc29a2d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81cc-bcec-e9c3ab91c828"><th id="=Gh?" class="simple-table-header-color simple-table-header">Task</th><th id="R^i^" class="simple-table-header-color simple-table-header">Code Example</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8133-89ff-d17a8eb42a7a"><td id="=Gh?" class="">Sum all items</td><td id="R^i^" class=""><code>arr.reduce((a, c) =&gt; a + c, 0)</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-816f-a07c-cd3ecbc19472"><td id="=Gh?" class="">Multiply items</td><td id="R^i^" class=""><code>arr.reduce((a, c) =&gt; a * c, 1)</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8148-b21e-d8138b0b3ae1"><td id="=Gh?" class="">Find max</td><td id="R^i^" class=""><code>arr.reduce((a, c) =&gt; c &gt; a ? c : a)</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81db-9b5d-c9e300442fa8"><td id="=Gh?" class="">Count values</td><td id="R^i^" class="">See fruit example above</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81fa-9968-c7f2cf04c62a"><td id="=Gh?" class="">Flatten arrays</td><td id="R^i^" class=""><code>arr.reduce((a, c) =&gt; a.concat(c), [])</code></td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

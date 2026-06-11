@@ -1,0 +1,883 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Nested Arrays Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8106-9c40-d2ffc875acb0" class="page sans"><header><h1 class="page-title" dir="auto">Nested Arrays Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bd-a81c-e3c006add8e0" class="">✅ <strong>Problem 1: Access a Value</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-8168-e1e3054d687e" class=""><strong>Given</strong> the following nested array:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8181-95d0-e6f87858004a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let data = [[10, 20], [30, 40], [50, 60]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-aec7-d957bf6ba743" class=""><strong>Question:</strong> Print the value <code>40</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-af57-d128c50023c3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8144-8d8e-f9daebc178fe" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-ab60-e406cb26a6ba" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-b20b-df327866a8fd" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-b788-c84a80a56c1a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e7-bd74-e7bcb2ec4d71" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815d-a7fb-ea100cf9f663" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811b-9f03-ed6075426c37" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-8ad6-c8e70d1d8d3d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81de-97fd-ecb1adff7d84" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-af99-cb03741530ac" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-9241-c9ac6ec94959" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-a09c-d1776ae33989" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-9a7e-d7811648fd1c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-a4a0-f6484a05812c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-a62f-c327523b62d3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-a187-d5cffcda4fd8" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fe-91b1-ed5a3b8afa85" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f1-ad6a-c1445b9f8dda" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">console.log(data[1][1]); // Output: 40
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-b736-e7b92d42a02c" class="">Explanation:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8140-90a1-faabc4f44491" class="bulleted-list"><li style="list-style-type:disc"><code>data[1]</code> is <code>[30, 40]</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8125-8ad3-d4de37164737" class="bulleted-list"><li style="list-style-type:disc"><code>data[1][1]</code> is <code>40</code></li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ae-896b-debd1c557b59"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81cb-9db8-c93a35e51fbe" class="">✅ <strong>Problem 2: Change a Value</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-8bd7-e89ec35bf38d" class=""><strong>Given</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811b-b5b5-c7dcc1c4f6dd" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let marks = [[70, 80], [90, 100]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-a2ca-e25ff4900a69" class=""><strong>Question:</strong> Change the value <code>90</code> to <code>95</code>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81e9-873f-f01af58cb049" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811b-8c93-fc5d099b78bf" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">marks[1][0] = 95;
+console.log(marks); // Output: [[70, 80], [95, 100]]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-817c-99cc-cc0c3586906f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8192-85bf-f8e84c3a438e" class="">✅ <strong>Problem 3: Print All Values (Row by Row)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-aacd-d1bc9ce3746d" class=""><strong>Given</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810d-809e-e089dd7adc2d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let grid = [[1, 2], [3, 4], [5, 6]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813a-a4af-c294340ff4ca" class=""><strong>Question:</strong> Print each number one by one using a loop.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8157-a30f-f20d3291d22c" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a8-ad77-ff1e19656538" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; grid.length; i++) {
+  for (let j = 0; j &lt; grid[i].length; j++) {
+    console.log(grid[i][j]);
+  }
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812c-bfe6-e3e87f92cf76" class="">Output:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-8fac-e748fdb112ae" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">1
+2
+3
+4
+5
+6
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8199-8efa-e0e93cf61d24"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8192-a966-c7446259ab1c" class="">✅ <strong>Problem 4: Count Total Elements</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810b-b0eb-fe4558cc71d8" class=""><strong>Given</strong> a nested array:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8118-9ee1-d468e7e6261d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let items = [[1, 2, 3], [4, 5], [6]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8175-bd3e-e7a504c5af8a" class=""><strong>Question:</strong> Count and print the total number of individual numbers inside the nested array.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b5-a32f-d4e495bfdb84" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812a-b991-e30d36dd37a5" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let count = 0;
+
+for (let i = 0; i &lt; items.length; i++) {
+  count += items[i].length;
+}
+
+console.log(&quot;Total elements:&quot;, count); // Output: 6
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c7-868d-c60a23d9745d"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8188-9cd6-d53b1f232845" class="">✅ <strong>Problem 5: Sum of All Elements</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-8f53-cac9e7c49365" class=""><strong>Given</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818a-8621-c325d2a85df4" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let matrix = [[2, 4], [6, 8], [10, 12]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-93f4-f2d066d9682f" class=""><strong>Question:</strong> Find and print the sum of all numbers.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819f-8d73-d324f814c693" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818b-b66f-f58dcd9be003" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let sum = 0;
+
+for (let i = 0; i &lt; matrix.length; i++) {
+  for (let j = 0; j &lt; matrix[i].length; j++) {
+    sum += matrix[i][j];
+  }
+}
+
+console.log(&quot;Total sum:&quot;, sum); // Output: 42
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8196-a3b6-f8157f9dde27"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ab-968c-c0b11c9a8f5d" class="">✅ <strong>Problem 6: Flatten the Nested Array</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-a8b6-cd20cbb592a8" class=""><strong>Given</strong>:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8178-aa1e-e142b6775f52" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let nested = [[1, 2], [3, 4], [5, 6]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a8-8688-fbdc2c82c9ac" class=""><strong>Question:</strong> Convert this into a single flat array: <code>[1, 2, 3, 4, 5, 6]</code></p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-b065-efe13ec7c941" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a9-900a-d7512d3190e3" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let flat = [];
+
+for (let i = 0; i &lt; nested.length; i++) {
+  for (let j = 0; j &lt; nested[i].length; j++) {
+    flat.push(nested[i][j]);
+  }
+}
+
+console.log(flat); // Output: [1, 2, 3, 4, 5, 6]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-8128-c4b41a48ecba" class="">Alternatively, using <code>.flat()</code> method:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d6-ba4f-f1d417dd9cff" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">console.log(nested.flat()); // Output: [1, 2, 3, 4, 5, 6]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-9503-fb3b84888c40" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d7-819f-f41d1b6f2524" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fe-b46c-eaf6ed91d897" class="">✅ <strong>Problem 7: Get First Element of Each Inner Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8137-a592-f2f8da5141d9" class=""><strong>Given:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ab-b1e9-fafe8618c941" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let arr = [[10, 20], [30, 40], [50, 60]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-9108-ca8c69dfdc76" class=""><strong>Question:</strong> Print the <strong>first element</strong> from <strong>each inner array</strong>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ce-a02d-d421cdb45028" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8151-b69a-c8efe2535dd5" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; arr.length; i++) {
+  console.log(arr[i][0]);
+}
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814d-bc14-e3c0d3c57c6f" class=""><strong>Output:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-815c-8e0d-c259359322e4" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">10
+30
+50
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-9d7a-cf6388d66864"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81da-bb29-f159f681ab73" class="">✅ <strong>Problem 8: Replace All Even Numbers with 0</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8118-81e3-f0fa974e35ca" class=""><strong>Given:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8187-bf75-fcdb1de1374c" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let data = [[1, 2], [3, 4], [5, 6]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d2-ab78-e9fd67682c5f" class=""><strong>Question:</strong> Replace all even numbers with <code>0</code>.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819b-8e46-df36d30cd6cf" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-812c-835c-caf42e54260d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; data.length; i++) {
+  for (let j = 0; j &lt; data[i].length; j++) {
+    if (data[i][j] % 2 === 0) {
+      data[i][j] = 0;
+    }
+  }
+}
+
+console.log(data); // Output: [[1, 0], [3, 0], [5, 0]]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8117-9c99-f0f46aa9ea29"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d9-802f-ca76e96251e8" class="">✅ <strong>Problem 9: Count How Many Odd Numbers Are There</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-b48d-d7f28aebae11" class=""><strong>Given:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c4-914d-e00d36815b76" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let nums = [[2, 5], [7, 8], [9, 12]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ed-b551-ca65edcce949" class=""><strong>Question:</strong> Count how many <strong>odd numbers</strong> are in the array.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-a783-eaa94ff11b60" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a8-88d0-f7942f65e586" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let count = 0;
+
+for (let i = 0; i &lt; nums.length; i++) {
+  for (let j = 0; j &lt; nums[i].length; j++) {
+    if (nums[i][j] % 2 !== 0) {
+      count++;
+    }
+  }
+}
+
+console.log(&quot;Odd numbers count:&quot;, count); // Output: 3
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a4-97a6-e303a91c1ed8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8141-ac55-cf6df518fad4" class="">✅ <strong>Problem 10: Add a New Inner Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-9a58-c368cd3002f7" class=""><strong>Given:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8106-a995-f55ae9beee19" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let students = [[&quot;Amit&quot;, &quot;Neha&quot;], [&quot;Jay&quot;, &quot;Riya&quot;]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-b34b-f308b38c2b5e" class=""><strong>Question:</strong> Add a new row <code>[&quot;Pooja&quot;, &quot;Simran&quot;]</code> at the end.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-a5d3-db709ef47b6d" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8192-a730-f029c661b229" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">students.push([&quot;Pooja&quot;, &quot;Simran&quot;]);
+console.log(students);
+// Output: [[&quot;Amit&quot;, &quot;Neha&quot;], [&quot;Jay&quot;, &quot;Riya&quot;], [&quot;Pooja&quot;, &quot;Simran&quot;]]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-a522-c042e7c1fc98"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8101-a09a-f2fb2c80df45" class="">✅ <strong>Problem 11: Reverse Each Inner Array</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ab-9081-e76cd3e3fc72" class=""><strong>Given:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b6-8e01-dfa094faee5f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let scores = [[1, 2], [3, 4], [5, 6]];
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-85a1-d4b4387d0a4c" class=""><strong>Question:</strong> Reverse the order of elements inside each inner array.</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fb-89a8-e7a7a4fa748c" class="">✅ Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8197-9351-e5fd465f6af1" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; scores.length; i++) {
+  scores[i].reverse();
+}
+
+console.log(scores); // Output: [[2, 1], [4, 3], [6, 5]]
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-896e-fdec5af025e3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-97e0-edfbe57d0c7b" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81dc-b4ea-dfb93540ee27" class="">🔹 <strong>Part 1: Reverse a 1D Array (Same Array)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8169-ad71-c9014e43256b" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8164-a347-c7ad76c76511" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let arr = [10, 20, 30, 40];
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d8-980e-eb24f9ccef08" class="">✅ Goal: Reverse the array <strong>in place</strong> (modify original array)</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cd-9cbe-c269d7ff7154" class="">🔁 Using Loop (Swapping from both ends)</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8132-a6c9-e00336fa5484" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let arr = [10, 20, 30, 40];
+let n = arr.length;
+
+for (let i = 0; i &lt; n / 2; i++) {
+  let temp = arr[i];
+  arr[i] = arr[n - 1 - i];
+  arr[n - 1 - i] = temp;
+}
+
+console.log(arr); // [40, 30, 20, 10]
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bb-b5b0-d4c6e3a996e3" class="">🔍 Explanation:</h3></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-813c-ba63-f06ed155ce2a" class="bulleted-list"><li style="list-style-type:disc">Start from both ends: index <code>0</code> and <code>n-1</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c1-9945-ee81b4c712dd" class="bulleted-list"><li style="list-style-type:disc">Swap <code>arr[0]</code> and <code>arr[3]</code>, then <code>arr[1]</code> and <code>arr[2]</code>, etc.</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81fd-8344-d57499d0e11f" class="bulleted-list"><li style="list-style-type:disc">Stop when they meet in the middle</li></ul></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8127-b143-f1cb17e67175"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814a-b08b-d6dab51a99bc" class="">🔹 <strong>Part 2: Reverse a 1D Array into a New Array</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8120-870e-fe8097fcdc47" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8198-aff7-d13ae4f8f37a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let arr = [10, 20, 30, 40];
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ec-bb86-f102052b91f6" class="">✅ Goal: Create a new reversed array without modifying the original</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fc-a767-d8abb3c5958f" class="">🔁 Using Loop:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a4-9c12-e4096550c8fd" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let reversed = [];
+
+for (let i = arr.length - 1; i &gt;= 0; i--) {
+  reversed.push(arr[i]);
+}
+
+console.log(reversed); // [40, 30, 20, 10]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8129-8a44-de8617aadde7"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8147-a6f3-ddbd6347bf3d" class="">🔹 <strong>Part 3: Reverse Each Inner Array in a 2D Array (Same Array)</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-acd5-f43e5999e628" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8193-94ef-c7282ce5f6ee" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8112-9758-fa3f3b468e2c" class="">✅ Goal: Reverse <strong>each inner array</strong> using loop (not <code>.reverse()</code>)</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812a-bc8f-de366c0c82d4" class="">🔁 Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8158-9078-e7ab2284561a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">for (let i = 0; i &lt; matrix.length; i++) {
+  let row = matrix[i];
+  let n = row.length;
+
+  for (let j = 0; j &lt; n / 2; j++) {
+    let temp = row[j];
+    row[j] = row[n - 1 - j];
+    row[n - 1 - j] = temp;
+  }
+}
+
+console.log(matrix);
+// Output:
+// [
+//   [3, 2, 1],
+//   [6, 5, 4],
+//   [9, 8, 7]
+// ]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811a-9aa7-c7e824bcc7d0"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e7-a091-c5dfc5fb5f28" class="">🔹 <strong>Part 4: Create a New 2D Array with Reversed Inner Arrays</strong></h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-aba6-d72ad8fc2e08" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8177-9ae9-f0064b1e4090" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let matrix = [
+  [1, 2],
+  [3, 4],
+  [5, 6]
+];
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8170-8dba-ed6f444e7285" class="">✅ Goal: Create a new 2D array where each inner array is reversed.</h3></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814a-8785-eba6ae2332a4" class="">🔁 Solution:</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8165-8088-eb8b4af6eb45" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let newMatrix = [];
+
+for (let i = 0; i &lt; matrix.length; i++) {
+  let reversedRow = [];
+  for (let j = matrix[i].length - 1; j &gt;= 0; j--) {
+    reversedRow.push(matrix[i][j]);
+  }
+  newMatrix.push(reversedRow);
+}
+
+console.log(newMatrix);
+// Output:
+// [
+//   [2, 1],
+//   [4, 3],
+//   [6, 5]
+// ]
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ab-a2da-e389487899fa"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8103-ba02-d2d09cf20f0d" class="">✅ Summary Table</h2></div><div style="display:contents" dir="ltr"><table id="2da21d28-a6b3-817d-aae3-d8c62ff34f3f" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-811f-8e63-c4c5c78a8a79"><td id="^L;X" class="">Task</td><td id="mCfb" class="">Method</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81f7-9970-f9d46d232b82"><td id="^L;X" class="">Reverse 1D array (same array)</td><td id="mCfb" class="">Swap using loop</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-81b5-a9de-f07edfe0ea10"><td id="^L;X" class="">Reverse 1D into new array</td><td id="mCfb" class="">Loop from end to start</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-8132-a787-cc42f7c0bcde"><td id="^L;X" class="">Reverse inner arrays in 2D array</td><td id="mCfb" class="">Nested loop with swap</td></tr></div><div style="display:contents" dir="ltr"><tr id="2da21d28-a6b3-812e-973d-e018a85484b0"><td id="^L;X" class="">Create new 2D with reversed rows</td><td id="mCfb" class="">Outer loop + inner reversed push</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

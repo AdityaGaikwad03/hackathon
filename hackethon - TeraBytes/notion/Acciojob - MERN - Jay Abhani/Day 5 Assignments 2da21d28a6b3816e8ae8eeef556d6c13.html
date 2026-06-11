@@ -1,0 +1,1143 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Day 5 Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-816e-8ae8-eeef556d6c13" class="page sans"><header><h1 class="page-title" dir="auto">Day 5 Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81df-9d04-de6284140ce2" class="">📝 <strong>Assignment 1 — Show a message only if user is logged in</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8160-9b18-f2e57a0a704c" class=""><strong>👉 Task:</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-a6a1-f86958a402de" class="">Create two variables:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-b18a-e586ad473ce2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const isLoggedIn = true;
+const username = &quot;Ujjwal&quot;;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-aad0-c4d6d76eda70" class="">If logged in → display:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9671-c8862f56c045" class=""><code>Welcome, Ujjwal!</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bb-828f-ee4782b28b67" class="">If not → display:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cc-bb4e-e3cba5001a4f" class=""><code>Please log in to continue.</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8124-be5e-d88ddaffdabb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-a8a1-f07c279ccf6c" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8108-9efb-ef6bf97d6b14" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function ShowMessage() {
+    const isLoggedIn = false;
+    const username = &quot;Ujjwal&quot;;
+
+    return (
+        &lt;div&gt;
+            {isLoggedIn ? (
+                &lt;p&gt;Welcome {username}&lt;/p&gt;
+            ) : (
+                &lt;p&gt;Please login first!&lt;/p&gt;
+            )}
+        &lt;/div&gt;
+    )
+}
+
+
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d4-b865-df7461ab7a35" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817d-a40c-dd8484cb9fe0" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bc-bd3a-ea23747a4762" class="">📝 <strong>Assignment 2 — Show a discount message for premium users</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a0-bfb4-c68313ecee0c" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815a-aea5-e1c485814618" class="">Make a variable:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8139-88b6-d426e58e3b65" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const isPremiumUser = false;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8143-b481-e74c101cce70" class="">If true → show <code>&quot;You get 50% discount!&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8182-b8b9-c2a1789418a4" class="">Else → show <code>&quot;Upgrade to premium for discounts!&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-a9f7-f3923be0f482" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f0-b164-e1a87e537bd4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function DiscountMessage() {
+    const isPremiumUser = false;
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 2 — Show a discount message for premium users&lt;/h2&gt;
+            {isPremiumUser &amp;&amp; &lt;p&gt;You get 50% discount!&lt;/p&gt;}
+            {!isPremiumUser &amp;&amp; &lt;p&gt;Upgrade to premium for discounts!&lt;/p&gt;}
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f1-9d88-fc732563d4c5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-adc5-ffbfb5269887" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8133-9473-f36d22135594" class="">📝 <strong>Assignment 3 — Return different components based on age</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8104-98f6-c93d76242e7f" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f8-b046-f382920a9344" class="">Create:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81e7-a1de-f2daa3297ce1" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">const age = 17;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-9f53-f4af0afcc94e" class="">If <code>age &gt;= 18</code> → render <code>&lt;Adult /&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-ab63-c8f6f96d0622" class="">Else → render <code>&lt;Minor /&gt;</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-bfd7-e411725b8a73" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-ad1a-f80928df63e5" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c1-8d75-f9b3e14d5018" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function BasedOnAge() {
+    let age = 17;
+    if(age &gt; 18) {
+        return &lt;Adult /&gt;
+    } else {
+        return &lt;Minor /&gt;
+    }
+}
+
+function Adult() {
+    return &lt;h3&gt;Info - Adult&lt;/h3&gt;
+}
+
+function Minor() {
+    return &lt;h3&gt;Info - Minor&lt;/h3&gt;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8133-abb5-d0d35d663a94" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8110-8b99-c7c288951252" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-ba54-c3845b8ff060" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8172-a3a1-f690524d3ae1" class="">📝 <strong>Assignment 4 — Create a Greeting component</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a7-9d35-ebc417790b90" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-b38f-ec0309f666b9" class="">Pass these props:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f6-962e-e2384741f7a9" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Greeting name=&quot;Aarav&quot; city=&quot;Delhi&quot; /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-bd40-c2a112c5f3ba" class="">Inside child, show:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8121-9147-d36ae8543d38" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Hello Aarav from Delhi!
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811d-9196-eadbbb96f236" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819b-8c6d-de28a06c2f18" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Greeting name=&quot;Jay&quot; city=&quot;Pune&quot; /&gt;
+
+
+export default function Greeting({name, city}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 4 — Create a Greeting component&lt;/h2&gt;
+            &lt;p&gt;Hello {name} from {city}!&lt;/p&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-988b-dabb99a7cf55" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ca-a8e9-d8234d9abc09" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-8224-cd5331a2f91e" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bb-b0d4-fb6aafd2eace" class="">📝 <strong>Assignment 5 — Pass multiple data types as props</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8101-90a7-e82a5dda5df8" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816b-bb12-e1682087af26" class="">Send:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8150-a369-c6538ce8d755" class="bulleted-list"><li style="list-style-type:disc">name <code>&quot;Rohan&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814f-8e16-ceee9de98ead" class="bulleted-list"><li style="list-style-type:disc">age <code>{21}</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8143-bbc7-cd8dcc6b0413" class="bulleted-list"><li style="list-style-type:disc">isOnline <code>{true}</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-a8e4-f9e2a7c42fea" class="">Display them inside child.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-a6d0-ef36a906faed" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f3-a147-f154a3416f4c" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;MultipleDataTypes
+          name=&quot;Rohan&quot;
+          age={21}
+          isOnline={true}
+ /&gt;
+        
+export default function MultipleDataTypes({ name, age, isOnline }) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 5 — Pass multiple data types as props&lt;/h2&gt;
+            &lt;h3&gt;{name}&lt;/h3&gt;
+            &lt;p&gt;Age: {age}&lt;/p&gt;
+
+            {/* Conditional rendering based on prop */}
+            &lt;p&gt;Status: {isOnline ? &quot;🟢 Online&quot; : &quot;🔴 Offline&quot;}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818f-b3d6-e6c356a34066" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-b418-f9b6812b2bc6" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81bb-93c4-e30f24f498e1" class="">📝 <strong>Assignment 6 — Pass an array as props and list items</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d5-8518-e576a7e04782" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-b859-db4bc047fb2e" class="">Pass:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c1-93c9-c9509edf52b4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Skills list={[&quot;HTML&quot;, &quot;CSS&quot;, &quot;React&quot;]} /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a3-8c8f-f751f93c72e7" class="">Child should display all skills in a <code>&lt;ul&gt;</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a9e8-dff0ee704a9b" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-813c-a324-f205609c275d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Skills list={[&quot;HTML&quot;, &quot;CSS&quot;, &quot;React&quot;]} /&gt;
+
+export default function Skills({list}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 6 — Pass an array as props and list items&lt;/h2&gt;
+            &lt;ul&gt;
+                {list.map((s, i) =&gt; (
+                    &lt;li key={i}&gt;{s}&lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-9a83-d308d1150b91" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d0-b2a6-f769089a796a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8186-8d5f-d58ac5cdadf8" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8135-8940-e37033ba48b4" class="">📝 <strong>Assignment 7 — Pass an object as a prop</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815c-b88b-c43e21f20d97" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-a1d0-e74f617476e1" class="">Pass a user object:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8192-8fa1-de65f06f45d8" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;User info={{ name: &quot;Sara&quot;, age: 20, email: &quot;sara@mail.com&quot; }} /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-b6eb-cd369a4d1121" class="">Render all values in child.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812d-b2a8-ed69b108a2da" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-818e-a1e9-e7fd9c51f6d6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all"> &lt;User info={{ name: &quot;Sara&quot;, age: 20, email: &quot;sara@mail.com&quot; }} /&gt;
+
+
+export default function User({ info }) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 7 — Pass an object as a prop&lt;/h2&gt;
+            &lt;h2&gt;{info.name}&lt;/h2&gt;
+            &lt;p&gt;Age: {info.age}&lt;/p&gt;
+            &lt;p&gt;Email: {info.email}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-aede-cbcbdedc9ca6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-9fad-fc62024471ae" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81e1-a2ab-cb36e7f8a07e" class="">📝 <strong>Assignment 8 — Reusable Button using props</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81fc-97ca-d649db8a1d63" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-b0c8-c0cedca756ee" class="">Make this usage work:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81de-b1d9-fcb7886345d6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Button text=&quot;Login&quot; color=&quot;green&quot; /&gt;
+&lt;Button text=&quot;Signup&quot; color=&quot;blue&quot; /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-9a5e-ec657d1530e8" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8159-852c-f729ce7dfa27" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 8 — Reusable Button using props&lt;/h2&gt;
+&lt;Button text=&quot;Login&quot; color=&quot;green&quot; /&gt;
+ &lt;Button text=&quot;Signup&quot; color=&quot;blue&quot; /&gt;
+
+export default function Button({ text, color }) {
+    return (
+        &lt;div&gt;
+            &lt;button style={{ background: color, padding: &quot;8px 16px&quot;, color: &quot;white&quot; }}&gt;
+                {text}
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-a73e-fb4437c7f805" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-8eba-fec2e224341c" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8185-b012-e543b30d975e" class="">📝 <strong>Assignment 9 — Card that uses ternary with props</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8101-875d-cf78ba606aae" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-b178-e2fbe9c71aca" class="">Pass:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8159-98c8-fafc82e6bd20" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;ProductCard title=&quot;iPhone&quot; inStock={false} /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-86a6-c2aec4326c7f" class="">Render:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8139-860e-c4b5c1f87a46" class="bulleted-list"><li style="list-style-type:disc">Green “In Stock”</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-812b-aa4c-dff932576144" class="bulleted-list"><li style="list-style-type:disc">Red “Out of Stock”</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-8f61-faabf8f93bd2" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819d-967e-d2f2546f030a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;ProductCard title=&quot;iPhone&quot; inStock={true} /&gt;
+
+export default function ProductCard({title, inStock}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 9 — Card that uses ternary with props&lt;/h2&gt;
+            &lt;h3&gt;{title}&lt;/h3&gt;
+            &lt;p&gt;
+                {inStock ? (
+                    &lt;span style={{color: &quot;green&quot;}}&gt;In Stock&lt;/span&gt;
+                ) : (
+                    &lt;span style={{color: &quot;red&quot;}}&gt;Out of Stock&lt;/span&gt;
+                )}
+            &lt;/p&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c3-90bc-f843179cc2c8" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-817d-a83f-cb0e713992e3" class="">📝 <strong>Assignment 10 — Pass a function as a prop</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8193-983a-cacf7dc4b616" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-b103-e45d0a29d4e4" class="">Create:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8171-a9b4-e199ccaa1e14" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Child onPress={() =&gt; alert(&quot;Pressed!&quot;)} /&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-9210-f96a64e92fbe" class="">Child should run that function on button click.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-96de-c8d2c54fa7c7" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81aa-9c05-c0d1528fde0d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;FuncAsProp onPress={() =&gt; alert(&quot;Pressed!&quot;)} /&gt;
+
+export default function FuncAsProp({onPress}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;📝 Assignment 10 — Pass a function as a prop&lt;/h2&gt;
+            &lt;button onClick={onPress}&gt;Click Me&lt;/button&gt;
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-85a5-d9ae1e53bc2e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819b-be40-f4e5051a86e5" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8101-99b0-e58a1d1d8ae4" class="">📝 <strong>Assignment 11 — Props Drilling (3 levels)</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816f-82eb-d18d45588862" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-ad6a-dc5dea41c469" class="">Pass a name <code>&quot;Ujjwal&quot;</code> from App → Level1 → Level2 → Level3.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-8a90-e116674b7956" class="">Level3 should render it.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8150-8586-f4a252f79374" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 11 — Props Drilling (3 levels)&lt;/h2&gt;
+&lt;NamePropDrill /&gt;
+
+export default function NamePropDrill() {
+    return &lt;Level1 name=&quot;Jay&quot; /&gt;
+}
+
+function Level1({name}) {
+    return &lt;Level2 name={name} /&gt;
+}
+
+function Level2({name}) {
+    return &lt;Level3 name={name} /&gt;
+}
+
+function Level3({name}) {
+    return &lt;h3&gt;Welcome {name}&lt;/h3&gt;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811a-825d-e1721e4c2d10" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-abc4-ed6732e4206a" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ed-a92b-eb24a8bc39a9" class="">📝 <strong>Assignment 12 — Props Drilling + children together</strong></h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-816f-8cfd-c6f508c38de1" class="">👉 Task:</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8127-a984-c76e1636b481" class="">Send <code>&quot;Welcome User&quot;</code> from App to Level1 → Level2 → Card component.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fe-9530-c19053bdbbf8" class="">Card should wrap children.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-ac97-dff201c83553" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 12 — Props Drilling + children together&lt;/h2&gt;
+&lt;ChildrenPropDrill /&gt;
+
+export default function ChildrenPropDrill() {
+    return &lt;Level1 message=&quot;Welcome User&quot; /&gt;
+}
+
+function Level1({message}) {
+    return &lt;Level2 message={message} /&gt;
+}
+
+function Level2({message}) {
+    return (
+        &lt;Card&gt;
+            &lt;h3&gt;{message}&lt;/h3&gt;
+        &lt;/Card&gt;
+    )
+}
+
+function Card({children}) {
+    return (
+        &lt;div&gt;{children}&lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8158-a9e6-f8454811221b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-95df-d25b9dcdf9ec" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81d6-81f9-c5f3a19a7a2c" class="">📝 <strong>Assignment 13 — Conditional Rendering + Props (Show user role)</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c6-9d99-ca14d6b7c5f6" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-9333-f83224c5feeb" class="">Create a <code>&lt;UserRole /&gt;</code> component that accepts two props:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8188-9093-e7738bafcc12" class="bulleted-list"><li style="list-style-type:disc"><code>name</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-816b-be8e-c6fa7636aa49" class="bulleted-list"><li style="list-style-type:disc"><code>role</code> → <code>&quot;admin&quot;</code> or <code>&quot;user&quot;</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8d00-c0770c8839e0" class="">If role is <strong>admin</strong> → show:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8188-8ab1-c022e22e3901" class=""><code>Aarav (Admin Access)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b275-cd1f2f1c11ae" class="">If role is <strong>user</strong> → show:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815f-8369-facb25db54d7" class=""><code>Aarav (User Access)</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819e-827c-ce1ca34bea35" class="">Use ternary.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-b014-f0293fb58f3b" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810b-aea2-fd6a49547c93" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 13 — Conditional Rendering + Props (Show user role)&lt;/h2&gt;
+&lt;UserRole name=&quot;Aarav&quot; role=&quot;user&quot; /&gt;
+
+export default function UserRole({ name, role }) {
+  return (
+    &lt;h2&gt;
+      {name} ({role === &quot;admin&quot; ? &quot;Admin Access&quot; : &quot;User Access&quot;})
+    &lt;/h2&gt;
+  );
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e5-a38e-e6a768a3bc8d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-869d-e46e471adb08" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8181-bfa7-fc83c9473a09" class="">📝 <strong>Assignment 14 — children Prop + Condition (Custom Card)</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8121-a37e-cda2a2a32aef" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8119-a286-d77227fa5ac3" class="">Make a <code>&lt;Card&gt;</code> component that takes:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c8-a9be-fe11a6d2ef6c" class="bulleted-list"><li style="list-style-type:disc"><code>title</code> prop</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8184-9b28-eaceeba7188e" class="bulleted-list"><li style="list-style-type:disc"><code>children</code></li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8189-8598-dd9032aab9d6" class="">Inside child, if title is missing → show <code>&quot;No Title Provided&quot;</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-815c-8aeb-cf273a0095ba" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8197-99aa-d4f7640a5e8e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 14 — children Prop + Condition (Custom Card)&lt;/h2&gt;
+          &lt;Card&gt;
+            &lt;p&gt;This is inside the card.&lt;/p&gt;
+          &lt;/Card&gt;
+
+export default function Card({title, children}) {
+    return (
+        &lt;div&gt;
+            &lt;h3&gt;{title ? title : &quot;No Title Provided&quot;}&lt;/h3&gt;
+
+            {children}
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-a420-fc872eeaff89" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-a9df-c65864512a25" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81cc-824e-c81e2c24ea3c" class="">📝 <strong>Assignment 15 — Props Drilling (4 Levels) + Conditional Rendering</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d8-a7f1-e278d900a839" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-bbf5-db09828e9140" class="">Pass <code>&quot;Online&quot;</code> status from App → A → B → C → StatusBox.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-ae9e-feedd4b1db49" class="">Inside StatusBox:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-a36c-e2c3540929c9" class="">If status === <code>&quot;Online&quot;</code> → green text</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8167-90d2-f7ffd50befd5" class="">Else → red text.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-a763-e45c603ec67d" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81a0-8fd2-f7e1cf892e89" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 15 — Props Drilling (4 Levels) + Conditional Rendering&lt;/h2&gt;
+&lt;Status /&gt;
+
+export default function Status() {
+    return &lt;A status=&quot;Online&quot; /&gt;
+}
+
+function A({status}) {
+    return &lt;B status={status} /&gt;
+}
+
+function B({status}) {
+    return &lt;C status={status} /&gt;
+}
+
+function C({status}) {
+    return &lt;StatusBox status={status} /&gt;
+}
+
+function StatusBox({status}) {
+    return (
+        &lt;h3 style={{color: status === &quot;Online&quot; ? &quot;green&quot; : &quot;red&quot;}}&gt;
+            {status}
+        &lt;/h3&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-bba7-cdafc87d0482" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-908b-d7b7a317c4b5" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-8133-83af-d22f7056f9e5" class="">📝 <strong>Assignment 16 — Pass Array + children + Conditional Rendering</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-80b4-c3c9185e6221" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-a9ed-ed40467806e9" class="">Create a <code>&lt;List /&gt;</code> component with props:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8195-accc-db01ddd61357" class="bulleted-list"><li style="list-style-type:disc"><code>items</code> (array)</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8130-b882-d307598a1d28" class="bulleted-list"><li style="list-style-type:disc">children (heading or description)</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ff-9196-c4b8906f2f36" class="">If items array is empty → show <code>&quot;No items found&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8192-a395-e05aa8ea277d" class="">Else → show the list.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814b-a963-fc7bec5f57d5" class="">Usage example:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819f-bb2d-e2d6022a3557" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;List items={[10, 20, 30]}&gt;
+  &lt;h2&gt;Numbers List&lt;/h2&gt;
+&lt;/List&gt;
+</code></pre></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8199-9e54-fae6ccdcf4ab" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 16 — Pass Array + children + Conditional Rendering&lt;/h2&gt;
+          &lt;List items={[10, 20, 30, 40]}&gt;
+            &lt;h2&gt;Numbers List&lt;/h2&gt;
+          &lt;/List&gt;
+
+export default function List({items, children}) {
+    return (
+        &lt;div&gt;
+            {children}
+
+            {items.length === 0 ? (
+                &lt;p&gt;No items fiund&lt;/p&gt;
+            ) : (
+                &lt;ul&gt;
+                    {items.map((item, i) =&gt; (
+                        &lt;li key={i}&gt;{item}&lt;/li&gt;
+                    ))}
+                &lt;/ul&gt;
+            )}
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a0-b879-fef5e0892fa4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f0-9998-d88a264741f1" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81f4-bcfa-d0366854c994" class="">📝 <strong>Assignment 17 — Pass Function Prop + children Prop</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8192-b4c3-cc50febe7f55" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ac-b36f-d05e1de5b0d3" class="">Make a <code>&lt;Wrapper&gt;</code> component that:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81cc-802a-d9fe221f96ef" class="bulleted-list"><li style="list-style-type:disc">Wraps children inside a bordered box</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81c4-95b7-c3b89d8d9514" class="bulleted-list"><li style="list-style-type:disc">Takes a function prop <code>onClick</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-81eb-9333-d47ae25f0c9c" class="bulleted-list"><li style="list-style-type:disc">When box is clicked → call that function</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-8c4c-ff6cb636ed3b" class="">Usage:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8108-b5f3-d633010fd631" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Wrapper onClick={() =&gt; alert(&quot;Box clicked!&quot;)}&gt;
+  &lt;h2&gt;Content inside wrapper&lt;/h2&gt;
+&lt;/Wrapper&gt;
+</code></pre></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8173-839f-f77c4e2f0f60" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 17 — Pass Function Prop + children Prop&lt;/h2&gt;
+          &lt;Wrapper onClick={() =&gt; alert(&quot;Box clicked!&quot;)}&gt;
+            &lt;h2&gt;Content inside wrapper&lt;/h2&gt;
+          &lt;/Wrapper&gt;
+
+export default function Wrapper({onClick, children}) {
+    return (
+        &lt;div onClick={onClick}&gt;
+            {children}
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8194-b313-c6de35e8c60b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-bc9b-db2d2bad99ee" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-b64c-fe94e8def200" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-81a0-87a4-c4f260e711cd" class="">📝 <strong>Assignment 18 — Passing Component as Prop + Conditional Rendering</strong></h1></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8192-ae37-d17923fac53b" class="">👉 Task</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-a067-ee0e74b4d1c2" class="">Create a <code>&lt;Card /&gt;</code> that accepts:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8133-9069-dc824682c371" class="bulleted-list"><li style="list-style-type:disc"><code>title</code></li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8197-92ed-d582874aa9e5" class="bulleted-list"><li style="list-style-type:disc"><code>icon</code> → JSX icon component</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-b1b8-fdcfc9d2de5c" class="">Usage:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d0-8c78-cc9467c19b56" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;Card
+  title=&quot;Notifications&quot;
+  icon={&lt;span&gt;🔔&lt;/span&gt;}
+/&gt;
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ec-9002-f28cf9b9f079" class="">Inside Card:</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-8921-e7791d82b4e9" class="">If icon not provided → show <code>&quot;No Icon&quot;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-bf09-f482fe7aadab" class="">Else show given icon.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f3-b3e5-f350d79af658" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817f-8ba8-eaef39e6e158" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">&lt;h2&gt;📝 Assignment 18 — Passing Component as Prop + Conditional Rendering&lt;/h2&gt;
+        &lt;Card2
+          title=&quot;Notifications&quot;
+          icon={&lt;span&gt;🔔&lt;/span&gt;}
+        /&gt;
+
+export default function Card2({title, icon}) {
+    return (
+        &lt;div&gt;
+            &lt;h3&gt;{title}&lt;/h3&gt;
+
+            {icon ? icon : &lt;p&gt;No Icon&lt;/p&gt;}
+        &lt;/div&gt;
+    )
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-9b2a-f56d1efea5d6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-9d3f-d680ed1667f9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8136-9a7b-cf27010e73bf" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-9183-ce7987d5280e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817b-b045-e95e3ec8f655" class="">App.jsx</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8174-954e-dc6be4d04131" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import &#x27;./App.css&#x27;
+import BasedOnAge from &#x27;./components/BasedOnAge&#x27;
+import DiscountMessage from &#x27;./components/DiscountMessage&#x27;
+import Greeting from &#x27;./components/Greeting&#x27;
+import MultipleDataTypes from &#x27;./components/MultipleDataTypes&#x27;
+import ShowMessage from &#x27;./components/ShowMessage&#x27;
+import Skills from &#x27;./components/Skills&#x27;
+import User from &#x27;./components/User&#x27;
+import Button from &#x27;./components/Button&#x27;
+import ProductCard from &#x27;./components/ProductCard&#x27;
+import FuncAsProp from &#x27;./components/FuncAsProp&#x27;
+import NamePropDrill from &#x27;./components/NamePropDrill&#x27;
+import ChildrenPropDrill from &#x27;./components/ChildrenPropDrill&#x27;
+import UserRole from &#x27;./components/UserRole&#x27;
+import Card from &#x27;./components/Card&#x27;
+import Status from &#x27;./components/Status&#x27;
+import List from &#x27;./components/List&#x27;
+import Wrapper from &#x27;./components/Wrapper&#x27;
+import Card2 from &#x27;./components/Card2&#x27;
+
+function App() {
+
+  return (
+    &lt;div className=&quot;app-shell&quot;&gt;
+      &lt;div className=&quot;assignment-card&quot;&gt;
+        &lt;ShowMessage /&gt;
+        &lt;DiscountMessage /&gt;
+        &lt;BasedOnAge /&gt;
+        &lt;Greeting name=&quot;Jay&quot; city=&quot;Pune&quot; /&gt;
+        &lt;MultipleDataTypes
+          name=&quot;Rohan&quot;
+          age={21}
+          isOnline={true}
+        /&gt;
+
+        &lt;Skills list={[&quot;HTML&quot;, &quot;CSS&quot;, &quot;React&quot;]} /&gt;
+
+        &lt;User info={{ name: &quot;Sara&quot;, age: 20, email: &quot;sara@mail.com&quot; }} /&gt;
+
+        &lt;h2&gt;📝 Assignment 8 — Reusable Button using props
+        &lt;/h2&gt;
+        &lt;Button text=&quot;Login&quot; color=&quot;green&quot; /&gt;
+        &lt;Button text=&quot;Signup&quot; color=&quot;blue&quot; /&gt;
+
+        &lt;ProductCard title=&quot;iPhone&quot; inStock={true} /&gt;
+
+        &lt;FuncAsProp onPress={() =&gt; alert(&quot;Pressed!&quot;)} /&gt;
+
+        &lt;h2&gt;📝 Assignment 11 — Props Drilling (3 levels)&lt;/h2&gt;
+        &lt;NamePropDrill /&gt;
+
+        &lt;h2&gt;📝 Assignment 12 — Props Drilling + children together&lt;/h2&gt;
+        &lt;ChildrenPropDrill /&gt;
+
+        &lt;h2&gt;📝 Assignment 13 — Conditional Rendering + Props (Show user role)&lt;/h2&gt;
+        &lt;UserRole name=&quot;Aarav&quot; role=&quot;user&quot; /&gt;
+
+        &lt;h2&gt;📝 Assignment 14 — children Prop + Condition (Custom Card)&lt;/h2&gt;
+        &lt;Card&gt;
+          &lt;p&gt;This is inside the card.&lt;/p&gt;
+        &lt;/Card&gt;
+
+        &lt;h2&gt;📝 Assignment 15 — Props Drilling (4 Levels) + Conditional Rendering&lt;/h2&gt;
+        &lt;Status /&gt;
+
+        &lt;h2&gt;📝 Assignment 16 — Pass Array + children + Conditional Rendering&lt;/h2&gt;
+        &lt;List items={[10, 20, 30, 40]}&gt;
+          &lt;h2&gt;Numbers List&lt;/h2&gt;
+        &lt;/List&gt;
+
+        &lt;h2&gt;📝 Assignment 17 — Pass Function Prop + children Prop&lt;/h2&gt;
+        &lt;Wrapper onClick={() =&gt; alert(&quot;Box clicked!&quot;)}&gt;
+          &lt;h2&gt;Content inside wrapper&lt;/h2&gt;
+        &lt;/Wrapper&gt;
+
+        &lt;h2&gt;📝 Assignment 18 — Passing Component as Prop + Conditional Rendering&lt;/h2&gt;
+        &lt;Card2
+          title=&quot;Notifications&quot;
+          icon={&lt;span&gt;🔔&lt;/span&gt;}
+        /&gt;
+
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

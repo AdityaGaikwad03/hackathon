@@ -1,0 +1,806 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Operators - Practice</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-811a-8bbe-e43b3747516e" class="page sans"><header><h1 class="page-title" dir="auto">Operators - Practice</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ad-a9b0-ebdbd33b363d" class="">🔹 Question 1</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8194-8c5d-fc346b5bb4f3" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 10;
+let b = 5;
+let c = 10;
+console.log(a === c);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dc-a4b4-d137bf34e990" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b9-9896-fe32bac28136" class="">🔍 Explanation: <code>a</code> and <code>c</code> are both <code>10</code> and of same type (<code>number</code>).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8134-8e4f-e054c289a06c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8154-9be5-d15b96889f6b" class="">🔹 Question 2</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8103-9144-cbde81d3a299" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 7;
+x += 3;
+console.log(x == 10);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ba-8d71-c900c6a13dd0" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-86fc-ef1e97aa7c39" class="">🔍 Explanation: <code>x += 3</code> → <code>x = 10</code>. Then compared with <code>== 10</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8101-8822-f8dfff33f0c0"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81cb-917c-ff3dfce1ebd1" class="">🔹 Question 3</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8104-b1d8-fb2c268e7d5f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 20;
+let result = (a &gt; 15 &amp;&amp; a &lt; 30);
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b4-86d6-f4d321c844d8" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-bcb4-ed1622096eb3" class="">🔍 Explanation: Both conditions are <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ab-8823-fb29290697f2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-814d-8931-d6e99f6a698d" class="">🔹 Question 4</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8138-9c57-fc06081b0251" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let score = 45;
+score -= 5;
+console.log(score &gt;= 50);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81dd-abf9-cb87c97f53ac" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-96cb-e9e028927a0b" class="">🔍 Explanation: <code>score</code> becomes <code>40</code>, which is not <code>&gt;= 50</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c1-8957-c89ffcb42453"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c8-88cf-c1813700f5d8" class="">🔹 Question 5</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8177-9e3c-eaf13bc53711" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let isActive = false;
+console.log(!isActive);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-9532-fc91a490bddc" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8168-bd7e-eb672f4cc04c" class="">🔍 Explanation: Logical NOT <code>!false</code> = <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ea-aace-ead0563f8fe3"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8173-b0cd-cdbb7f4a9f47" class="">🔹 Question 6</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-817d-b951-d24039a2e7ac" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 5;
+let y = 8;
+let output = (x == 5 || y == 10);
+console.log(output);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8109-91b1-ed8720c2762a" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-b849-daf67337201c" class="">🔍 Explanation: One condition is true (<code>x == 5</code>), so <code>||</code> gives <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811f-9192-eaaad4d618fd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8181-b7d9-f546779e6070" class="">🔹 Question 7</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81b9-8b71-d7faf3c55f78" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 3;
+x *= 2;
+let result = (x !== 6);
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81aa-a9b8-ffc1ad201c67" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8146-8822-dc77ebf6a5d2" class="">🔍 Explanation: <code>x = 6</code>, so <code>x !== 6</code> is <code>false</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ea-895e-e57b57b84cbb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8107-b7a4-d92459dd3172" class="">🔹 Question 8</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81c9-af8d-c8c1fb2630ad" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 12;
+let b = 4;
+let result = (a &lt; 10 || b &gt; 2);
+console.log(result);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-9555-d0f597cc5492" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8111-9cd5-df83d9a6dfa4" class="">🔍 Explanation: Second condition <code>b &gt; 2</code> is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8198-b8ab-e54cd659400a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81df-a0ad-d7d8a5f21ac9" class="">🔹 Question 9</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d3-b99e-fbd36d968d62" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let marks = 33;
+marks += 2;
+console.log(marks &lt; 35 &amp;&amp; marks &gt; 30);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-9e22-fa2605641995" class="">✅ <strong>Solution</strong>: false</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8196-b09a-fe763a8568c6" class="">🔍 Explanation: <code>marks = 35</code>, so <code>(marks &lt; 35)</code> is <code>false</code>. Whole condition = <code>false</code>.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8125-8ae3-eec3315d1013" class="">⚠️ Correction: ❌ So <strong>actual output = false</strong></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8178-8b9f-ce8bf201439c"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81ba-93f0-d0817d74cc99" class="">🔹 Question 10</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ef-9c95-d2f641513865" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let val = 15;
+val -= 5;
+console.log(val == 10 &amp;&amp; val !== &quot;10&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8178-8e07-ca4c3ae7b8e9" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8130-9afd-fd442514d39b" class="">🔍 Explanation: <code>val == 10</code> is true and type <code>&quot;10&quot;</code> is string, so <code>!==</code> is also true.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8148-8d60-f4c9159f2199" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-8905-d2b2fd7fe26b" class="">🔹 Question 11</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-810d-b036-f8e33258250f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let num = 50;
+num -= 20;
+console.log(num === 30);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ad-833e-da28613c4153" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d3-a5d2-ec6c28c29e7f" class="">🔍 Explanation: <code>num = 30</code>, so strict equality <code>=== 30</code> is <code>true</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-814b-9086-e8d8f7ad5c28"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b9-a1a2-d21516372f1a" class="">🔹 Question 12</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-811d-9a54-d5827f469707" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 8;
+x += 2;
+console.log(x &gt; 5 &amp;&amp; x &lt; 11);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-811f-b15e-c2a88b4e80dc" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814f-9125-e489a4e1475f" class="">🔍 Explanation: <code>x = 10</code>, both conditions are true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8124-9a45-c19707e8d29d"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812a-8d04-d253b73bac5e" class="">🔹 Question 13</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81aa-82a8-e1fcdeb2561f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let status = &quot;active&quot;;
+console.log(status !== &quot;inactive&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b7-8e1c-f63c34ff94eb" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-b422-e1cf6bf0945f" class="">🔍 Explanation: <code>&quot;active&quot;</code> is not equal to <code>&quot;inactive&quot;</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b4-b328-f88446f2d53b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8115-ae9c-df31ab1d2c90" class="">🔹 Question 14</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8151-ba26-d3b7b228f0ab" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let price = 100;
+price *= 0.5;
+console.log(price &lt; 80 || price == 50);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8131-919f-fca32930cc11" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8184-930e-c69c8ec63f49" class="">🔍 Explanation: <code>price = 50</code>, second condition true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81e2-93f0-d9af06add8bc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-9408-dd1f7d8f29c4" class="">🔹 Question 15</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-8adb-ee7344473362" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 5;
+let b = 10;
+console.log(a &gt; b &amp;&amp; b &gt; 0);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-b12c-dae266b7c4d1" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8181-a4b1-ed4c846ab602" class="">🔍 Explanation: First condition is false.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8156-94b6-f736dd6322ee"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8119-b868-d16098bfc50b" class="">🔹 Question 16</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cc-b57c-d82d74d718a2" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let isLoggedIn = true;
+console.log(!isLoggedIn);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-ac42-c90181e44aa0" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-8f6d-d7ffc2243614" class="">🔍 Explanation: <code>!true</code> = <code>false</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8114-aded-f0cd74a64ba2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a3-a643-e5e18f10f30e" class="">🔹 Question 17</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-9f66-f873a2984835" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 3;
+x += 7;
+console.log(x == 10 &amp;&amp; x !== &quot;10&quot;);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-99b5-c90927d2eab3" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-bd14-d295285da131" class="">🔍 Explanation: <code>x == 10</code> (value match), <code>&quot;10&quot;</code> is a string so <code>!==</code> is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c0-a4fc-ecf2a5e49a88"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81d7-967a-daffb8b78cc5" class="">🔹 Question 18</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8159-b20d-f5a34fc934aa" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let marks = 80;
+console.log(marks &gt;= 50 &amp;&amp; marks &lt;= 100);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8141-9321-f132a9b3f410" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c9-9770-de000d8eeea4" class="">🔍 Explanation: <code>80</code> is in valid range.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81dd-beed-f0b4b51f5983"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8172-9f54-d07dd65a0bf1" class="">🔹 Question 19</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81cd-a039-ea9394358006" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let temp = 0;
+console.log(temp == 0 || temp &gt; 100);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d6-9437-e7aba995f7af" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816c-aa48-d6475b81411c" class="">🔍 Explanation: First condition <code>temp == 0</code> is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8161-9243-f28c6f6ffdbb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b9-a35e-e7e20a50db24" class="">🔹 Question 20</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819e-82bf-e2ec2610906a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let score = 90;
+score -= 30;
+console.log(score === 60);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-b566-d54ceff1796b" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813d-ad19-dddd9871e775" class="">🔍 Explanation: <code>score = 60</code>, and strictly equal to 60.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818d-bc61-ce8b9875554d" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81c2-bb88-d2d174373818" class="">🔹 Question 21</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8177-8562-e2b2d77bcd62" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 6;
+let b = 2;
+a /= b;
+console.log(a == 3);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8171-8df5-cea4af74885d" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-bc13-e00a56124912" class="">🔍 Explanation: <code>a = 6 / 2 = 3</code>, so <code>a == 3</code> is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8106-9381-c7f0aee432bd"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8162-a273-c2cecc988d5e" class="">🔹 Question 22</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81f4-bd25-c7f239c4df46" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let age = 25;
+console.log(age &lt; 18 || age &gt;= 21);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8121-842d-db3b540a7970" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8104-b19d-de4700ef2ca7" class="">🔍 Explanation: Second condition is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8152-adcb-f535dc986c15"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8106-9dcf-c53ac38f37d9" class="">🔹 Question 23</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fd-8114-e41519d2e855" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let points = 0;
+points += 10;
+console.log(points != 5);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8143-9ca4-c67a3cd1740c" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8160-973a-fc1cddcb8086" class="">🔍 Explanation: <code>points = 10</code>, and <code>10 != 5</code> is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-b9cd-cc38116a5da1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8105-9951-c2b78829b4d4" class="">🔹 Question 24</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81fb-84b0-e9ffa5a7859f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 10;
+let b = &quot;10&quot;;
+console.log(a == b &amp;&amp; a === b);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8170-bb03-f03637935458" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8177-99b4-e895d246b36a" class="">🔍 Explanation: <code>==</code> is true (loose equality), <code>===</code> is false (strict).</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-815c-a80b-e52bf326dbf6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81bf-9a2c-e512154f793e" class="">🔹 Question 25</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8109-83a6-c8706b809cb3" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let p = 4;
+let q = 8;
+console.log(p * 2 == q &amp;&amp; q - p == 4);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-806f-e9a66a45805d" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e4-b9f6-ca4d5cf37764" class="">🔍 Explanation: <code>4*2 == 8</code> and <code>8 - 4 == 4</code>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f0-a9fc-c74e1ebd5c50"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8165-9640-edd4e6f890a2" class="">🔹 Question 26</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8156-b359-f8e2d44b8c2c" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let isMember = false;
+let age = 17;
+console.log(!isMember || age &lt; 18);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-a52b-e5d542743101" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8195-affe-cb57be8fc5ea" class="">🔍 Explanation: Both conditions are true → OR returns true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-bbf0-ebd6eff77ad2"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810b-81c0-cd2b01be0a31" class="">🔹 Question 27</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8111-a4db-db93386735c2" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let discount = 20;
+discount -= 5;
+console.log(discount === 15);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8183-9657-d549b913f265" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8122-919e-f1aca121189b" class="">🔍 Explanation: <code>discount = 15</code>, so equality is true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812e-8fd9-d99bf14130c7"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f0-b282-fe0a5e9e50f1" class="">🔹 Question 28</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8100-91c3-c5cd3a3aa657" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let x = 10;
+let y = 20;
+let z = 30;
+console.log(x &lt; y &amp;&amp; y &lt; z);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-8145-d445bc041dfa" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-8f74-df03f4ec298e" class="">🔍 Explanation: All comparisons are true.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a6-bc86-ea4e62d451ff"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810a-916c-f908f29be2f2" class="">🔹 Question 29</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-816d-9c7f-c63c36da2ce3" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let n = 9;
+n += 1;
+console.log(n !== 10);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814e-99b4-e49f9a118541" class="">✅ <strong>Solution</strong>: <code>false</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8163-9139-d2f99ff0085e" class="">🔍 Explanation: <code>n = 10</code>, so <code>n !== 10</code> is false.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8122-a60a-d8d6731e5ce1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-819a-b116-c9643e1d44a3" class="">🔹 Question 30</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81d7-8640-c98e670c1099" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">let a = 100;
+a /= 10;
+console.log(a &gt; 5 &amp;&amp; a &lt; 15);
+</code></pre></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ee-8b85-d22a9c01a860" class="">✅ <strong>Solution</strong>: <code>true</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-924c-ff52b658b0ae" class="">🔍 Explanation: <code>a = 10</code>, and <code>10 &gt; 5 &amp;&amp; 10 &lt; 15</code> is true.</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810a-af95-d0fd7a1ad22b" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

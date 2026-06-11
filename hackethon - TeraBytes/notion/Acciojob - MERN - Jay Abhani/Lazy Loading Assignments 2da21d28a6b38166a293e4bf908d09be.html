@@ -1,0 +1,763 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Lazy Loading Assignments</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2da21d28-a6b3-8166-a293-e4bf908d09be" class="page sans"><header><h1 class="page-title" dir="auto">Lazy Loading Assignments</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-815c-9637-f232fb78fd67" class="">🧠 MCQs: Lazy Loading in React</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8147-8cbb-f09a19cf1640" class=""><strong>Q1. What does “lazy loading” primarily optimize in a React application?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8193-9209-ea0c6596a997" class="">A. Memory usage</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8132-9294-e509a1c0bac7" class="">B. Network requests and bundle size</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-bcdb-c348d4223267" class="">C. React re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ef-90c8-e04d5c0dcfb9" class="">D. State updates</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81a9-825a-c703e9201900"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f6-8532-d88f52cb0286" class=""><strong>Q2. When does a lazy-loaded component’s code get downloaded by the browser?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8166-8353-dc40e96918a2" class="">A. When the app starts</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-a786-ec0c760e3583" class="">B. During build time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a6-b09d-e9625fa93ed8" class="">C. When the component is rendered for the first time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8135-8d15-c7aea42f0ee6" class="">D. After all components load</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d7-ad47-f292f0f98881"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-85f6-d26a192d5cde" class=""><strong>Q3. Where does a lazy-loaded component’s code exist before it is rendered?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-8cdb-f5bd553b2290" class="">A. In browser memory</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819d-8352-d11983e4bb29" class="">B. Inside <code>index.html</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818a-9938-e710f17f24a3" class="">C. On the server as a separate JS file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-a86a-cce99c5afe0e" class="">D. Inside React state</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8162-b261-ce53534bac9b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8149-847b-d971d5cb86f7" class=""><strong>Q4. Which function is used to lazy load a component in React?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-8b26-f7860e9a39d2" class="">A. <code>useMemo()</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-812b-b108-ce50d3b2d347" class="">B. <code>useEffect()</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a2-a593-cb93716cdd90" class="">C. <code>React.lazy()</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8106-bf2e-d37fe9918f0b" class="">D. <code>React.load()</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8141-9192-ff480dfe6e15"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812d-ac96-ce123a78e069" class=""><strong>Q5. Why is </strong><code><strong>Suspense</strong></code><strong> required with </strong><code><strong>React.lazy</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8117-8520-c41d4a1b2293" class="">A. To prevent re-renders</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8161-b80b-c05c92182450" class="">B. To handle routing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8100-91cc-c227889db702" class="">C. To show fallback UI while loading async code</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-814c-acab-f9f88ddb1594" class="">D. To cache components</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811b-b670-fcd9615ea363"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b5-928d-e17bf7849660" class=""><strong>Q6. What happens if a lazy-loaded component is rendered without </strong><code><strong>Suspense</strong></code><strong>?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-a427-e3131333ebb1" class="">A. It works normally</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-8340-d48867babd33" class="">B. React shows nothing</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8128-9e6a-e52f400a2551" class="">C. Runtime error occurs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81fa-bc55-c928667b18a6" class="">D. Component loads synchronously</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8145-97f1-e1745a8fd39a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-810e-af8f-df41c8346f8e" class=""><strong>Q7. In a Single Page Application (SPA), what does the server usually send initially?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-a0a3-c7a3fc1a44f6" class="">A. Multiple HTML files</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817e-880a-fb2b0976ccd2" class="">B. Only JSON data</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-817a-b1da-d91a5cb8555d" class="">C. One <code>index.html</code> file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f4-b8e8-df3717c2358f" class="">D. All route pages as HTML</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8195-8225-e3d7f32c0bbc"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81f5-9648-cab7c487b679" class=""><strong>Q8. Which statement best defines a “chunk” in lazy loading?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8187-af0b-ea922fc0fb7a" class="">A. A React component</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81cb-b94e-fda6368cb73c" class="">B. A CSS file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-a377-ce46e05910cc" class="">C. A separately bundled JavaScript file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81d1-b23d-fd2e590accb9" class="">D. A browser cache</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81df-9be5-ff75a154e5a8"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8179-bcac-c9f056549924" class=""><strong>Q9. Who is responsible for creating chunks in a React app?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b1-93ad-d7707551f8d8" class="">A. React</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b6-a933-e3fb35ed7f67" class="">B. Browser</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8138-a45d-ddf415687702" class="">C. JavaScript engine</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e6-b193-d605a8adfc68" class="">D. Bundler (Vite/Webpack)</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8130-8c0a-f68877454ee1"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-811a-ba2f-f02daa75ba57" class=""><strong>Q10. At what stage are chunks created?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-8e7d-f7a1c2e4056c" class="">A. Runtime</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8154-8f43-c36d82fd680a" class="">B. Build time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813c-b33f-df2ff38e8438" class="">C. Render time</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8150-9b64-d5c7bbe4b230" class="">D. Commit phase</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810f-a38d-c8694d54be16" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8151-a703-c31c9d47c5ad" class=""><strong>Q11. Which components are BEST candidates for lazy loading?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8115-8cf2-dbb4146e4a5e" class="">A. Buttons and inputs</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8123-8ab4-e9ebd840ec99" class="">B. Navbar and footer</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ae-808f-d2d966813024" class="">C. Route-level pages</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b0-8ae8-e0160969919e" class="">D. Small utility components</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-812a-add4-e50887cd0587"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a3-930c-d5cfdf41b923" class=""><strong>Q12. What is the MOST common real-world use of lazy loading in React apps?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-9a9b-c89de37a00c3" class="">A. Lazy loading hooks</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8174-890a-e19baf198a1c" class="">B. Lazy loading state</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-9c15-f92b62f6ec2c" class="">C. Lazy loading routes/pages</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a9-a689-ecb57a91314c" class="">D. Lazy loading props</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81f5-ad34-ce1290980f28"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8137-8436-d74a0a8a5623" class=""><strong>Q13. What does “visit a route” mean in a React SPA?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81ea-9cba-cd1d681e45c9" class="">A. Browser reloads the page</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8179-8657-fc0a845bb235" class="">B. Server sends a new HTML file</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e9-885a-cba251619ee9" class="">C. React renders a different component based on URL</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816d-854d-de0709ec2fd3" class="">D. Cache is cleared</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-818b-9e31-ed8d30ce2b3b"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8192-adc0-c42b2c1d4b4b" class=""><strong>Q14. Where is the BEST place to wrap </strong><code><strong>Suspense</strong></code><strong> in a routing-based app?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-9db5-fad927bdc6af" class="">A. Around every button</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8199-a849-d76b85b3f2df" class="">B. Around individual JSX elements</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8102-8611-cd8c437d96a0" class="">C. Around <code>&lt;Routes&gt;</code></p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8162-90f8-ee2b6ddf53cd" class="">D. Inside <code>useEffect</code></p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81d8-9da1-ca98cec013f6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8175-a2e8-ea519bf67de9" class=""><strong>Q15. What happens when a user navigates to a lazy-loaded route for the first time?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b8-9868-fc249bf868be" class="">A. Entire app reloads</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8140-80c0-f1f5509d5351" class="">B. New HTML is fetched</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81eb-8860-d5cb3556e5e8" class="">C. Corresponding JS chunk is requested</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-816f-8b06-c972758c1c25" class="">D. React skips rendering</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816a-9318-ccc92f37f855"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-812f-bb30-c2a028339a7d" class=""><strong>Q16. Which of the following is a WRONG practice?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81e8-adcb-c963b2816665" class="">A. Lazy loading route components</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8176-b4fe-d3aff136bc2f" class="">B. Lazy loading admin dashboards</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-8a46-cbf702fcc5f4" class="">C. Lazy loading navbar</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-810c-905b-f8f155bed08c" class="">D. Lazy loading heavy pages</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810c-8a70-e4f224215dd6"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-813c-b264-f5a6e520c58d" class=""><strong>Q17. Why does lazy loading improve initial load performance?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8155-8700-d58f97aeef81" class="">A. Fewer React hooks are used</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f7-80c2-d9155c99e67e" class="">B. Smaller JS is downloaded initially</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81b5-aa25-c9afbe44c3cf" class="">C. Faster state updates</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8149-b21f-ec6600c3f838" class="">D. Fewer components are rendered</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-810f-98b0-dae2c9714fbb"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-815d-b5d3-f0de54d474b4" class=""><strong>Q18. In routing-based lazy loading, which rule is most correct?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813f-aac4-d5ab5abd706a" class="">A. One component = one chunk</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8134-959f-ca8a86b8c4b3" class="">B. One hook = one chunk</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81af-ba95-dd3c8261c642" class="">C. One route = one chunk</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81f9-94ce-e0674cfed48b" class="">D. One state = one chunk</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-813f-8fa7-e6ab7eb5ae6a"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8199-8543-e8a921494e4e" class=""><strong>Q19. Does lazy loading work in development mode?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8185-9de9-c5e5f82ff012" class="">A. No</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-819a-9d77-e7cb6d0cbff2" class="">B. Only in production</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81bc-9ffb-c478324d9ac0" class="">C. Yes, but benefits are clearer in production</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8156-8e6c-f940cbb51358" class="">D. Only with React Router</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c7-8d5f-f3e1063bd330"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8195-b92e-de59006e2d66" class=""><strong>Q20. What is the main reason lazy loading makes more sense in production apps?</strong></h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a1-a62c-de259fb5db4b" class="">A. Development builds are slow</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8101-a9dd-efb4c883a065" class="">B. Production apps are smaller</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8197-966e-d145dc92015f" class="">C. Real users, slower networks, better performance</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81c4-ba7e-f421113aa9c7" class="">D. React forces it</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8126-8db5-c39516a9f3c3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81a7-8e76-f781f4549a49" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8147-8202-f8bc6d55e91e" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="2da21d28-a6b3-812e-849d-dd056965cdac" class="">🧪 PRACTICE ASSIGNMENT 6</h1></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-816e-975a-e01ab946fe0f" class="">Multiple Lazy Pages + Default Route</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8188-9594-db903e544383" class="">🎯 Objective</h3></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8105-9174-f74390d0d031" class="">Practice <strong>multiple lazy routes</strong> with a default landing page.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81b9-94c7-fb3da6cd38ef"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81ab-b352-c41e9954b62a" class="">📝 Problem Statement</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-81db-9887-d67af1aab767" class="">Create a React app with:</p></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8131-834a-ed1d4d332685" class="bulleted-list"><li style="list-style-type:disc"><code>/</code> → Landing page</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-814a-91fd-f7873f2f9ba3" class="bulleted-list"><li style="list-style-type:disc"><code>/about</code> → About page</li></ul></div><div style="display:contents" dir="auto"><ul id="2da21d28-a6b3-8197-9890-d6706de78009" class="bulleted-list"><li style="list-style-type:disc"><code>/contact</code> → Contact page</li></ul></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-818e-bb5b-dbde66cb5530" class="">All pages must be <strong>lazy loaded</strong>.</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-816a-82bd-fc84ab20da16"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8153-89dc-f846c062fe5d" class="">📋 Instructions</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-818f-a9e8-c68c0b9e795c" class="numbered-list" start="1"><li>Create a <code>pages/</code> folder.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8199-ae59-ebd81d9e65c0" class="numbered-list" start="2"><li>Lazy load all pages.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8151-bcbd-f77d6b050a96" class="numbered-list" start="3"><li>Wrap <code>&lt;Routes&gt;</code> with a single <code>Suspense</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-8136-a945-eee62fc3a55c" class="numbered-list" start="4"><li>Add navigation links.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2da21d28-a6b3-81a7-aa47-eed9eeb42222" class="numbered-list" start="5"><li>Confirm each page logs when loaded.</li></ol></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ff-b961-d1a216e543d2"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-8113-899e-d3ef2684ab14" class="">🚫 Constraints</h2></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-813e-9bad-cc7ddf966762" class="">❌ Do NOT lazy load navigation</p></div><div style="display:contents" dir="auto"><p id="2da21d28-a6b3-8129-9f2e-ed6abef5897a" class="">❌ Do NOT create multiple Suspense wrappers</p></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81c4-9113-e1d669bc979f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-81f4-9d27-ddceb35fda2f" class="">📁 Folder Structure</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-ad86-f3e73932337e" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">src/
+ ├── pages/
+ │    ├── Landing.jsx
+ │    ├── About.jsx
+ │    └── Contact.jsx
+ ├── App.jsx
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-81ed-bda0-e8236c68fc7f"/></div><div style="display:contents" dir="auto"><h2 id="2da21d28-a6b3-814c-b7cd-fee452e5249e" class="">✅ COMPLETE SOLUTION</h2></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8168-aa48-dc5e3497c041" class=""><code>pages/Landing.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8183-a81c-fe4e2a3df5af" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function Landing() {
+  console.log(&quot;Landing loaded&quot;);
+  return &lt;h1&gt;Landing Page&lt;/h1&gt;;
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-811b-9f4f-ce407e14ccfa"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-8142-8ba4-f280473cad93" class=""><code>pages/About.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-81ba-b366-ccdc720cabd2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function About() {
+  console.log(&quot;About loaded&quot;);
+  return &lt;h1&gt;About Page&lt;/h1&gt;;
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8103-912f-efcf8f1ae447"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81a8-88d0-c48c92a005ef" class=""><code>pages/Contact.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-8137-a65c-c2426a76a9e2" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export default function Contact() {
+  console.log(&quot;Contact loaded&quot;);
+  return &lt;h1&gt;Contact Page&lt;/h1&gt;;
+}
+</code></pre></div><div style="display:contents" dir="auto"><hr id="2da21d28-a6b3-8134-a51a-eee559242d77"/></div><div style="display:contents" dir="auto"><h3 id="2da21d28-a6b3-81b1-ad75-e72a57e6795a" class=""><code>App.jsx</code></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2da21d28-a6b3-819a-ba4c-fdd1b1aa9955" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">import React, { Suspense } from &quot;react&quot;;
+import { Routes, Route, Link } from &quot;react-router-dom&quot;;
+
+const Landing = React.lazy(() =&gt; import(&quot;./pages/Landing&quot;));
+const About = React.lazy(() =&gt; import(&quot;./pages/About&quot;));
+const Contact = React.lazy(() =&gt; import(&quot;./pages/Contact&quot;));
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;nav&gt;
+        &lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; |{&quot; &quot;}
+        &lt;Link to=&quot;/about&quot;&gt;About&lt;/Link&gt; |{&quot; &quot;}
+        &lt;Link to=&quot;/contact&quot;&gt;Contact&lt;/Link&gt;
+      &lt;/nav&gt;
+
+      &lt;Suspense fallback={&lt;h2&gt;Loading page...&lt;/h2&gt;}&gt;
+        &lt;Routes&gt;
+          &lt;Route path=&quot;/&quot; element={&lt;Landing /&gt;} /&gt;
+          &lt;Route path=&quot;/about&quot; element={&lt;About /&gt;} /&gt;
+          &lt;Route path=&quot;/contact&quot; element={&lt;Contact /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/Suspense&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;
+</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
